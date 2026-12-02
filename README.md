@@ -19,6 +19,18 @@ The review checks only the rules that belong to the chosen level.
 
 *The same knock-out drum as a conceptual P&ID: one script, `python3 build_flare_ko_drum_pid.py conceptual`. [PDF](skills/pid-generator/examples/flare-ko-drum-pid-conceptual.pdf) · [Visio](skills/pid-generator/examples/flare-ko-drum-pid-conceptual.vsdx) · [Review report](skills/pid-generator/examples/flare-ko-drum-pid-conceptual_review.md)*
 
+## A two-sheet set: ethanol-water column
+
+The single-column example of the companion PFD skill, developed into a P&ID set the way an engineering contractor would split it: one or two main items per sheet, joined by paired off-page connectors.
+
+![Ethanol column P&ID, sheet 1](skills/pid-generator/examples/ethanol-column-pid-1.png)
+
+*Sheet 1: tray column C-101 with feed flow loop, tray temperature control on the reboiler steam, sump level control and low-low trip, PSV, thermosyphon reboiler E-102 with steam trap, bottoms pumps P-102A/B. [PDF](skills/pid-generator/examples/ethanol-column-pid-1.pdf) · [Visio](skills/pid-generator/examples/ethanol-column-pid-1.vsdx)*
+
+![Ethanol column P&ID, sheet 2](skills/pid-generator/examples/ethanol-column-pid-2.png)
+
+*Sheet 2: overhead condenser E-101 on cooling water, reflux drum D-101 with pressure control to flare, level control on the distillate, reflux flow control, reflux pumps P-101A/B. [PDF](skills/pid-generator/examples/ethanol-column-pid-2.pdf) · [Visio](skills/pid-generator/examples/ethanol-column-pid-2.vsdx) · [Script](skills/pid-generator/examples/build_ethanol_column_pid.py) (both sheets, both levels: `python3 build_ethanol_column_pid.py conceptual`)*
+
 The rulebook, [`references/pid-rules.md`](skills/pid-generator/references/pid-rules.md), follows established P&ID development practice, ISA-5.1, ISO 10628-2 and the piping handbooks of Smith, Botermans and Nayyar.
 
 - **Sheet anatomy**: zone frame, notes and holds, reference drawings, utility P&IDs, revision block and title block with ownership cell; equipment callouts along the top (static) and bottom (rotating).

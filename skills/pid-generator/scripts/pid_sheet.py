@@ -285,6 +285,15 @@ class Vent(Drain):
         super().__init__(size, side, to, vtype, pos, stub)
 
 
+class SteamTrap(El):
+    """Steam trap (ISA: circle with T), on condensate outlets and drip legs (UT-03)."""
+    kind = "trap"
+    length = 14
+
+    def __init__(self, tag=None, label_side=1):
+        self.tag, self.label_side = tag, label_side
+
+
 class Tee(El):
     """Named branch point; start a branch run at run.points[name]."""
     kind = "tee"
@@ -317,7 +326,8 @@ class Arrow(El):
 #                 main valves, control loops, interlocks and relief; piping
 #                 detail left out, and the rules about it are not checked
 LEVELS = ("detailed", "conceptual")
-CONCEPTUAL_SKIPS = ("drain", "vent", "specbreak", "strainer", "flange", "blind", "reducer")
+CONCEPTUAL_SKIPS = ("drain", "vent", "specbreak", "strainer", "flange", "blind", "reducer",
+                    "trap")
 # rules that belong to the detailed stage only
 DETAILED_ONLY = {"LN-01", "LN-02", "LN-03", "LN-04", "LN-05", "IS-03", "PU-01", "PU-03",
                  "VL-05", "PR-03", "PR-04", "HX-01", "IN-07"}
@@ -631,6 +641,24 @@ class PIDSheet(PFD):
             self._eq_tag(x + w / 2, y + h + 34, tag, size=12)
         return eq
 
+    def column(self, x, y, w, h, tag, trays=(), levels=None, tag_pos="below"):
+        """Tray column: a vertical vessel with the trays that matter drawn and
+        numbered (top tray, feed tray, bottom tray, draw-off and instrument
+        trays), e.g. trays=[(0.08, "1"), (0.55, "18 FEED"), (0.86, "30")] with
+        the fraction measured down the straight shell. levels = sump levels."""
+        eq = self.vessel_v(x, y, w, h, tag, levels=levels, tag_pos=tag_pos)
+        eq["column"] = True
+        hh = eq["geom"]["hh"]
+        for i, (f, lab) in enumerate(trays):
+            yy = y + hh + (h - 2 * hh) * f
+            left = i % 2 == 0                        # downcomers alternate sides
+            xa, xb = (x, x + w * 0.72) if left else (x + w * 0.28, x + w)
+            self._ln(xa, yy, xb, yy, w=1.1)
+            dx = x + w * 0.72 if left else x + w * 0.28
+            self._ln(dx, yy, dx, yy + 9, w=0.8)     # downcomer lip
+            self.t(x + w / 2, yy - 4, lab, size=8, anchor="middle", fill=SUB, internal=True)
+        return eq
+
     def tank(self, x, y, w, h, tag, roof="cone", levels=None):
         """Atmospheric tank: roof 'cone' | 'dome' | 'open'."""
         r = h * 0.1
@@ -657,7 +685,9 @@ class PIDSheet(PFD):
 
     def hx_st(self, x, y, w, tag, h=40):
         """Shell-and-tube exchanger, horizontal. Nozzles: 'top'/'bottom' with f
-        along the shell (shell side), 'left'/'right' on the channels (tube side)."""
+        along the shell (shell side), 'left'/'right' on the channel ends and
+        'left-top', 'left-bottom', 'right-top', 'right-bottom' on the channel
+        heads (tube side vents, drains, condensate)."""
         ch = h * 0.5
         self.add(f'<rect x="{x+ch}" y="{y}" width="{w-2*ch}" height="{h}" fill="#ffffff" '
                  f'stroke="{LINE}" stroke-width="{W_EQ}"/>')
@@ -785,6 +815,12 @@ class PIDSheet(PFD):
             return (xx, y + r * (1 - 0.8 * (1 - ((xx - x - w / 2) / (w / 2)) ** 2)))
         if k == "hx":
             x, y, w, h, ch = g["x"], g["y"], g["w"], g["h"], g["ch"]
+            if side in ("left-top", "left-bottom", "right-top", "right-bottom"):
+                end, ud = side.split("-")             # nozzle on a channel head
+                cx_ = x + ch if end == "left" else x + w - ch
+                xx = cx_ - ch * 0.55 if end == "left" else cx_ + ch * 0.55
+                dy = (h / 2) * math.sqrt(max(0.0, 1 - ((xx - cx_) / ch) ** 2))
+                return (xx, y + h / 2 - dy if ud == "top" else y + h / 2 + dy)
             if side in ("top", "bottom"):
                 return (x + ch + (w - 2 * ch) * f, y if side == "top" else y + h)
             return (x, y + h / 2) if side == "left" else (x + w, y + h / 2)
@@ -796,7 +832,8 @@ class PIDSheet(PFD):
         run from there). kind: inlet | outlet | vent | drain | manway | psv |
         instrument | process | overflow | spare (VS-03). label e.g. 'N1', 'MH'."""
         p = self._outline(eq, side, f)
-        d = {"top": (0, -1), "bottom": (0, 1), "left": (-1, 0), "right": (1, 0)}[side]
+        base = side.split("-")[-1]                   # 'left-top' -> 'top'
+        d = {"top": (0, -1), "bottom": (0, 1), "left": (-1, 0), "right": (1, 0)}[base]
         q = (p[0] + d[0] * length, p[1] + d[1] * length)
         self._ln(p[0], p[1], q[0], q[1], w=W_MAJ if kind not in ("instrument",) else W_SYM)
         if flange:
@@ -811,15 +848,27 @@ class PIDSheet(PFD):
                         (q[0] - n[0] * 14 + d[0] * 5, q[1] - n[1] * 14 + d[1] * 5)])
         txt = " ".join(s for s in (size, label) if s)
         if txt:
-            if side in ("top", "bottom"):
-                self.t(q[0] + (19 if kind == "manway" else 8), (p[1] + q[1]) / 2 + 3, txt,
-                       size=8.5, fill=SUB)
+            if base in ("top", "bottom"):
+                # beside the flange end, right side first, left if that is taken
+                off = 19 if kind == "manway" else 8
+                yy = q[1] + 3 if base == "top" else q[1] - 1
+                tw = text_width(txt, 8.5)
+                placed = False
+                for sx in (1, -1):
+                    x0 = q[0] + off if sx > 0 else q[0] - off - tw
+                    if self._clear((x0, yy - 6.5, x0 + tw, yy + 2)):
+                        self.t(q[0] + sx * off, yy, txt, size=8.5, fill=SUB,
+                               anchor="start" if sx > 0 else "end")
+                        placed = True
+                        break
+                if not placed:
+                    self.t(q[0] + off, yy, txt, size=8.5, fill=SUB)
             else:
                 self.t(q[0] + (4 if side == "right" else -4), q[1] + 15, txt, size=8.5,
                        anchor="start" if side == "right" else "end", fill=SUB)
         # the stub gets its own thin keep-out box: the vessel keeps its true outline
         hw_ = 15 if kind == "manway" else 5.5
-        if side in ("top", "bottom"):
+        if base in ("top", "bottom"):
             nb = (q[0] - hw_, min(p[1], q[1]), q[0] + hw_, max(p[1], q[1]))
         else:
             nb = (min(p[0], q[0]), q[1] - hw_, max(p[0], q[0]), q[1] + hw_)
@@ -1354,8 +1403,11 @@ class PIDSheet(PFD):
             q = P(23 if k == "onoff" else 14, act * 17)
             if abs(d[1]) < 0.5:
                 anchor = "start" if d[0] > 0 else "end"
+                below = tip[1] > c[1]                 # actuator under the line
                 for i, s in enumerate(lines):
-                    self.t(q[0], q[1] - 3 + i * 10.5 - (len(lines) - 1) * 5, s, size=8.5,
+                    yy = (q[1] + 2 + i * 10.5) if below else \
+                        (q[1] - 3 + i * 10.5 - (len(lines) - 1) * 5)
+                    self.t(q[0], yy, s, size=8.5,
                            anchor=anchor, weight="bold" if i == 0 else "normal")
             else:
                 n = _left_normal(d)
@@ -1498,6 +1550,16 @@ class PIDSheet(PFD):
             self._edge(bn, vn, run=rid, minor=True)
             self._edge(vn, en, run=rid, minor=True)
             return bn
+        if k == "trap":
+            cc = P(0, 0)
+            self.add(f'<circle cx="{cc[0]:.2f}" cy="{cc[1]:.2f}" r="6.5" fill="#ffffff" '
+                     f'stroke="{LINE}" stroke-width="{W_SYM}"/>')
+            self.t(cc[0], cc[1] + 3.2, "T", size=8.5, anchor="middle", weight="bold",
+                   internal=True)
+            self._inline_obs([P(-7, -7), P(7, 7)], "steam trap", wid)
+            if el.tag:
+                self._elabel(c, d, el.label_side * label_side, [el.tag])
+            return self._node("trap", c, tag=el.tag)
         if k == "tee":
             if el.dot:
                 self.junction(c[0], c[1], color=LINE)
@@ -1592,7 +1654,8 @@ class PIDSheet(PFD):
         if not self.detailed:
             inlet_valve = outlet_valve = False
             spec = None
-        items = [Valve("gate", pos="CSO", fp=True, label_side=-1 if outlet == "right" else 1)] \
+        # inlet valve label on the side away from the outlet
+        items = [Valve("gate", pos="CSO", fp=True, label_side=1 if outlet == "right" else -1)] \
             if inlet_valve else []
         r1 = self.run(p, "up", items, tag=inlet_tag, arrow=False, tail=10, gap=10)
         e1 = r1.end
@@ -1607,9 +1670,13 @@ class PIDSheet(PFD):
         self._obstacle((bc[0] - 7, bc[1] - 26, bc[0] + s_ * 12 + (1 if s_ > 0 else -1), e1[1]),
                        f"PSV {tag}", kind="inline")
         lines = [tag, f"SET {set_p}", size, case]
-        ls = -s_ if label_side is None else label_side
+        if label_side is None:          # detailed: away from the outlet; conceptual: over it
+            ls = -s_ if self.detailed else s_
+        else:
+            ls = label_side
+        lift = 14 if ls == s_ else 0    # over the outlet line: clear it
         for i, s in enumerate(lines):
-            self.t(bc[0] + ls * 12, bc[1] - 30 + i * 10.5 - 0, s, size=8.5,
+            self.t(bc[0] + ls * 12, bc[1] - 30 - lift + i * 10.5, s, size=8.5,
                    anchor="start" if ls > 0 else "end", weight="bold" if i == 0 else "normal")
         o = (bc[0] + s_ * 12, bc[1])
         nid = self._node("psv", bc, tag=tag, set=set_p, size=size, case=case)
@@ -1618,19 +1685,21 @@ class PIDSheet(PFD):
         self.instruments.setdefault(tag, []).append(
             {"tag": tag, "func": tag.split("-")[0], "loop": tag.partition("-")[2],
              "kind": "psv", "node": nid, "loc": "field", "cx": bc[0], "cy": bc[1], "r": 0})
+        up = 1 if outlet == "right" else -1           # +1 / -1 = above the outlet line
         items = []
         if spec:
-            items.append(SpecBreak(spec[0], spec[1], tag=outlet_tag if outlet_tag else None))
+            items.append(SpecBreak(spec[0], spec[1], tag=outlet_tag if outlet_tag else None,
+                                   label_side=up))
         items += list(outlet_items)
         if outlet_valve:
-            items.append(Valve("gate", pos="CSO", fp=True, label_side=-1))
+            items.append(Valve("gate", pos="CSO", fp=True, label_side=-up))
         r2 = self.run(o, outlet, items, tag=None if spec else outlet_tag, arrow=False,
                       tail=tail, gap=18)
         return {"end": r2.end, "body": bc, "run": r2}
 
     def cv_station(self, start, direction, cv, line_size=None, cv_size=None, tag=None,
                    block="gate", bypass="globe", bypass_side=1, drain=True, h=62,
-                   before=(), after=(), tail=140, arrow=True):
+                   before=(), after=(), tail=140, arrow=True, drain_side=None):
         """Control-valve station (VL-05): block valve each side,
         reducer/enlarger to the valve size, drain between the blocks, and a
         throttling bypass with its own valve. cv = ControlValve(...). The
@@ -1639,18 +1708,21 @@ class PIDSheet(PFD):
         Conceptual sheets show the control valve alone (no blocks, no bypass)."""
         if not self.detailed:
             cv.station = False
+            cv.actuator = bypass_side            # same side as on the detailed sheet
             return self.run(start, direction, list(before) + [cv] + list(after), tag=tag,
                             tail=tail, arrow=arrow)
         cv.actuator = bypass_side
         items = list(before) + [Tee("_bpi"), Valve(block)]
         if drain:
-            items += [Drain(side=-bypass_side), Gap(14)]
+            # drains point down; with the bypass below they sit inside the loop
+            ds = drain_side if drain_side is not None else -bypass_side
+            items += [Drain(side=ds), Gap(22)]
         if line_size and cv_size and line_size != cv_size:
             items.append(Reducer(f"{line_size}x{cv_size}", label_side=-bypass_side))
         items.append(cv)
         if line_size and cv_size and line_size != cv_size:
             items.append(Reducer(f"{cv_size}x{line_size}", enlarger=True, label_side=-bypass_side))
-        items += [Valve(block), Tee("_bpo")] + list(after)
+        items += [Valve(block), Tee("_bpo")] + list(after) + [Gap(0)]   # the line runs on
         r = self.run(start, direction, items, tag=tag, tail=tail, arrow=arrow)
         a, b = r.points["_bpi"], r.points["_bpo"]
         d = r.direction if not before and not after else _unit(direction)
@@ -2453,14 +2525,15 @@ class PIDSheet(PFD):
 
 
 # ---------------------------------------------------------------- item recipes
-def pump_suction(strainer_tag=None, reducer=None, pi_loop=None, block="gate", ecc="FOT"):
+def pump_suction(strainer_tag=None, reducer=None, pi_loop=None, block="gate", ecc="FOT",
+                 pi_side=1):
     """Centrifugal pump suction in flow order (PU-01): block valve,
     strainer, reducer (eccentric FOT by default), pressure gauge."""
     items = [Valve(block), Strainer(strainer_tag, temporary=True)]
     if reducer:
         items.append(Reducer(reducer, ecc=ecc))
     if pi_loop:
-        items.append(Tap("PI", pi_loop))
+        items.append(Tap("PI", pi_loop, side=pi_side))
     return items
 
 

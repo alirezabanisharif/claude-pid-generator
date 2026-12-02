@@ -1,0 +1,511 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs>
+<linearGradient id="g_vessel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gh_vessel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="gr_vessel" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<linearGradient id="g_column" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gh_column" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="gr_column" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<linearGradient id="g_hx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gh_hx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="gr_hx" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<linearGradient id="g_rot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gh_rot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="gr_rot" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<linearGradient id="g_reactor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gh_reactor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="gr_reactor" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<linearGradient id="g_tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gh_tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="gr_tank" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<linearGradient id="g_fired" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gh_fired" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="gr_fired" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<linearGradient id="g_solid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gh_solid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="gr_solid" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<linearGradient id="g_chem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gh_chem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="gr_chem" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<pattern id="catalyst" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#404d60" fill-opacity="0.3"/></pattern>
+</defs>
+<rect width="1680" height="1188" fill="#ffffff"/>
+<rect x="14" y="14" width="1652" height="1160" fill="none" stroke="#111111" stroke-width="1.6"/>
+<rect x="30" y="30" width="1620" height="1128" fill="none" stroke="#111111" stroke-width="1.2"/>
+<line x1="30.00" y1="14.00" x2="30.00" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="30.00" y1="1158.00" x2="30.00" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="80.625" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">1</text>
+<text x="80.625" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">1</text>
+<line x1="131.25" y1="14.00" x2="131.25" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="131.25" y1="1158.00" x2="131.25" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="181.875" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">2</text>
+<text x="181.875" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">2</text>
+<line x1="232.50" y1="14.00" x2="232.50" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="232.50" y1="1158.00" x2="232.50" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="283.125" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">3</text>
+<text x="283.125" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">3</text>
+<line x1="333.75" y1="14.00" x2="333.75" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="333.75" y1="1158.00" x2="333.75" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="384.375" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">4</text>
+<text x="384.375" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">4</text>
+<line x1="435.00" y1="14.00" x2="435.00" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="435.00" y1="1158.00" x2="435.00" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="485.625" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">5</text>
+<text x="485.625" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">5</text>
+<line x1="536.25" y1="14.00" x2="536.25" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="536.25" y1="1158.00" x2="536.25" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="586.875" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">6</text>
+<text x="586.875" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">6</text>
+<line x1="637.50" y1="14.00" x2="637.50" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="637.50" y1="1158.00" x2="637.50" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="688.125" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">7</text>
+<text x="688.125" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">7</text>
+<line x1="738.75" y1="14.00" x2="738.75" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="738.75" y1="1158.00" x2="738.75" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="789.375" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">8</text>
+<text x="789.375" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">8</text>
+<line x1="840.00" y1="14.00" x2="840.00" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="840.00" y1="1158.00" x2="840.00" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="890.625" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">9</text>
+<text x="890.625" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">9</text>
+<line x1="941.25" y1="14.00" x2="941.25" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="941.25" y1="1158.00" x2="941.25" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="991.875" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">10</text>
+<text x="991.875" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">10</text>
+<line x1="1042.50" y1="14.00" x2="1042.50" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1042.50" y1="1158.00" x2="1042.50" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="1093.125" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">11</text>
+<text x="1093.125" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">11</text>
+<line x1="1143.75" y1="14.00" x2="1143.75" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1143.75" y1="1158.00" x2="1143.75" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="1194.375" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">12</text>
+<text x="1194.375" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">12</text>
+<line x1="1245.00" y1="14.00" x2="1245.00" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1245.00" y1="1158.00" x2="1245.00" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="1295.625" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">13</text>
+<text x="1295.625" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">13</text>
+<line x1="1346.25" y1="14.00" x2="1346.25" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1346.25" y1="1158.00" x2="1346.25" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="1396.875" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">14</text>
+<text x="1396.875" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">14</text>
+<line x1="1447.50" y1="14.00" x2="1447.50" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1447.50" y1="1158.00" x2="1447.50" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="1498.125" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">15</text>
+<text x="1498.125" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">15</text>
+<line x1="1548.75" y1="14.00" x2="1548.75" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1548.75" y1="1158.00" x2="1548.75" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<text x="1599.375" y="26" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">16</text>
+<text x="1599.375" y="1170" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">16</text>
+<line x1="1650.00" y1="14.00" x2="1650.00" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1650.00" y1="1158.00" x2="1650.00" y2="1174.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="14.00" y1="30.00" x2="30.00" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1650.00" y1="30.00" x2="1666.00" y2="30.00" stroke="#111111" stroke-width="0.8"/>
+<text x="22" y="103.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">A</text>
+<text x="1658" y="103.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">A</text>
+<line x1="14.00" y1="171.00" x2="30.00" y2="171.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1650.00" y1="171.00" x2="1666.00" y2="171.00" stroke="#111111" stroke-width="0.8"/>
+<text x="22" y="244.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">B</text>
+<text x="1658" y="244.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">B</text>
+<line x1="14.00" y1="312.00" x2="30.00" y2="312.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1650.00" y1="312.00" x2="1666.00" y2="312.00" stroke="#111111" stroke-width="0.8"/>
+<text x="22" y="385.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">C</text>
+<text x="1658" y="385.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">C</text>
+<line x1="14.00" y1="453.00" x2="30.00" y2="453.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1650.00" y1="453.00" x2="1666.00" y2="453.00" stroke="#111111" stroke-width="0.8"/>
+<text x="22" y="526.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">D</text>
+<text x="1658" y="526.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">D</text>
+<line x1="14.00" y1="594.00" x2="30.00" y2="594.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1650.00" y1="594.00" x2="1666.00" y2="594.00" stroke="#111111" stroke-width="0.8"/>
+<text x="22" y="667.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">E</text>
+<text x="1658" y="667.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">E</text>
+<line x1="14.00" y1="735.00" x2="30.00" y2="735.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1650.00" y1="735.00" x2="1666.00" y2="735.00" stroke="#111111" stroke-width="0.8"/>
+<text x="22" y="808.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">F</text>
+<text x="1658" y="808.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">F</text>
+<line x1="14.00" y1="876.00" x2="30.00" y2="876.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1650.00" y1="876.00" x2="1666.00" y2="876.00" stroke="#111111" stroke-width="0.8"/>
+<text x="22" y="949.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">G</text>
+<text x="1658" y="949.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">G</text>
+<line x1="14.00" y1="1017.00" x2="30.00" y2="1017.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1650.00" y1="1017.00" x2="1666.00" y2="1017.00" stroke="#111111" stroke-width="0.8"/>
+<text x="22" y="1090.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">H</text>
+<text x="1658" y="1090.5" font-size="9" font-weight="normal" fill="#4a5363" text-anchor="middle">H</text>
+<line x1="14.00" y1="1158.00" x2="30.00" y2="1158.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1650.00" y1="1158.00" x2="1666.00" y2="1158.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1320.00" y1="30.00" x2="1320.00" y2="1158.00" stroke="#111111" stroke-width="1.2"/>
+<rect x="404.0" y="230" width="212.0" height="48" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<path d="M 404.0,230 A 24.0 24.0 0 0 0 404.0,278 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<path d="M 616.0,230 A 24.0 24.0 0 0 1 616.0,278 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="404.00" y1="254.00" x2="616.00" y2="254.00" stroke="#4a5363" stroke-width="0.8"/>
+<text x="510.0" y="294" font-size="10.5" font-weight="bold" fill="#111111" text-anchor="middle">E-101</text>
+<text x="330.0" y="52" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">E-101</text>
+<line x1="313.50" y1="55.00" x2="346.50" y2="55.00" stroke="#111111" stroke-width="1"/>
+<text x="330.0" y="67" font-size="9.5" font-weight="normal" fill="#111111" text-anchor="middle">OVERHEAD CONDENSER</text>
+<text x="237.9" y="81.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">DUTY      : 2.1 MW</text>
+<text x="237.9" y="93.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">SHELL     : 3.5 barg / 150 degC</text>
+<text x="237.9" y="105.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">TUBES     : 6 barg / 60 degC (CW)</text>
+<line x1="446.40" y1="230.00" x2="446.40" y2="212.00" stroke="#111111" stroke-width="2.0"/>
+<line x1="451.40" y1="212.00" x2="441.40" y2="212.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="451.40" y1="216.00" x2="441.40" y2="216.00" stroke="#111111" stroke-width="1.2"/>
+<text x="454.4" y="215" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="start">12" N1</text>
+<line x1="573.60" y1="278.00" x2="573.60" y2="296.00" stroke="#111111" stroke-width="2.0"/>
+<line x1="568.60" y1="296.00" x2="578.60" y2="296.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="568.60" y1="292.00" x2="578.60" y2="292.00" stroke="#111111" stroke-width="1.2"/>
+<text x="581.6" y="295" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="start">6" N2</text>
+<line x1="380.00" y1="254.00" x2="362.00" y2="254.00" stroke="#111111" stroke-width="2.0"/>
+<line x1="362.00" y1="249.00" x2="362.00" y2="259.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="366.00" y1="249.00" x2="366.00" y2="259.00" stroke="#111111" stroke-width="1.2"/>
+<text x="358" y="269.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="end">8" N3</text>
+<line x1="640.00" y1="254.00" x2="658.00" y2="254.00" stroke="#111111" stroke-width="2.0"/>
+<line x1="658.00" y1="259.00" x2="658.00" y2="249.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="654.00" y1="259.00" x2="654.00" y2="249.00" stroke="#111111" stroke-width="1.2"/>
+<text x="662" y="269.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="start">8" N4</text>
+<path d="M 40.00,139.00 L 148.90,139.00 L 158.90,150.00 L 148.90,161.00 L 40.00,161.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
+<text x="94.44999999999999" y="153" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">FROM C-101 OVERHEAD</text>
+<text x="94.44999999999999" y="172" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle">10-DD-01-PR-PID-0001</text>
+<defs><marker id="a11111112" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0,0.6 L 10,5 L 0,9.4 L 3,5 Z" fill="#111111" stroke="#111111" stroke-width="0.4" stroke-linejoin="round"/></marker></defs>
+<path d="M 158.90,150.00 L 438.40,150.00 Q 446.40,150.00 446.40,158.00 L 446.40,203.60" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 40.00,245.00 L 73.00,245.00 L 80.00,254.00 L 73.00,263.00 L 40.00,263.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
+<text x="56.5" y="257.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">CWS</text>
+<path d="M 80.00,254.00 L 250.00,254.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<line x1="221.00" y1="262.00" x2="221.00" y2="246.00" stroke="#111111" stroke-width="1.2"/>
+<path d="M 214.00,261.00 L 214.00,247.00 L 228.00,261.00 L 228.00,247.00" fill="none" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 250.00,254.00 L 353.60,254.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 658.00,254.00 L 659.00,254.00 Q 660.00,254.00 660.00,253.00 L 660.00,212.00 Q 660.00,204.00 668.00,204.00 L 1016.00,204.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<line x1="668.00" y1="213.00" x2="652.00" y2="213.00" stroke="#111111" stroke-width="1.2"/>
+<path d="M 667.00,220.00 L 653.00,220.00 L 667.00,206.00 L 653.00,206.00" fill="none" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<line x1="709.00" y1="204.00" x2="709.00" y2="182.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="709.0" cy="168.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="709.0" y="165.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">TI</text>
+<text x="709.0" y="177.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0206</text>
+<path d="M 1016.00,195.00 L 1049.00,195.00 L 1056.00,204.00 L 1049.00,213.00 L 1016.00,213.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
+<text x="1032.5" y="207.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">CWR</text>
+<path d="M 545.0,440 L 895.0,440 A 25.0 50.0 0 0 1 895.0,540 L 545.0,540 A 25.0 50.0 0 0 1 545.0,440 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="545.00" y1="440.00" x2="545.00" y2="540.00" stroke="#9aa3af" stroke-width="0.6"/>
+<line x1="895.00" y1="440.00" x2="895.00" y2="540.00" stroke="#9aa3af" stroke-width="0.6"/>
+<line x1="551.00" y1="455.00" x2="855.00" y2="455.00" stroke="#4a5363" stroke-width="0.7" stroke-dasharray="4,3"/>
+<text x="889.0" y="458.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="end">HHLL</text>
+<line x1="551.00" y1="468.00" x2="855.00" y2="468.00" stroke="#4a5363" stroke-width="0.7" stroke-dasharray="4,3"/>
+<text x="889.0" y="471.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="end">HLL</text>
+<line x1="551.00" y1="490.00" x2="855.00" y2="490.00" stroke="#4a5363" stroke-width="0.7" stroke-dasharray="4,3"/>
+<text x="889.0" y="493.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="end">NLL</text>
+<line x1="551.00" y1="512.00" x2="855.00" y2="512.00" stroke="#4a5363" stroke-width="0.7" stroke-dasharray="4,3"/>
+<text x="889.0" y="515.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="end">LLL</text>
+<line x1="551.00" y1="525.00" x2="855.00" y2="525.00" stroke="#4a5363" stroke-width="0.7" stroke-dasharray="4,3"/>
+<text x="889.0" y="528.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="end">LLLL</text>
+<text x="720.0" y="482.0" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">D-101</text>
+<line x1="700.50" y1="485.00" x2="739.50" y2="485.00" stroke="#111111" stroke-width="1"/>
+<text x="860.0" y="52" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">D-101</text>
+<line x1="843.50" y1="55.00" x2="876.50" y2="55.00" stroke="#111111" stroke-width="1"/>
+<text x="860.0" y="67" font-size="9.5" font-weight="normal" fill="#111111" text-anchor="middle">REFLUX DRUM</text>
+<text x="767.9" y="81.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">DES PRESS : 3.5 barg / FV</text>
+<text x="767.9" y="93.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">DES TEMP  : 150 degC</text>
+<text x="767.9" y="105.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">SIZE      : 1400 ID x 4200 T/T mm</text>
+<line x1="574.00" y1="440.00" x2="574.00" y2="422.00" stroke="#111111" stroke-width="2.0"/>
+<line x1="579.00" y1="422.00" x2="569.00" y2="422.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="579.00" y1="426.00" x2="569.00" y2="426.00" stroke="#111111" stroke-width="1.2"/>
+<text x="582.0" y="425" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="start">6" N1</text>
+<line x1="700.00" y1="440.00" x2="700.00" y2="422.00" stroke="#111111" stroke-width="2.0"/>
+<line x1="705.00" y1="422.00" x2="695.00" y2="422.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="705.00" y1="426.00" x2="695.00" y2="426.00" stroke="#111111" stroke-width="1.2"/>
+<text x="708.0" y="425" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="start">2" N2</text>
+<line x1="800.00" y1="440.00" x2="800.00" y2="422.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="805.00" y1="422.00" x2="795.00" y2="422.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="805.00" y1="426.00" x2="795.00" y2="426.00" stroke="#111111" stroke-width="1.2"/>
+<text x="808.0" y="425" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="start">2" N3</text>
+<line x1="864.00" y1="440.00" x2="864.00" y2="422.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="869.00" y1="422.00" x2="859.00" y2="422.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="869.00" y1="426.00" x2="859.00" y2="426.00" stroke="#111111" stroke-width="1.2"/>
+<text x="872.0" y="425" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="start">2" N4</text>
+<line x1="920.00" y1="490.00" x2="938.00" y2="490.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="938.00" y1="495.00" x2="938.00" y2="485.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="934.00" y1="495.00" x2="934.00" y2="485.00" stroke="#111111" stroke-width="1.2"/>
+<text x="942.0" y="505.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="start">2" LG</text>
+<line x1="640.00" y1="540.00" x2="640.00" y2="558.00" stroke="#111111" stroke-width="2.0"/>
+<line x1="635.00" y1="558.00" x2="645.00" y2="558.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="635.00" y1="554.00" x2="645.00" y2="554.00" stroke="#111111" stroke-width="1.2"/>
+<text x="648.0" y="557" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="start">4" N5</text>
+<path d="M 573.60,296.00 L 573.60,413.60" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 700.00,422.00 L 700.00,356.00 Q 700.00,348.00 708.00,348.00 L 978.00,348.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<line x1="729.00" y1="348.00" x2="729.00" y2="322.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="729.0" cy="308.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="729.0" y="305.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PT</text>
+<text x="729.0" y="317.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0201</text>
+<path d="M 748.00,354.00 L 748.00,342.00 L 757.00,348.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 766.00,354.00 L 766.00,342.00 L 757.00,348.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="757.0" y="369.0" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle">CSO</text>
+<path d="M 779.00,354.00 L 779.00,342.00 L 788.00,348.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 797.00,354.00 L 797.00,342.00 L 788.00,348.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<circle cx="788.00" cy="348.00" r="3" fill="#111111"/>
+<line x1="788.00" y1="348.00" x2="788.00" y2="335.00" stroke="#111111" stroke-width="1.2"/>
+<path d="M 779.00,335.00 L 779.31,332.67 L 780.21,330.50 L 781.64,328.64 L 783.50,327.21 L 785.67,326.31 L 788.00,326.00 L 790.33,326.31 L 792.50,327.21 L 794.36,328.64 L 795.79,330.50 L 796.69,332.67 L 797.00,335.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="802.0" y="323.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="start">PV-0201</text>
+<text x="802.0" y="333.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">FO</text>
+<path d="M 810.00,354.00 L 810.00,342.00 L 819.00,348.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 828.00,354.00 L 828.00,342.00 L 819.00,348.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="819.0" y="369.0" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle">CSO</text>
+<path d="M 1150.00,337.00 L 1250.00,337.00 L 1260.00,348.00 L 1250.00,359.00 L 1150.00,359.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
+<text x="1200.0" y="351.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">TO FLARE</text>
+<text x="1200.0" y="370.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle">10-DD-05-PR-PID-0001</text>
+<path d="M 978.00,348.00 L 1141.60,348.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<rect x="715.0" y="246.0" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<circle cx="729.0" cy="260.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<line x1="715.00" y1="260.00" x2="743.00" y2="260.00" stroke="#111111" stroke-width="0.9"/>
+<text x="729.0" y="257.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PIC</text>
+<text x="729.0" y="269.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0201</text>
+<defs><marker id="pidSig" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#111111"/></marker></defs>
+<path d="M 729.00,294.00 L 729.00,274.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<path d="M 729.00,274.00 L 788.00,274.00 L 788.00,326.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<text x="828.0" y="286.0" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="start">NOTE 3</text>
+<line x1="800.00" y1="422.00" x2="800.00" y2="404.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="800.0" cy="390" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="800.0" y="387.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">LT</text>
+<text x="800.0" y="399.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0203</text>
+<rect x="720.0" y="376" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<circle cx="734.0" cy="390" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<line x1="720.00" y1="390.00" x2="748.00" y2="390.00" stroke="#111111" stroke-width="0.9"/>
+<text x="734.0" y="387.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">LIC</text>
+<text x="734.0" y="399.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0203</text>
+<text x="717.0" y="384" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="end">H/L</text>
+<path d="M 786.00,390.00 L 748.00,390.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<line x1="864.00" y1="422.00" x2="864.00" y2="404.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="864.0" cy="390" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="864.0" y="387.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">LT</text>
+<text x="864.0" y="399.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0204</text>
+<rect x="913.0" y="373" width="34" height="34" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<path d="M 930.00,373.00 L 947.00,390.00 L 930.00,407.00 L 913.00,390.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<line x1="918.10" y1="390.00" x2="941.90" y2="390.00" stroke="#111111" stroke-width="0.9"/>
+<text x="930.0" y="387.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">LSLL</text>
+<text x="930.0" y="399.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0204</text>
+<path d="M 878.00,390.00 L 913.00,390.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<rect x="983.0" y="373" width="34" height="34" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<path d="M 1000.00,373.00 L 1017.00,390.00 L 1000.00,407.00 L 983.00,390.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<line x1="988.10" y1="390.00" x2="1011.90" y2="390.00" stroke="#111111" stroke-width="0.9"/>
+<text x="1000.0" y="387.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">I</text>
+<text x="1000.0" y="399.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0205</text>
+<path d="M 947.00,390.00 L 983.00,390.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<line x1="938.00" y1="490.00" x2="970.00" y2="490.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="984.0" cy="490.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="984.0" y="487.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">LG</text>
+<text x="984.0" y="499.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0203</text>
+<path d="M 640.00,558.00 L 640.00,566.00 Q 640.00,574.00 632.00,574.00 L 351.00,574.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="623.0" cy="574.0" r="3" fill="#111111"/>
+<circle cx="351.0" cy="574.0" r="3" fill="#111111"/>
+<path d="M 438.00,924.00 L 472.00,924.00 L 455.00,902.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="miter"/>
+<circle cx="455" cy="900" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<path d="M 472,900 L 472,871 L 463,871 L 463,885.00" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="461.00" y1="871.00" x2="474.00" y2="871.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="461.00" y1="867.00" x2="474.00" y2="867.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="438.00" y1="900.00" x2="428.00" y2="900.00" stroke="#111111" stroke-width="2.0"/>
+<line x1="428.00" y1="895.00" x2="428.00" y2="905.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="455.00" y1="924.00" x2="455.00" y2="933.00" stroke="#111111" stroke-width="1.2"/>
+<circle cx="455" cy="943" r="10" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="455" y="946.5" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="middle">M</text>
+<text x="402.2" y="951" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">P-101A</text>
+<line x1="382.40" y1="954.00" x2="422.00" y2="954.00" stroke="#111111" stroke-width="1"/>
+<path d="M 351.00,574.00 L 351.00,648.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 345.00,586.00 L 357.00,586.00 L 351.00,595.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 345.00,604.00 L 357.00,604.00 L 351.00,595.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<line x1="351.00" y1="623.00" x2="321.00" y2="623.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="307.0" cy="623.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="307.0" y="620.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PI</text>
+<text x="307.0" y="632.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0207A</text>
+<path d="M 351.00,648.00 L 351.00,892.00 Q 351.00,900.00 359.00,900.00 L 419.60,900.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 688.00,924.00 L 722.00,924.00 L 705.00,902.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="miter"/>
+<circle cx="705" cy="900" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<path d="M 722,900 L 722,871 L 713,871 L 713,885.00" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="711.00" y1="871.00" x2="724.00" y2="871.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="711.00" y1="867.00" x2="724.00" y2="867.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="688.00" y1="900.00" x2="678.00" y2="900.00" stroke="#111111" stroke-width="2.0"/>
+<line x1="678.00" y1="895.00" x2="678.00" y2="905.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="705.00" y1="924.00" x2="705.00" y2="933.00" stroke="#111111" stroke-width="1.2"/>
+<circle cx="705" cy="943" r="10" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="705" y="946.5" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="middle">M</text>
+<text x="652.2" y="951" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">P-101B</text>
+<line x1="632.40" y1="954.00" x2="672.00" y2="954.00" stroke="#111111" stroke-width="1"/>
+<path d="M 623.00,574.00 L 623.00,648.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 617.00,586.00 L 629.00,586.00 L 623.00,595.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 617.00,604.00 L 629.00,604.00 L 623.00,595.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<line x1="623.00" y1="623.00" x2="593.00" y2="623.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="579.0" cy="623.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="579.0" y="620.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PI</text>
+<text x="579.0" y="632.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0207B</text>
+<path d="M 623.00,648.00 L 623.00,892.00 Q 623.00,900.00 631.00,900.00 L 669.60,900.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 467.50,867.00 L 467.50,775.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<line x1="467.50" y1="848.00" x2="437.50" y2="848.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="423.5" cy="848.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="423.5" y="845.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PI</text>
+<text x="423.5" y="857.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0208A</text>
+<path d="M 473.50,829.00 L 461.50,829.00 L 467.50,820.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 473.50,811.00 L 461.50,811.00 L 467.50,820.00 Z" fill="#111111" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 473.50,799.00 L 461.50,799.00 L 467.50,790.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 473.50,781.00 L 461.50,781.00 L 467.50,790.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 717.50,867.00 L 717.50,667.00 Q 717.50,659.00 725.50,659.00 L 804.50,659.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<line x1="717.50" y1="848.00" x2="687.50" y2="848.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="673.5" cy="848.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="673.5" y="845.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PI</text>
+<text x="673.5" y="857.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0208B</text>
+<path d="M 723.50,829.00 L 711.50,829.00 L 717.50,820.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 723.50,811.00 L 711.50,811.00 L 717.50,820.00 Z" fill="#111111" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 723.50,799.00 L 711.50,799.00 L 717.50,790.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 723.50,781.00 L 711.50,781.00 L 717.50,790.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<circle cx="717.5" cy="760.0" r="3" fill="#111111"/>
+<circle cx="804.5" cy="659.0" r="3" fill="#111111"/>
+<path d="M 467.50,775.00 L 467.50,767.50 Q 467.50,760.00 475.00,760.00 L 717.50,760.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 804.50,659.00 L 862.10,659.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<line x1="820.00" y1="667.00" x2="820.00" y2="651.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="825.00" y1="667.00" x2="825.00" y2="651.00" stroke="#111111" stroke-width="1.2"/>
+<line x1="822.50" y1="667.00" x2="822.50" y2="689.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="822.5" cy="703.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="822.5" y="700.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">FT</text>
+<text x="822.5" y="712.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0202</text>
+<path d="M 841.50,665.00 L 841.50,653.00 L 850.50,659.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 859.50,665.00 L 859.50,653.00 L 850.50,659.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<circle cx="850.50" cy="659.00" r="3" fill="#111111"/>
+<line x1="850.50" y1="659.00" x2="850.50" y2="672.00" stroke="#111111" stroke-width="1.2"/>
+<path d="M 841.50,672.00 L 841.81,674.33 L 842.71,676.50 L 844.14,678.36 L 846.00,679.79 L 848.17,680.69 L 850.50,681.00 L 852.83,680.69 L 855.00,679.79 L 856.86,678.36 L 858.29,676.50 L 859.19,674.33 L 859.50,672.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="864.5" y="678.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="start">FV-0202</text>
+<text x="864.5" y="688.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">FC</text>
+<path d="M 1150.00,648.00 L 1250.00,648.00 L 1260.00,659.00 L 1250.00,670.00 L 1150.00,670.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
+<text x="1200.0" y="662.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">TO C-101 REFLUX</text>
+<text x="1200.0" y="681.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle">10-DD-01-PR-PID-0001</text>
+<path d="M 870.50,659.00 L 1141.60,659.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<rect x="808.5" y="741.0" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<circle cx="822.5" cy="755.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<line x1="808.50" y1="755.00" x2="836.50" y2="755.00" stroke="#111111" stroke-width="0.9"/>
+<text x="822.5" y="752.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">FIC</text>
+<text x="822.5" y="764.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0202</text>
+<path d="M 822.50,717.00 L 822.50,741.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<path d="M 822.50,741.00 L 850.50,741.00 L 850.50,681.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<path d="M 804.50,659.00 L 804.50,907.00 Q 804.50,909.00 806.50,909.00 L 808.50,909.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 808.50,909.00 L 842.10,909.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 821.50,915.00 L 821.50,903.00 L 830.50,909.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 839.50,915.00 L 839.50,903.00 L 830.50,909.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<circle cx="830.50" cy="909.00" r="3" fill="#111111"/>
+<line x1="830.50" y1="909.00" x2="830.50" y2="896.00" stroke="#111111" stroke-width="1.2"/>
+<path d="M 821.50,896.00 L 821.81,893.67 L 822.71,891.50 L 824.14,889.64 L 826.00,888.21 L 828.17,887.31 L 830.50,887.00 L 832.83,887.31 L 835.00,888.21 L 836.86,889.64 L 838.29,891.50 L 839.19,893.67 L 839.50,896.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="844.5" y="884.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="start">LV-0203</text>
+<text x="844.5" y="894.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">FC</text>
+<path d="M 1150.00,898.00 L 1250.00,898.00 L 1260.00,909.00 L 1250.00,920.00 L 1150.00,920.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
+<text x="1200.0" y="912.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">TO PRODUCT TANK</text>
+<text x="1200.0" y="931.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle">10-DD-03-PR-PID-0001</text>
+<path d="M 850.50,909.00 L 1141.60,909.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<rect x="816.5" y="777.0" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<circle cx="830.5" cy="791.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<line x1="816.50" y1="791.00" x2="844.50" y2="791.00" stroke="#111111" stroke-width="0.9"/>
+<text x="830.5" y="788.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">LIC</text>
+<text x="830.5" y="800.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0203</text>
+<path d="M 830.50,805.00 L 830.50,887.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<text x="854.5" y="795.0" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="start">NOTE 1</text>
+<text x="330.0" y="1086" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">P-101A</text>
+<line x1="310.20" y1="1089.00" x2="349.80" y2="1089.00" stroke="#111111" stroke-width="1"/>
+<text x="330.0" y="1101" font-size="9.5" font-weight="normal" fill="#111111" text-anchor="middle">REFLUX PUMPS P-101A/B</text>
+<text x="272.1" y="1115.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">SPARING   : 2 x 100%</text>
+<text x="272.1" y="1127.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">CAPACITY  : 10 m3/h</text>
+<text x="272.1" y="1139.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">DIFF PRESS: 3.5 bar</text>
+<rect x="563" y="993" width="34" height="34" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<path d="M 580.00,993.00 L 597.00,1010.00 L 580.00,1027.00 L 563.00,1010.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<line x1="568.10" y1="1010.00" x2="591.90" y2="1010.00" stroke="#111111" stroke-width="0.9"/>
+<text x="580" y="1007.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">I</text>
+<text x="580" y="1019.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0205</text>
+<path d="M 563.00,1010.00 L 455.00,1010.00 L 455.00,953.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<path d="M 597.00,1010.00 L 705.00,1010.00 L 705.00,953.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<text x="604" y="1032" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="start">NOTE 2</text>
+<text x="302.65" y="144.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">12"-P-10101-A1-H</text>
+<text x="143.0" y="248.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">8"-CWS-10130-A1</text>
+<text x="869.0" y="198.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">8"-CWR-10131-A1</text>
+<text x="567.6" y="359.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 567.6 359.0)">6"-P-10102-A1-N</text>
+<text x="906.0" y="342.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">2"-P-10103-A1-N</text>
+<text x="487.0" y="568.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">4"-P-10104-A1-N</text>
+<text x="364.0" y="651.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 364.0 651.0)">3"-P-10105-A1-N</text>
+<text x="636.0" y="651.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 636.0 651.0)">3"-P-10107-A1-N</text>
+<text x="755.5" y="653.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">3"-P-10109-A1-N</text>
+<text x="917.5" y="651.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">3"-P-10110-A1-N</text>
+<text x="798.5" y="784.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 798.5 784.0)">2"-P-10111-A1-N</text>
+<line x1="623.00" y1="755.50" x2="623.00" y2="764.50" stroke="#ffffff" stroke-width="4"/>
+<line x1="617.00" y1="760.00" x2="629.00" y2="760.00" stroke="#111111" stroke-width="2.0"/>
+<rect x="1320" y="30" width="330" height="18" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="1485.0" y="43" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">GENERAL NOTES</text>
+<text x="1328" y="62" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">- Line class A1: carbon steel, 150# RF. Class A2: stainless steel</text>
+<text x="1338" y="73.5" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">316L.</text>
+<rect x="1320" y="92.0" width="330" height="18" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="1485.0" y="105.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">NOTES</text>
+<text x="1346" y="124.0" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">Reflux on flow control FIC-0202; distillate to storage on</text>
+<text x="1328" y="124.0" font-size="8.6" font-weight="bold" fill="#111111" text-anchor="start">1.</text>
+<text x="1346" y="135.5" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">drum level LIC-0203.</text>
+<text x="1346" y="150.0" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">Low-low level in the reflux drum stops both reflux pumps</text>
+<text x="1328" y="150.0" font-size="8.6" font-weight="bold" fill="#111111" text-anchor="start">2.</text>
+<text x="1346" y="161.5" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">(I-0205).</text>
+<text x="1346" y="176.0" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">PV-0201 vents inerts to flare; block valves car-sealed open,</text>
+<text x="1328" y="176.0" font-size="8.6" font-weight="bold" fill="#111111" text-anchor="start">3.</text>
+<text x="1346" y="187.5" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">no bypass.</text>
+<rect x="1320" y="988" width="330" height="170" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<line x1="1320.00" y1="1050.00" x2="1650.00" y2="1050.00" stroke="#111111" stroke-width="0.8"/>
+<line x1="1420.00" y1="988.00" x2="1420.00" y2="1050.00" stroke="#111111" stroke-width="0.8"/>
+<circle cx="1370.0" cy="1012.8" r="14.879999999999999" fill="#107865"/>
+<rect x="1365.8336" y="1003.5744" width="8.3328" height="18.4512" rx="4.1664" fill="#ffffff"/>
+<path d="M 1357.7984,1014.5856 L 1378.184,1014.5856 L 1378.184,1017.8592 L 1382.7968,1012.8 L 1378.184,1007.7407999999999 L 1378.184,1011.0143999999999 L 1357.7984,1011.0143999999999 Z" fill="#ffd166"/>
+<text x="1370.0" y="1037.6" font-size="9" font-weight="bold" fill="#2349ac" text-anchor="middle" letter-spacing="0.6">ACME PROCESS</text>
+<text x="1370.0" y="1045.66" font-size="7.5" font-weight="normal" fill="#b91c1c" text-anchor="middle" letter-spacing="0.8">SAMPLE LOGO</text>
+<text x="1428" y="1004" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="start">ACME PROCESS ENGINEERING</text>
+<text x="1428" y="1018" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">CLIENT: SAMPLE DISTILLERY</text>
+<text x="1428" y="1031" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">PROJECT: ETHANOL RECOVERY UNIT</text>
+<text x="1428" y="1044" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">UNIT: 10 DISTILLATION</text>
+<text x="1328" y="1064" font-size="7.5" font-weight="normal" fill="#4a5363" text-anchor="start">DRAWING TITLE</text>
+<text x="1485.0" y="1078" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">PIPING AND INSTRUMENTATION DIAGRAM (CONCEPTUAL)</text>
+<text x="1485.0" y="1092" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">ETHANOL COLUMN: OVERHEAD CONDENSER, REFLUX DRUM AND</text>
+<text x="1485.0" y="1104" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">REFLUX PUMPS</text>
+<line x1="1320.00" y1="1116.00" x2="1650.00" y2="1116.00" stroke="#111111" stroke-width="0.8"/>
+<text x="1325" y="1127" font-size="7.5" font-weight="normal" fill="#4a5363" text-anchor="start">DWG NO.</text>
+<text x="1325" y="1146" font-size="9" font-weight="bold" fill="#111111" text-anchor="start">10-DD-01-PR-PID-0002</text>
+<line x1="1488.00" y1="1116.00" x2="1488.00" y2="1158.00" stroke="#111111" stroke-width="0.8"/>
+<text x="1493" y="1127" font-size="7.5" font-weight="normal" fill="#4a5363" text-anchor="start">REV</text>
+<text x="1493" y="1146" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="start">A</text>
+<line x1="1526.00" y1="1116.00" x2="1526.00" y2="1158.00" stroke="#111111" stroke-width="0.8"/>
+<text x="1531" y="1127" font-size="7.5" font-weight="normal" fill="#4a5363" text-anchor="start">SHEET</text>
+<text x="1531" y="1146" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="start">2 of 2</text>
+<line x1="1582.00" y1="1116.00" x2="1582.00" y2="1158.00" stroke="#111111" stroke-width="0.8"/>
+<text x="1587" y="1127" font-size="7.5" font-weight="normal" fill="#4a5363" text-anchor="start">SCALE</text>
+<text x="1587" y="1146" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="start">NONE</text>
+<rect x="1320" y="913" width="330" height="75" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<line x1="1320.00" y1="913.00" x2="1650.00" y2="913.00" stroke="#111111" stroke-width="0.6"/>
+<line x1="1320.00" y1="928.00" x2="1650.00" y2="928.00" stroke="#111111" stroke-width="0.6"/>
+<line x1="1320.00" y1="943.00" x2="1650.00" y2="943.00" stroke="#111111" stroke-width="0.6"/>
+<line x1="1320.00" y1="958.00" x2="1650.00" y2="958.00" stroke="#111111" stroke-width="0.6"/>
+<line x1="1320.00" y1="973.00" x2="1650.00" y2="973.00" stroke="#111111" stroke-width="0.6"/>
+<text x="1331" y="984" font-size="7.8" font-weight="normal" fill="#4a5363" text-anchor="start">REV</text>
+<line x1="1358.00" y1="913.00" x2="1358.00" y2="988.00" stroke="#111111" stroke-width="0.6"/>
+<text x="1361" y="984" font-size="7.8" font-weight="normal" fill="#4a5363" text-anchor="start">DATE</text>
+<line x1="1420.00" y1="913.00" x2="1420.00" y2="988.00" stroke="#111111" stroke-width="0.6"/>
+<text x="1423" y="984" font-size="7.8" font-weight="normal" fill="#4a5363" text-anchor="start">DESCRIPTION</text>
+<line x1="1548.00" y1="913.00" x2="1548.00" y2="988.00" stroke="#111111" stroke-width="0.6"/>
+<text x="1551" y="984" font-size="7.8" font-weight="normal" fill="#4a5363" text-anchor="start">BY</text>
+<line x1="1584.00" y1="913.00" x2="1584.00" y2="988.00" stroke="#111111" stroke-width="0.6"/>
+<text x="1587" y="984" font-size="7.8" font-weight="normal" fill="#4a5363" text-anchor="start">CHK</text>
+<line x1="1620.00" y1="913.00" x2="1620.00" y2="988.00" stroke="#111111" stroke-width="0.6"/>
+<text x="1623" y="984" font-size="7.8" font-weight="normal" fill="#4a5363" text-anchor="start">APP</text>
+<text x="1331" y="969" font-size="8" font-weight="normal" fill="#111111" text-anchor="start">A</text>
+<text x="1361" y="969" font-size="8" font-weight="normal" fill="#111111" text-anchor="start">2026-11-25</text>
+<text x="1423" y="969" font-size="8" font-weight="normal" fill="#111111" text-anchor="start">Issued for review</text>
+<text x="1551" y="969" font-size="8" font-weight="normal" fill="#111111" text-anchor="start">AB</text>
+<text x="1587" y="969" font-size="8" font-weight="normal" fill="#111111" text-anchor="start">MT</text>
+<text x="1623" y="969" font-size="8" font-weight="normal" fill="#111111" text-anchor="start"></text>
+<rect x="1320" y="851" width="330" height="18" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="1485.0" y="864" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">UTILITY P&amp;IDs</text>
+<rect x="1328" y="872" width="40" height="14" fill="none" stroke="#111111" stroke-width="0.9"/>
+<text x="1348" y="882" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">CWS</text>
+<text x="1388" y="882" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">10-DD-07-PR-PID-0001</text>
+<rect x="1328" y="887" width="40" height="14" fill="none" stroke="#111111" stroke-width="0.9"/>
+<text x="1348" y="897" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">CWR</text>
+<text x="1388" y="897" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">10-DD-07-PR-PID-0001</text>
+<rect x="1320" y="773" width="330" height="18" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="1485.0" y="786" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">REFERENCE DRAWINGS</text>
+<text x="1328" y="804" font-size="7.8" font-weight="normal" fill="#4a5363" text-anchor="start">TITLE</text>
+<text x="1498" y="804" font-size="7.8" font-weight="normal" fill="#4a5363" text-anchor="start">DRAWING NO.</text>
+<text x="1328" y="819" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">P&amp;ID SYMBOLS AND LEGEND</text>
+<text x="1498" y="819" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">10-00-00-PR-PID-1001</text>
+<text x="1328" y="834" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">PFD ETHANOL COLUMN</text>
+<text x="1498" y="834" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">10-DD-01-PR-PFD-0001</text>
+<rect x="1114" y="40" width="196" height="24" fill="none" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="1212" y="57" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle">NOT FOR CONSTRUCTION</text>
+</svg>
