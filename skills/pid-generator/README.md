@@ -15,9 +15,9 @@ Claude asks first which P&ID you need, and the same build script draws either:
 
 The review checks only the rules that belong to the chosen level. A conceptual sheet is drawn in colour like the companion PFD skill (lines by service, filled equipment, a line-colour legend); a detailed sheet stays black and white, as issued engineering drawings are. Either can be switched with `color=True / False`.
 
-![Conceptual P&ID of the same drum](examples/flare-ko-drum-pid-conceptual.png)
+![Conceptual P&ID, ethanol column sheet 1, in colour](examples/ethanol-column-pid-1-conceptual.png)
 
-*The same knock-out drum as a conceptual P&ID: one script, `python3 build_flare_ko_drum_pid.py conceptual`. [PDF](examples/flare-ko-drum-pid-conceptual.pdf) · [Visio](examples/flare-ko-drum-pid-conceptual.vsdx) · [Review report](examples/flare-ko-drum-pid-conceptual_review.md)*
+*Conceptual P&ID in colour: ethanol column, sheet 1 (`python3 build_ethanol_column_pid.py conceptual`). [PDF](examples/ethanol-column-pid-1-conceptual.pdf) · [Visio](examples/ethanol-column-pid-1-conceptual.vsdx) · [Sheet 2](examples/ethanol-column-pid-2-conceptual.png) · [Flare drum, conceptual](examples/flare-ko-drum-pid-conceptual.png)*
 
 ## A two-sheet set: ethanol-water column
 
