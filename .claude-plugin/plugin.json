@@ -1,0 +1,21 @@
+{
+  "name": "pid-generator",
+  "version": "1.0.0",
+  "description": "Draw P&IDs with Claude by Toghraei's P&ID development rules (ISA-5.1, ISO 10628): line tags, valves and fittings, pump/control-valve/PSV typicals, instrumentation, title blocks, and an automatic rule review. SVG, PDF, PNG and Visio.",
+  "author": {
+    "name": "Alireza Banisharif",
+    "url": "https://github.com/alirezabanisharif"
+  },
+  "homepage": "https://github.com/alirezabanisharif/claude-pid-generator",
+  "repository": "https://github.com/alirezabanisharif/claude-pid-generator",
+  "license": "MIT",
+  "keywords": [
+    "p&id",
+    "piping",
+    "instrumentation",
+    "isa-5.1",
+    "process-engineering",
+    "visio"
+  ],
+  "skills": "./skills/"
+}

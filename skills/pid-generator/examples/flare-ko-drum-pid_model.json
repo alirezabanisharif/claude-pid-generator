@@ -1,0 +1,2134 @@
+{
+ "drawing": {
+  "number": "30-DD-01-PR-PID-0001",
+  "rev": "B",
+  "title": "Flare network: HC flare knock-out drum and flare pumps",
+  "sheet": "3 of 5",
+  "status": "IFD"
+ },
+ "equipment": {
+  "30-D-0004": {
+   "tag": "30-D-0004",
+   "kind": "vessel_h",
+   "box": [
+    400.0,
+    320.0,
+    920.0,
+    440.0
+   ],
+   "geom": {
+    "x": 400,
+    "y": 320,
+    "w": 520,
+    "h": 120,
+    "hw": 30.0
+   },
+   "rotating": false,
+   "callout": {
+    "NAME": "HC flare KO drum",
+    "DES PRESS": "7 barg / FV",
+    "DES TEMP": "250 degC",
+    "SIZE": "3000 ID x 9400 T/T mm",
+    "TRIM": "TR-FLG-00927-A12NR-PT"
+   },
+   "levels": {
+    "HHLL": 0.86,
+    "HLL": 0.72,
+    "NLL": 0.45,
+    "LLL": 0.25,
+    "LLLL": 0.14
+   },
+   "nozzles": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "relief": "open to the flare header (no block valve upstream)"
+  },
+  "30-P-0004A": {
+   "tag": "30-P-0004A",
+   "kind": "pump_c",
+   "box": [
+    453.0,
+    865.0,
+    499.0,
+    953.0
+   ],
+   "geom": {
+    "cx": 480,
+    "cy": 900,
+    "r": 17,
+    "facing": "right"
+   },
+   "rotating": true,
+   "callout": {
+    "NAME": "Flare pumps 30-P-0004A/B",
+    "SPARING": "2 x 100%",
+    "CAPACITY": "22 m3/h",
+    "DIFF PRESS": "1.8 bar",
+    "DENSITY": "600/1000 kg/m3"
+   },
+   "levels": {},
+   "nozzles": [
+    41,
+    42,
+    62,
+    65
+   ],
+   "suction": [
+    453,
+    900
+   ],
+   "discharge": [
+    492.5,
+    867
+   ],
+   "motor": [
+    480,
+    953
+   ],
+   "motor_node": 43
+  },
+  "30-P-0004B": {
+   "tag": "30-P-0004B",
+   "kind": "pump_c",
+   "box": [
+    733.0,
+    865.0,
+    779.0,
+    953.0
+   ],
+   "geom": {
+    "cx": 760,
+    "cy": 900,
+    "r": 17,
+    "facing": "right"
+   },
+   "rotating": true,
+   "callout": {
+    "NAME": "Flare pumps 30-P-0004A/B",
+    "SPARING": "2 x 100%",
+    "CAPACITY": "22 m3/h",
+    "DIFF PRESS": "1.8 bar",
+    "DENSITY": "600/1000 kg/m3"
+   },
+   "levels": {},
+   "nozzles": [
+    44,
+    45,
+    84,
+    87
+   ],
+   "suction": [
+    733,
+    900
+   ],
+   "discharge": [
+    772.5,
+    867
+   ],
+   "motor": [
+    760,
+    953
+   ],
+   "motor_node": 46
+  }
+ },
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "nozzle",
+   "pos": [
+    483.2,
+    302
+   ],
+   "owner": "30-D-0004",
+   "nkind": "inlet",
+   "size": "26\"",
+   "label": "N1",
+   "side": "top"
+  },
+  {
+   "id": 2,
+   "kind": "nozzle",
+   "pos": [
+    375.15,
+    346.4
+   ],
+   "owner": "30-D-0004",
+   "nkind": "process",
+   "size": "2\"",
+   "label": "N2",
+   "side": "left"
+  },
+  {
+   "id": 3,
+   "kind": "nozzle",
+   "pos": [
+    571.6,
+    302
+   ],
+   "owner": "30-D-0004",
+   "nkind": "instrument",
+   "size": "3\"",
+   "label": "N3",
+   "side": "top"
+  },
+  {
+   "id": 4,
+   "kind": "nozzle",
+   "pos": [
+    634.0,
+    302
+   ],
+   "owner": "30-D-0004",
+   "nkind": "instrument",
+   "size": "3\"",
+   "label": "N4",
+   "side": "top"
+  },
+  {
+   "id": 5,
+   "kind": "nozzle",
+   "pos": [
+    696.4,
+    302
+   ],
+   "owner": "30-D-0004",
+   "nkind": "vent",
+   "size": "3\"",
+   "label": "V",
+   "side": "top"
+  },
+  {
+   "id": 6,
+   "kind": "nozzle",
+   "pos": [
+    764.0,
+    302
+   ],
+   "owner": "30-D-0004",
+   "nkind": "manway",
+   "size": "24\"",
+   "label": "MH",
+   "side": "top"
+  },
+  {
+   "id": 7,
+   "kind": "nozzle",
+   "pos": [
+    847.2,
+    302
+   ],
+   "owner": "30-D-0004",
+   "nkind": "outlet",
+   "size": "30\"",
+   "label": "N5",
+   "side": "top"
+  },
+  {
+   "id": 8,
+   "kind": "nozzle",
+   "pos": [
+    938.0,
+    380.0
+   ],
+   "owner": "30-D-0004",
+   "nkind": "instrument",
+   "size": "2\"",
+   "label": "LG",
+   "side": "right"
+  },
+  {
+   "id": 9,
+   "kind": "nozzle",
+   "pos": [
+    382.0,
+    380.0
+   ],
+   "owner": "30-D-0004",
+   "nkind": "instrument",
+   "size": "1 1/2\"",
+   "label": "TW",
+   "side": "left"
+  },
+  {
+   "id": 10,
+   "kind": "nozzle",
+   "pos": [
+    660.0,
+    458
+   ],
+   "owner": "30-D-0004",
+   "nkind": "outlet",
+   "size": "6\"",
+   "label": "N6",
+   "side": "bottom"
+  },
+  {
+   "id": 11,
+   "kind": "nozzle",
+   "pos": [
+    826.4,
+    458
+   ],
+   "owner": "30-D-0004",
+   "nkind": "drain",
+   "size": "3\"",
+   "label": "D1",
+   "side": "bottom"
+  },
+  {
+   "id": 12,
+   "kind": "offpage",
+   "pos": [
+    150,
+    250
+   ],
+   "text": "FLARE HEADER",
+   "dwg": "30-DD-01-PR-PID-0001 SH 1",
+   "incoming": true,
+   "utility": false
+  },
+  {
+   "id": 13,
+   "kind": "valve",
+   "pos": [
+    321.0,
+    250.0
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": "LO",
+   "fp": true,
+   "size": null
+  },
+  {
+   "id": 14,
+   "kind": "point",
+   "pos": [
+    370.0,
+    250.0
+   ]
+  },
+  {
+   "id": 15,
+   "kind": "offpage",
+   "pos": [
+    80,
+    346.4
+   ],
+   "text": "LPS",
+   "dwg": null,
+   "incoming": true,
+   "utility": true
+  },
+  {
+   "id": 16,
+   "kind": "valve",
+   "pos": [
+    231.0,
+    346.4
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 17,
+   "kind": "branch",
+   "pos": [
+    259.0,
+    346.4
+   ],
+   "role": "drain"
+  },
+  {
+   "id": 18,
+   "kind": "valve",
+   "pos": [
+    259.0,
+    326.4
+   ],
+   "vtype": "gate",
+   "role": "drain",
+   "vpos": null,
+   "size": "3/4\""
+  },
+  {
+   "id": 19,
+   "kind": "end",
+   "pos": [
+    259.0,
+    312.4
+   ],
+   "role": "drain",
+   "to": null
+  },
+  {
+   "id": 20,
+   "kind": "check",
+   "pos": [
+    287.0,
+    346.4
+   ],
+   "tag": null
+  },
+  {
+   "id": 21,
+   "kind": "point",
+   "pos": [
+    316.0,
+    346.4
+   ]
+  },
+  {
+   "id": 22,
+   "kind": "instrument",
+   "pos": [
+    896.2,
+    228.0
+   ],
+   "tag": "PT-0110",
+   "func": "PT",
+   "loop": "0110",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 23,
+   "kind": "tap",
+   "pos": [
+    896.2,
+    272.0
+   ],
+   "inst": "PT-0110"
+  },
+  {
+   "id": 24,
+   "kind": "offpage",
+   "pos": [
+    1153.2,
+    272.0
+   ],
+   "text": "FLARE STACK",
+   "dwg": "30-DD-01-PR-PID-0004",
+   "incoming": false,
+   "utility": false
+  },
+  {
+   "id": 25,
+   "kind": "instrument",
+   "pos": [
+    571.6,
+    246
+   ],
+   "tag": "LT-0110",
+   "func": "LT",
+   "loop": "0110",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 26,
+   "kind": "instrument",
+   "pos": [
+    634.0,
+    246
+   ],
+   "tag": "LT-0111",
+   "func": "LT",
+   "loop": "0111",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 27,
+   "kind": "instrument",
+   "pos": [
+    571.6,
+    176
+   ],
+   "tag": "LI-0110",
+   "func": "LI",
+   "loop": "0110",
+   "loc": "central",
+   "ikind": "dcs"
+  },
+  {
+   "id": 28,
+   "kind": "instrument",
+   "pos": [
+    634.0,
+    176
+   ],
+   "tag": "LSLL-0111",
+   "func": "LSLL",
+   "loop": "0111",
+   "loc": "central",
+   "ikind": "sis"
+  },
+  {
+   "id": 29,
+   "kind": "instrument",
+   "pos": [
+    714.0,
+    176
+   ],
+   "tag": "I-0104",
+   "func": "I",
+   "loop": "0104",
+   "loc": "central",
+   "ikind": "sis"
+  },
+  {
+   "id": 30,
+   "kind": "instrument",
+   "pos": [
+    988.0,
+    380.0
+   ],
+   "tag": "LG-0110",
+   "func": "LG",
+   "loop": "0110",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 31,
+   "kind": "instrument",
+   "pos": [
+    332.0,
+    380.0
+   ],
+   "tag": "TT-0110",
+   "func": "TT",
+   "loop": "0110",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 32,
+   "kind": "instrument",
+   "pos": [
+    262.0,
+    380.0
+   ],
+   "tag": "TI-0110",
+   "func": "TI",
+   "loop": "0110",
+   "loc": "central",
+   "ikind": "dcs"
+  },
+  {
+   "id": 33,
+   "kind": "valve",
+   "pos": [
+    696.4,
+    285.0
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 34,
+   "kind": "point",
+   "pos": [
+    696.4,
+    266.0
+   ]
+  },
+  {
+   "id": 35,
+   "kind": "valve",
+   "pos": [
+    826.4,
+    479.0
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": "CSC",
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 36,
+   "kind": "offpage",
+   "pos": [
+    826.4,
+    618.0
+   ],
+   "text": "HCD",
+   "dwg": null,
+   "incoming": false,
+   "utility": true
+  },
+  {
+   "id": 37,
+   "kind": "onoff",
+   "pos": [
+    660.0,
+    480.0
+   ],
+   "tag": "SDV-0110",
+   "func": "SDV",
+   "loop": "0110",
+   "fail": "FC",
+   "station": null,
+   "setpoint": null,
+   "tip": [
+    681.0,
+    480.0
+   ]
+  },
+  {
+   "id": 38,
+   "kind": "tee",
+   "pos": [
+    633.0,
+    540.0
+   ],
+   "name": "tB",
+   "newtag": null
+  },
+  {
+   "id": 39,
+   "kind": "tee",
+   "pos": [
+    361.0,
+    540.0
+   ],
+   "name": "tA",
+   "newtag": null
+  },
+  {
+   "id": 40,
+   "kind": "instrument",
+   "pos": [
+    773.0,
+    480.0
+   ],
+   "tag": "I-0104",
+   "func": "I",
+   "loop": "0104",
+   "loc": "central",
+   "ikind": "sis"
+  },
+  {
+   "id": 41,
+   "kind": "nozzle",
+   "pos": [
+    453,
+    900
+   ],
+   "owner": "30-P-0004A",
+   "nkind": "suction"
+  },
+  {
+   "id": 42,
+   "kind": "nozzle",
+   "pos": [
+    492.5,
+    867
+   ],
+   "owner": "30-P-0004A",
+   "nkind": "discharge"
+  },
+  {
+   "id": 43,
+   "kind": "motor",
+   "pos": [
+    480,
+    953
+   ],
+   "owner": "30-P-0004A"
+  },
+  {
+   "id": 44,
+   "kind": "nozzle",
+   "pos": [
+    733,
+    900
+   ],
+   "owner": "30-P-0004B",
+   "nkind": "suction"
+  },
+  {
+   "id": 45,
+   "kind": "nozzle",
+   "pos": [
+    772.5,
+    867
+   ],
+   "owner": "30-P-0004B",
+   "nkind": "discharge"
+  },
+  {
+   "id": 46,
+   "kind": "motor",
+   "pos": [
+    760,
+    953
+   ],
+   "owner": "30-P-0004B"
+  },
+  {
+   "id": 47,
+   "kind": "valve",
+   "pos": [
+    361.0,
+    561.0
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 48,
+   "kind": "strainer",
+   "pos": [
+    361.0,
+    590.0
+   ],
+   "tag": "STR-0007A",
+   "temporary": true
+  },
+  {
+   "id": 49,
+   "kind": "reducer",
+   "pos": [
+    361.0,
+    618.0
+   ],
+   "sizes": "4\"x3\"",
+   "enlarger": false,
+   "ecc": "FOT"
+  },
+  {
+   "id": 50,
+   "kind": "instrument",
+   "pos": [
+    405.0,
+    645.0
+   ],
+   "tag": "PI-0112A",
+   "func": "PI",
+   "loop": "0112A",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 51,
+   "kind": "tap",
+   "pos": [
+    361.0,
+    645.0
+   ],
+   "inst": "PI-0112A"
+  },
+  {
+   "id": 52,
+   "kind": "point",
+   "pos": [
+    361.0,
+    672.0
+   ]
+  },
+  {
+   "id": 53,
+   "kind": "reducer",
+   "pos": [
+    492.5,
+    847.0
+   ],
+   "sizes": "2\"x3\"",
+   "enlarger": true,
+   "ecc": null
+  },
+  {
+   "id": 54,
+   "kind": "instrument",
+   "pos": [
+    448.5,
+    820.0
+   ],
+   "tag": "PI-0113A",
+   "func": "PI",
+   "loop": "0113A",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 55,
+   "kind": "tap",
+   "pos": [
+    492.5,
+    820.0
+   ],
+   "inst": "PI-0113A"
+  },
+  {
+   "id": 56,
+   "kind": "check",
+   "pos": [
+    492.5,
+    792.0
+   ],
+   "tag": null
+  },
+  {
+   "id": 57,
+   "kind": "branch",
+   "pos": [
+    492.5,
+    764.0
+   ],
+   "role": "drain"
+  },
+  {
+   "id": 58,
+   "kind": "valve",
+   "pos": [
+    512.5,
+    764.0
+   ],
+   "vtype": "gate",
+   "role": "drain",
+   "vpos": null,
+   "size": "3/4\""
+  },
+  {
+   "id": 59,
+   "kind": "end",
+   "pos": [
+    526.5,
+    764.0
+   ],
+   "role": "drain",
+   "to": null
+  },
+  {
+   "id": 60,
+   "kind": "valve",
+   "pos": [
+    492.5,
+    736.0
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 61,
+   "kind": "point",
+   "pos": [
+    492.5,
+    721.0
+   ]
+  },
+  {
+   "id": 62,
+   "kind": "nozzle",
+   "pos": [
+    492.24,
+    911.73
+   ],
+   "owner": "30-P-0004A",
+   "nkind": "drain"
+  },
+  {
+   "id": 63,
+   "kind": "valve",
+   "pos": [
+    516.24,
+    942.73
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null,
+   "role": "drain"
+  },
+  {
+   "id": 64,
+   "kind": "end",
+   "pos": [
+    516.24,
+    961.73
+   ],
+   "role": "drain",
+   "to": "HCD"
+  },
+  {
+   "id": 65,
+   "kind": "nozzle",
+   "pos": [
+    467.76,
+    888.27
+   ],
+   "owner": "30-P-0004A",
+   "nkind": "vent"
+  },
+  {
+   "id": 66,
+   "kind": "valve",
+   "pos": [
+    467.76,
+    853.27
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null,
+   "role": "vent"
+  },
+  {
+   "id": 67,
+   "kind": "point",
+   "pos": [
+    467.76,
+    834.27
+   ]
+  },
+  {
+   "id": 68,
+   "kind": "valve",
+   "pos": [
+    633.0,
+    561.0
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 69,
+   "kind": "strainer",
+   "pos": [
+    633.0,
+    590.0
+   ],
+   "tag": "STR-0007B",
+   "temporary": true
+  },
+  {
+   "id": 70,
+   "kind": "reducer",
+   "pos": [
+    633.0,
+    618.0
+   ],
+   "sizes": "4\"x3\"",
+   "enlarger": false,
+   "ecc": "FOT"
+  },
+  {
+   "id": 71,
+   "kind": "instrument",
+   "pos": [
+    677.0,
+    645.0
+   ],
+   "tag": "PI-0112B",
+   "func": "PI",
+   "loop": "0112B",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 72,
+   "kind": "tap",
+   "pos": [
+    633.0,
+    645.0
+   ],
+   "inst": "PI-0112B"
+  },
+  {
+   "id": 73,
+   "kind": "point",
+   "pos": [
+    633.0,
+    672.0
+   ]
+  },
+  {
+   "id": 74,
+   "kind": "reducer",
+   "pos": [
+    772.5,
+    847.0
+   ],
+   "sizes": "2\"x3\"",
+   "enlarger": true,
+   "ecc": null
+  },
+  {
+   "id": 75,
+   "kind": "instrument",
+   "pos": [
+    728.5,
+    820.0
+   ],
+   "tag": "PI-0113B",
+   "func": "PI",
+   "loop": "0113B",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 76,
+   "kind": "tap",
+   "pos": [
+    772.5,
+    820.0
+   ],
+   "inst": "PI-0113B"
+  },
+  {
+   "id": 77,
+   "kind": "check",
+   "pos": [
+    772.5,
+    792.0
+   ],
+   "tag": null
+  },
+  {
+   "id": 78,
+   "kind": "branch",
+   "pos": [
+    772.5,
+    764.0
+   ],
+   "role": "drain"
+  },
+  {
+   "id": 79,
+   "kind": "valve",
+   "pos": [
+    792.5,
+    764.0
+   ],
+   "vtype": "gate",
+   "role": "drain",
+   "vpos": null,
+   "size": "3/4\""
+  },
+  {
+   "id": 80,
+   "kind": "end",
+   "pos": [
+    806.5,
+    764.0
+   ],
+   "role": "drain",
+   "to": null
+  },
+  {
+   "id": 81,
+   "kind": "valve",
+   "pos": [
+    772.5,
+    736.0
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 82,
+   "kind": "tee",
+   "pos": [
+    772.5,
+    706.0
+   ],
+   "name": "j",
+   "newtag": "4\"-FLL-00917-A12NR-E"
+  },
+  {
+   "id": 83,
+   "kind": "offpage",
+   "pos": [
+    1202.5,
+    671.0
+   ],
+   "text": "SLOP TANK",
+   "dwg": "30-DD-05-PR-PID-0002",
+   "incoming": false,
+   "utility": false
+  },
+  {
+   "id": 84,
+   "kind": "nozzle",
+   "pos": [
+    772.24,
+    911.73
+   ],
+   "owner": "30-P-0004B",
+   "nkind": "drain"
+  },
+  {
+   "id": 85,
+   "kind": "valve",
+   "pos": [
+    796.24,
+    942.73
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null,
+   "role": "drain"
+  },
+  {
+   "id": 86,
+   "kind": "end",
+   "pos": [
+    796.24,
+    961.73
+   ],
+   "role": "drain",
+   "to": "HCD"
+  },
+  {
+   "id": 87,
+   "kind": "nozzle",
+   "pos": [
+    747.76,
+    888.27
+   ],
+   "owner": "30-P-0004B",
+   "nkind": "vent"
+  },
+  {
+   "id": 88,
+   "kind": "valve",
+   "pos": [
+    747.76,
+    853.27
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null,
+   "role": "vent"
+  },
+  {
+   "id": 89,
+   "kind": "point",
+   "pos": [
+    747.76,
+    834.27
+   ]
+  },
+  {
+   "id": 90,
+   "kind": "instrument",
+   "pos": [
+    620,
+    1010
+   ],
+   "tag": "UY-0101",
+   "func": "UY",
+   "loop": "0101",
+   "loc": "central",
+   "ikind": "plc"
+  },
+  {
+   "id": 91,
+   "kind": "instrument",
+   "pos": [
+    540,
+    1066
+   ],
+   "tag": "LI-0110",
+   "func": "LI",
+   "loop": "0110",
+   "loc": "central",
+   "ikind": "dcs"
+  },
+  {
+   "id": 92,
+   "kind": "instrument",
+   "pos": [
+    700,
+    1066
+   ],
+   "tag": "I-0104",
+   "func": "I",
+   "loop": "0104",
+   "loc": "central",
+   "ikind": "sis"
+  }
+ ],
+ "edges": [
+  {
+   "a": 12,
+   "b": 13,
+   "run": 1,
+   "minor": false,
+   "signal": false,
+   "tag": "26\"-FLG-00907-A12NR-PT"
+  },
+  {
+   "a": 13,
+   "b": 14,
+   "run": 1,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 14,
+   "b": 1,
+   "run": 2,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 15,
+   "b": 16,
+   "run": 3,
+   "minor": true,
+   "signal": false,
+   "tag": "2\"-LPS-00616-A62NR-E"
+  },
+  {
+   "a": 17,
+   "b": 18,
+   "run": 3,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 18,
+   "b": 19,
+   "run": 3,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 16,
+   "b": 17,
+   "run": 3,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 17,
+   "b": 20,
+   "run": 3,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 20,
+   "b": 21,
+   "run": 3,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 21,
+   "b": 2,
+   "run": 4,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 23,
+   "b": 22,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 7,
+   "b": 23,
+   "run": 5,
+   "minor": false,
+   "signal": false,
+   "tag": "30\"-FLG-00916-A12NR-PT"
+  },
+  {
+   "a": 23,
+   "b": 24,
+   "run": 5,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 3,
+   "b": 25,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 4,
+   "b": 26,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 25,
+   "b": 27,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  },
+  {
+   "a": 26,
+   "b": 28,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  },
+  {
+   "a": 28,
+   "b": 29,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  },
+  {
+   "a": 8,
+   "b": 30,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 9,
+   "b": 31,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 31,
+   "b": 32,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  },
+  {
+   "a": 5,
+   "b": 33,
+   "run": 6,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 33,
+   "b": 34,
+   "run": 6,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 11,
+   "b": 35,
+   "run": 7,
+   "minor": true,
+   "signal": false,
+   "tag": "3\"-HCD-00518-A13SR-UG"
+  },
+  {
+   "a": 35,
+   "b": 36,
+   "run": 7,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 10,
+   "b": 37,
+   "run": 8,
+   "minor": false,
+   "signal": false,
+   "tag": "6\"-FLL-00911-A12NR-E"
+  },
+  {
+   "a": 37,
+   "b": 38,
+   "run": 8,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 38,
+   "b": 39,
+   "run": 8,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 40,
+   "b": 37,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  },
+  {
+   "a": 39,
+   "b": 47,
+   "run": 9,
+   "minor": false,
+   "signal": false,
+   "tag": "4\"-FLL-00912-A12NR-E"
+  },
+  {
+   "a": 47,
+   "b": 48,
+   "run": 9,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 48,
+   "b": 49,
+   "run": 9,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 51,
+   "b": 50,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 49,
+   "b": 51,
+   "run": 9,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 51,
+   "b": 52,
+   "run": 9,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 52,
+   "b": 41,
+   "run": 10,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 42,
+   "b": 53,
+   "run": 11,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 55,
+   "b": 54,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 53,
+   "b": 55,
+   "run": 11,
+   "minor": false,
+   "signal": false,
+   "tag": "3\"-FLL-00913-A12NR-E"
+  },
+  {
+   "a": 55,
+   "b": 56,
+   "run": 11,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 57,
+   "b": 58,
+   "run": 11,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 58,
+   "b": 59,
+   "run": 11,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 56,
+   "b": 57,
+   "run": 11,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 57,
+   "b": 60,
+   "run": 11,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 60,
+   "b": 61,
+   "run": 11,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 62,
+   "b": 63,
+   "run": 12,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 63,
+   "b": 64,
+   "run": 12,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 65,
+   "b": 66,
+   "run": 13,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 66,
+   "b": 67,
+   "run": 13,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 38,
+   "b": 68,
+   "run": 14,
+   "minor": false,
+   "signal": false,
+   "tag": "4\"-FLL-00914-A12NR-E"
+  },
+  {
+   "a": 68,
+   "b": 69,
+   "run": 14,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 69,
+   "b": 70,
+   "run": 14,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 72,
+   "b": 71,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 70,
+   "b": 72,
+   "run": 14,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 72,
+   "b": 73,
+   "run": 14,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 73,
+   "b": 44,
+   "run": 15,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 45,
+   "b": 74,
+   "run": 16,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 76,
+   "b": 75,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 74,
+   "b": 76,
+   "run": 16,
+   "minor": false,
+   "signal": false,
+   "tag": "3\"-FLL-00915-A12NR-E"
+  },
+  {
+   "a": 76,
+   "b": 77,
+   "run": 16,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 78,
+   "b": 79,
+   "run": 16,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 79,
+   "b": 80,
+   "run": 16,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 77,
+   "b": 78,
+   "run": 16,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 78,
+   "b": 81,
+   "run": 16,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 81,
+   "b": 82,
+   "run": 16,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 82,
+   "b": 83,
+   "run": 16,
+   "minor": false,
+   "signal": false,
+   "tag": "4\"-FLL-00917-A12NR-E"
+  },
+  {
+   "a": 84,
+   "b": 85,
+   "run": 17,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 85,
+   "b": 86,
+   "run": 17,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 87,
+   "b": 88,
+   "run": 18,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 88,
+   "b": 89,
+   "run": 18,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 61,
+   "b": 82,
+   "run": 19,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 91,
+   "b": 90,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  },
+  {
+   "a": 92,
+   "b": 90,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  },
+  {
+   "a": 90,
+   "b": 43,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  },
+  {
+   "a": 90,
+   "b": 46,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  }
+ ],
+ "pieces": [
+  {
+   "tags": [
+    "26\"-FLG-00907-A12NR-PT"
+   ],
+   "nodes": [
+    1,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "tags": [
+    "2\"-LPS-00616-A62NR-E"
+   ],
+   "nodes": [
+    2,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "tags": [
+    "30\"-FLG-00916-A12NR-PT"
+   ],
+   "nodes": [
+    7,
+    23,
+    24
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    5,
+    33,
+    34
+   ]
+  },
+  {
+   "tags": [
+    "3\"-HCD-00518-A13SR-UG"
+   ],
+   "nodes": [
+    11,
+    35,
+    36
+   ]
+  },
+  {
+   "tags": [
+    "6\"-FLL-00911-A12NR-E"
+   ],
+   "nodes": [
+    10,
+    37,
+    38,
+    39
+   ]
+  },
+  {
+   "tags": [
+    "4\"-FLL-00912-A12NR-E"
+   ],
+   "nodes": [
+    39,
+    47,
+    48,
+    49
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    41,
+    49,
+    51,
+    52
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    42,
+    53
+   ]
+  },
+  {
+   "tags": [
+    "3\"-FLL-00913-A12NR-E"
+   ],
+   "nodes": [
+    53,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    82
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    62,
+    63,
+    64
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    65,
+    66,
+    67
+   ]
+  },
+  {
+   "tags": [
+    "4\"-FLL-00914-A12NR-E"
+   ],
+   "nodes": [
+    38,
+    68,
+    69,
+    70
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    44,
+    70,
+    72,
+    73
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    45,
+    74
+   ]
+  },
+  {
+   "tags": [
+    "3\"-FLL-00915-A12NR-E"
+   ],
+   "nodes": [
+    74,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82
+   ]
+  },
+  {
+   "tags": [
+    "4\"-FLL-00917-A12NR-E"
+   ],
+   "nodes": [
+    82,
+    83
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    84,
+    85,
+    86
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    87,
+    88,
+    89
+   ]
+  }
+ ],
+ "signals": [
+  {
+   "a": 25,
+   "b": 27,
+   "kind": "electric"
+  },
+  {
+   "a": 26,
+   "b": 28,
+   "kind": "electric"
+  },
+  {
+   "a": 28,
+   "b": 29,
+   "kind": "electric"
+  },
+  {
+   "a": 31,
+   "b": 32,
+   "kind": "electric"
+  },
+  {
+   "a": 40,
+   "b": 37,
+   "kind": "electric"
+  },
+  {
+   "a": 91,
+   "b": 90,
+   "kind": "electric"
+  },
+  {
+   "a": 92,
+   "b": 90,
+   "kind": "electric"
+  },
+  {
+   "a": 90,
+   "b": 43,
+   "kind": "electric"
+  },
+  {
+   "a": 90,
+   "b": 46,
+   "kind": "electric"
+  }
+ ],
+ "connectors": [
+  {
+   "node": 12,
+   "text": "FLARE HEADER",
+   "dwg": "30-DD-01-PR-PID-0001 SH 1",
+   "utility": false,
+   "pos": [
+    150,
+    250
+   ],
+   "incoming": true,
+   "box": [
+    39.0,
+    238.0,
+    151.0,
+    275.0
+   ]
+  },
+  {
+   "node": 15,
+   "text": "LPS",
+   "dwg": null,
+   "utility": true,
+   "pos": [
+    80,
+    346.4
+   ],
+   "incoming": true,
+   "box": [
+    39.0,
+    336.4,
+    81.0,
+    356.4
+   ]
+  },
+  {
+   "node": 24,
+   "text": "FLARE STACK",
+   "dwg": "30-DD-01-PR-PID-0004",
+   "utility": false,
+   "pos": [
+    1153.2,
+    272.0
+   ],
+   "incoming": false,
+   "box": [
+    1152.2,
+    260.0,
+    1264.2,
+    297.0
+   ]
+  },
+  {
+   "node": 36,
+   "text": "HCD",
+   "dwg": null,
+   "utility": true,
+   "pos": [
+    826.4,
+    618.0
+   ],
+   "incoming": false,
+   "box": [
+    816.4,
+    617.0,
+    836.4,
+    659.0
+   ]
+  },
+  {
+   "node": 83,
+   "text": "SLOP TANK",
+   "dwg": "30-DD-05-PR-PID-0002",
+   "utility": false,
+   "pos": [
+    1202.5,
+    671.0
+   ],
+   "incoming": false,
+   "box": [
+    1201.5,
+    659.0,
+    1313.5,
+    696.0
+   ]
+  }
+ ],
+ "notes": [
+  "All hydrocarbon drains go to the closed HC drain system.",
+  "At level H the duty pump starts, at HH the standby pump starts; both stop at level L.",
+  "Low-low level in the drum closes SDV-0110 and stops both pumps (interlock I-0104, see cause and effect chart)."
+ ],
+ "references": [
+  [
+   "P&ID symbols and legend",
+   "30-00-00-PR-PID-1001"
+  ],
+  [
+   "UFD flare (unit 30)",
+   "30-DD-01-PR-UFD-0001"
+  ]
+ ]
+}
