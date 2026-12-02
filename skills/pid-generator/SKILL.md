@@ -46,6 +46,7 @@ In the response, list the [judge] rules you decided (isolation philosophy, minim
 - `references/pid-rules.md`: rulebook (P&ID development practice, ISA-5.1, ISO 10628, piping handbooks)
 - `tests/test_pid_rules.py`: one deliberate defect per test, both levels; run `python3 tests/test_pid_rules.py`
 - `examples/build_flare_ko_drum_pid.py`: one script, both levels (`python3 build_flare_ko_drum_pid.py conceptual`)
+- `examples/build_symbol_legend.py`: the P&ID symbols and legend sheet (every symbol with its call, abbreviations, line codes, instrument letters, line colours); open it to look up the call for a symbol
 - `examples/build_ethanol_column_pid.py`: a two-sheet set (column + reboiler + bottoms pumps; condenser + reflux drum + reflux pumps) with paired off-page connectors: the pattern for anything bigger than one sheet
 
 ## What this skill does not do

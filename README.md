@@ -40,6 +40,12 @@ The rulebook, [`references/pid-rules.md`](skills/pid-generator/references/pid-ru
 - **Tidy drawing**: line tags written last in free space, signals kept short with reference bubbles, signal and pipe crossings drawn with breaks, no pipe sticking out past a tee.
 - **Review**: everything drawn is also a piping model, so `review()` walks the real connectivity and reports 44 automatic rules by ID: a pump without a check valve, an isolable span without a drain, a control valve without its station or fail position, a pipe piece without a tag or with sizes that do not match its reducer, a missing level gauge, relief device or dry-run trip, stray notes, and every drafting collision.
 
+## Symbol legend
+
+![P&ID symbols and legend](skills/pid-generator/examples/pid-symbol-legend.png)
+
+*The lead sheet of the set: every symbol the skill draws, with the call that draws it, plus valve positions, line tag codes, instrument letters and line colours (`python3 build_symbol_legend.py`). [PDF](skills/pid-generator/examples/pid-symbol-legend.pdf) · [Visio](skills/pid-generator/examples/pid-symbol-legend.vsdx)*
+
 ## Install
 
 **Claude.ai or the Claude desktop app:** download `skills/pid-generator` as a folder (or the repository zip), zip that folder, and upload it under Settings, Capabilities, Skills.

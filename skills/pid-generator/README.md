@@ -40,6 +40,12 @@ The rulebook, [`references/pid-rules.md`](references/pid-rules.md), follows esta
 - **Tidy drawing**: line tags written last in free space, signals kept short with reference bubbles, signal and pipe crossings drawn with breaks, no pipe sticking out past a tee.
 - **Review**: everything drawn is also a piping model, so `review()` walks the real connectivity and reports 44 automatic rules by ID: a pump without a check valve, an isolable span without a drain, a control valve without its station or fail position, a pipe piece without a tag or with sizes that do not match its reducer, a missing level gauge, relief device or dry-run trip, stray notes, and every drafting collision.
 
+## Symbol legend
+
+![P&ID symbols and legend](examples/pid-symbol-legend.png)
+
+*The lead sheet of the set: every symbol the skill draws, with the call that draws it, plus valve positions, line tag codes, instrument letters and line colours (`python3 build_symbol_legend.py`). [PDF](examples/pid-symbol-legend.pdf) · [Visio](examples/pid-symbol-legend.vsdx)*
+
 ## Limits
 
 The output is a P&ID drawn to issued-for-design conventions, not an approved document. The review checks drafting and development rules, not the design itself (sizes against the H&MB and data sheets, relief loads, isolation philosophy, HAZOP actions). A qualified engineer must review every drawing before relying on it.
