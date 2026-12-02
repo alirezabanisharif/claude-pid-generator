@@ -309,6 +309,31 @@ class Arrow(El):
     length = 14
 
 
+# ================================================================ detail levels
+# Two levels of the same document (rulebook section 14):
+#   detailed    - engineering P&ID (IFD / IFC): every valve, drain, vent, spec
+#                 break, strainer, reducer and full line tag; all rules checked
+#   conceptual  - P&ID built on the PFD (IFR / FEED): equipment, main lines,
+#                 main valves, control loops, interlocks and relief; piping
+#                 detail left out, and the rules about it are not checked
+LEVELS = ("detailed", "conceptual")
+CONCEPTUAL_SKIPS = ("drain", "vent", "specbreak", "strainer", "flange", "blind", "reducer")
+# rules that belong to the detailed stage only
+DETAILED_ONLY = {"LN-01", "LN-02", "LN-03", "LN-04", "LN-05", "IS-03", "PU-01", "PU-03",
+                 "VL-05", "PR-03", "PR-04", "HX-01", "IN-07"}
+
+
+def _keep_in_conceptual(f):
+    """Findings that still count on a conceptual P&ID."""
+    if f.rule in DETAILED_ONLY:
+        return False
+    if f.rule == "PU-02" and "block valve" in f.msg:
+        return False                       # isolation is detail; the check valve is not
+    if f.rule == "VS-03":
+        return False                       # vents, drains, manways come at IFD
+    return True
+
+
 class Finding:
     def __init__(self, rule, severity, item, msg):
         self.rule, self.severity, self.item, self.msg = rule, severity, item, msg
@@ -335,13 +360,20 @@ class PIDSheet(PFD):
     title     drawing name by content, not by equipment tag (SH-03)
     dwg_no    drawing number; sheet e.g. '3 of 5'; rev the current revision
     status    IFR | IFA | IFD | IFC (sets the stamp; IFC removes NOT FOR CONSTRUCTION)
+    detail    'detailed' (engineering P&ID, IFD/IFC) or 'conceptual' (P&ID built
+              on the PFD: main lines, main valves, loops, interlocks, relief).
+              Ask the user which one before drawing; see SKILL.md.
     """
     COLW = 330           # right-hand column width
     M = 30               # inner frame margin
 
     def __init__(self, title, dwg_no, rev="A", sheet="1 of 1", w=1680, h=1188,
                  project=None, client=None, company=None, logo=None, status="IFD",
-                 unit=None, tag_format=None, scale="NONE"):
+                 unit=None, tag_format=None, scale="NONE", detail="detailed"):
+        if detail not in LEVELS:
+            raise ValueError(f"detail must be one of {LEVELS}")
+        self.detail = detail
+        self.detailed = detail == "detailed"
         super().__init__(w, h, border=False)
         self.title_, self.dwg_no, self.rev, self.sheet_no = title, dwg_no, rev, sheet
         self.project, self.client, self.company, self.logo_path = project, client, company, logo
@@ -990,6 +1022,8 @@ class PIDSheet(PFD):
         tag = line tag of the first pipe piece (others via Reducer/SpecBreak
         tag=). Returns a RunResult: .start, .end, .points[name] (tees, control
         valve actuator tips by tag, instrument bubbles by 'PI-0112')."""
+        if not self.detailed:
+            items = [el for el in items if el.kind not in CONCEPTUAL_SKIPS]
         self._run_id += 1
         rid = self._run_id
         d = _unit(direction)
@@ -1553,7 +1587,11 @@ class PIDSheet(PFD):
         """Pressure safety valve on a top nozzle p (PR-01..04): inlet block
         valve FP + CSO, angle-body PSV with spring, outlet with optional spec
         break (spec=('A12NR', 'A12NR-LT')) and FP + CSO block valve.
-        Returns {'end': outlet end point, 'body': centre}."""
+        Returns {'end': outlet end point, 'body': centre}.
+        Conceptual sheets show the PSV and its data only (no valves, no spec break)."""
+        if not self.detailed:
+            inlet_valve = outlet_valve = False
+            spec = None
         items = [Valve("gate", pos="CSO", fp=True, label_side=-1 if outlet == "right" else 1)] \
             if inlet_valve else []
         r1 = self.run(p, "up", items, tag=inlet_tag, arrow=False, tail=10, gap=10)
@@ -1597,7 +1635,12 @@ class PIDSheet(PFD):
         reducer/enlarger to the valve size, drain between the blocks, and a
         throttling bypass with its own valve. cv = ControlValve(...). The
         bypass is drawn on bypass_side (+1 = left of flow, above a run going
-        right); drains go to the other side. Returns the RunResult."""
+        right); drains go to the other side. Returns the RunResult.
+        Conceptual sheets show the control valve alone (no blocks, no bypass)."""
+        if not self.detailed:
+            cv.station = False
+            return self.run(start, direction, list(before) + [cv] + list(after), tag=tag,
+                            tail=tail, arrow=arrow)
         cv.actuator = bypass_side
         items = list(before) + [Tee("_bpi"), Valve(block)]
         if drain:
@@ -1631,7 +1674,9 @@ class PIDSheet(PFD):
 
     def pump_vent_drain(self, eq, to="HCD", size='3/4"', vent=True, tail=14):
         """Casing drain (to a closed drain when hazardous) and casing vent on a
-        centrifugal pump (PU-03)."""
+        centrifugal pump (PU-03). Not drawn on a conceptual sheet."""
+        if not self.detailed:
+            return eq
         g = eq["geom"]
         cx, cy, r = g["cx"], g["cy"], g["r"]
         s_ = 1 if g.get("facing", "right") == "right" else -1
@@ -1870,7 +1915,8 @@ class PIDSheet(PFD):
         if self.unit:
             self.t(x0 + lw + 8, y0 + 56, "UNIT: " + self.unit.upper(), size=8.5)
         self.t(x0 + 8, y0 + 76, "DRAWING TITLE", size=7.5, fill=SUB)
-        self.t((x0 + x1) / 2, y0 + 90, "PIPING AND INSTRUMENTATION DIAGRAM", size=10,
+        self.t((x0 + x1) / 2, y0 + 90, "PIPING AND INSTRUMENTATION DIAGRAM" +
+               ("" if self.detailed else " (CONCEPTUAL)"), size=10,
                anchor="middle", weight="bold")
         for i, ln in enumerate(self._wrap(self.title_.upper(), 10, x1 - x0 - 16, bold=True)[:2]):
             self.t((x0 + x1) / 2, y0 + 104 + 12 * i, ln, size=10, anchor="middle", weight="bold")
@@ -2335,12 +2381,14 @@ class PIDSheet(PFD):
         # ---------------- drafting (DR-05/06)
         for s in self.check(verbose=False):
             add("DR-06", "error", "drafting", s)
+        if not self.detailed:
+            F = [f for f in F if _keep_in_conceptual(f)]
         self._findings = F
         if verbose:
             ne = sum(f.severity == "error" for f in F)
             nw = sum(f.severity == "warning" for f in F)
-            print(f"P&ID review: {ne} error(s), {nw} warning(s), {len(self.crossings())} line "
-                  f"crossing(s)  [rules: references/pid-rules.md]")
+            print(f"P&ID review ({self.detail}): {ne} error(s), {nw} warning(s), "
+                  f"{len(self.crossings())} line crossing(s)  [rules: references/pid-rules.md]")
             for f in sorted(F, key=lambda f: (f.severity != "error", f.rule)):
                 print("  ", f)
         return F
@@ -2351,7 +2399,7 @@ class PIDSheet(PFD):
         and instrument lists drawn on the sheet."""
         F = self._findings if self._findings is not None else self.review(verbose=False)
         L = [f"# P&ID review: {self.dwg_no} rev {self.rev}", "",
-             f"**{self.title_}** ({self.status}). Rules: `references/pid-rules.md` "
+             f"**{self.title_}** ({self.status}, {self.detail} level). Rules: `references/pid-rules.md` "
              "(ISA-5.1, ISO 10628, P&ID development practice).", "",
              f"{sum(f.severity == 'error' for f in F)} error(s), "
              f"{sum(f.severity == 'warning' for f in F)} warning(s).", ""]

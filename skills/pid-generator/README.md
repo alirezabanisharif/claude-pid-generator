@@ -1,10 +1,23 @@
 # P&ID generator
 
-**A Claude skill that draws P&IDs the way they are developed in practice, and checks them against the rules.**
+**A Claude skill that draws P&IDs, conceptual or fully detailed, the way they are developed in practice, and checks them against the rules.**
 
-![Flare knock-out drum P&ID](examples/flare-ko-drum-pid.png)
+![Flare knock-out drum P&ID, detailed level](examples/flare-ko-drum-pid.png)
 
 *HC flare knock-out drum with 2 x 100 % flare pumps: equipment callouts, line tags once per line, pump suction and discharge typicals, CSO/FP and car-sealed valves, closed drains, shut-down valve, low-low level interlock, notes, reference and utility tables, revision and title blocks. The sheet passes its own rule review with 0 findings. [SVG](examples/flare-ko-drum-pid.svg) · [PDF](examples/flare-ko-drum-pid.pdf) · [Visio](examples/flare-ko-drum-pid.vsdx) · [Review report](examples/flare-ko-drum-pid_review.md) · [Script](examples/build_flare_ko_drum_pid.py)*
+
+## Two levels: conceptual or detailed
+
+Claude asks first which P&ID you need, and the same build script draws either:
+
+- **Conceptual P&ID**, built on the PFD (review, FEED, proposals, small packages): equipment, main lines, main valves, check valves, control loops, interlocks and relief devices.
+- **Detailed P&ID**, the engineering document (IFD / IFC): everything above plus every drain, vent, strainer, reducer, spec break, control-valve station and full line tag.
+
+The review checks only the rules that belong to the chosen level.
+
+![Conceptual P&ID of the same drum](examples/flare-ko-drum-pid-conceptual.png)
+
+*The same knock-out drum as a conceptual P&ID: one script, `python3 build_flare_ko_drum_pid.py conceptual`. [PDF](examples/flare-ko-drum-pid-conceptual.pdf) · [Visio](examples/flare-ko-drum-pid-conceptual.vsdx) · [Review report](examples/flare-ko-drum-pid-conceptual_review.md)*
 
 The rulebook, [`references/pid-rules.md`](references/pid-rules.md), follows established P&ID development practice, ISA-5.1, ISO 10628-2 and the piping handbooks of Smith, Botermans and Nayyar.
 

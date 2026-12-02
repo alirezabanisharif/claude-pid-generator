@@ -7,7 +7,12 @@ the drum outlet) and developed with the rules in references/pid-rules.md:
 equipment callouts top/bottom, line tags once per line,
 pump suction/discharge typicals, CSO/FP valves, closed drains, interlocks.
 
-Data are illustrative. Run from this folder:  python3 build_flare_ko_drum_pid.py
+The same script draws both levels of the document:
+
+    python3 build_flare_ko_drum_pid.py             # detailed (engineering, IFD)
+    python3 build_flare_ko_drum_pid.py conceptual  # conceptual (on the PFD, IFR)
+
+Data are illustrative.
 """
 import os
 import sys
@@ -17,18 +22,24 @@ sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
 from pid_sheet import (PIDSheet, Valve, Check, OnOffValve, Reducer, Strainer, Tap,  # noqa: E402
                        Drain, Tee, Gap, Turn, Label, pump_suction, pump_discharge)
 
+DETAIL = sys.argv[1] if len(sys.argv) > 1 else "detailed"
+CONCEPT = DETAIL == "conceptual"
 d = PIDSheet("Flare network: HC flare knock-out drum and flare pumps",
-             "30-DD-01-PR-PID-0001", rev="B", sheet="3 of 5", project="Sulfur recovery unit",
-             client="Sample refinery", company="ACME Process Engineering", unit="30 flare",
-             status="IFD")
+             "30-DD-01-PR-PID-0001", rev="A" if CONCEPT else "B", sheet="3 of 5",
+             project="Sulfur recovery unit", client="Sample refinery",
+             company="ACME Process Engineering", unit="30 flare",
+             status="IFR" if CONCEPT else "IFD", detail=DETAIL)
 d.revision("A", "2026-11-20", "Issued for review", "AB", "MT", "")
-d.revision("B", "2026-12-01", "Issued for design", "AB", "MT", "JG")
+if not CONCEPT:
+    d.revision("B", "2026-12-01", "Issued for design", "AB", "MT", "JG")
 d.ref_drawing("P&ID symbols and legend", "30-00-00-PR-PID-1001")
 d.ref_drawing("UFD flare (unit 30)", "30-DD-01-PR-UFD-0001")
 d.utility_pid("LPS", "30-DD-06-PR-PID-0001")
-d.utility_pid("HCD", "30-DD-05-PR-PID-0001")
+if not CONCEPT:
+    d.utility_pid("HCD", "30-DD-05-PR-PID-0001")
 d.general_note("Instrument and piping special item tags read 30-XXXX-XXX.")
-n_hcd = d.note("All hydrocarbon drains go to the closed HC drain system.")
+if not CONCEPT:
+    n_hcd = d.note("All hydrocarbon drains go to the closed HC drain system.")
 n_lvl = d.note("At level H the duty pump starts, at HH the standby pump starts; "
                "both stop at level L.")
 n_sdv = d.note("Low-low level in the drum closes SDV-0110 and stops both pumps "
@@ -47,13 +58,15 @@ inlet = d.nozzle(v, "top", 0.16, kind="inlet", size='26"', label="N1")
 lps_n = d.nozzle(v, "left", 0.22, kind="process", size='2"', label="N2", length=30)
 lt1 = d.nozzle(v, "top", 0.33, kind="instrument", size='3"', label="N3")
 lt2 = d.nozzle(v, "top", 0.45, kind="instrument", size='3"', label="N4")
-vent = d.nozzle(v, "top", 0.57, kind="vent", size='3"', label="V")
-mh = d.nozzle(v, "top", 0.70, kind="manway", size='24"', label="MH")
+if not CONCEPT:      # vents, drains and manways are detail (rulebook section 14)
+    vent = d.nozzle(v, "top", 0.57, kind="vent", size='3"', label="V")
+    mh = d.nozzle(v, "top", 0.70, kind="manway", size='24"', label="MH")
 gas = d.nozzle(v, "top", 0.86, kind="outlet", size='30"', label="N5")
 lg_n = d.nozzle(v, "right", 0.5, kind="instrument", size='2"', label="LG")
 tt_n = d.nozzle(v, "left", 0.5, kind="instrument", size='1 1/2"', label="TW")
 out = d.nozzle(v, "bottom", 0.50, kind="outlet", size='6"', label="N6")
-drn = d.nozzle(v, "bottom", 0.82, kind="drain", size='3"', label="D1")
+if not CONCEPT:
+    drn = d.nozzle(v, "bottom", 0.82, kind="drain", size='3"', label="D1")
 
 # flare header in (left edge), with the full-bore locked-open valve
 hdr = d.offpage((40, 250), "right", "FLARE HEADER", "30-DD-01-PR-PID-0001 SH 1", incoming=True)
@@ -89,15 +102,16 @@ d.instrument_on(lg_n, "LG", "0110", "right", dist=50, extra="A/B")
 tt = d.instrument_on(tt_n, "TT", "0110", "left", dist=50)
 ti = d.balloon(tt["cx"] - 70, tt["cy"], "TI", "0110", loc="central", kind="dcs", extra="H")
 d.sig(tt, ti)
-r_v = d.run(vent, "up", [Valve("gate")], minor=True, arrow=False, tail=10, gap=8)
-d._ln(r_v.end[0] - 5, r_v.end[1] + 3, r_v.end[0] + 5, r_v.end[1] + 3)
-d._ln(r_v.end[0] - 5, r_v.end[1], r_v.end[0] + 5, r_v.end[1], w=2.4)
+if not CONCEPT:
+    r_v = d.run(vent, "up", [Valve("gate")], minor=True, arrow=False, tail=10, gap=8)
+    d._ln(r_v.end[0] - 5, r_v.end[1] + 3, r_v.end[0] + 5, r_v.end[1] + 3)
+    d._ln(r_v.end[0] - 5, r_v.end[1], r_v.end[0] + 5, r_v.end[1], w=2.4)
 
-# drum drain to the closed HC drain, car-sealed closed
-r_d = d.run(drn, "down", [Valve("gate", pos="CSC", label_side=-1), Gap(110)],
-            tag='3"-HCD-00518-A13SR-UG', minor=True, tail=20, tag_side=-1)
-d.offpage(r_d.end, "down", "HCD", utility=True)
-d.note_at(r_d.end[0] + 18, r_d.end[1] + 24, n_hcd)
+    # drum drain to the closed HC drain, car-sealed closed
+    r_d = d.run(drn, "down", [Valve("gate", pos="CSC", label_side=-1), Gap(110)],
+                tag='3"-HCD-00518-A13SR-UG', minor=True, tail=20, tag_side=-1)
+    d.offpage(r_d.end, "down", "HCD", utility=True)
+    d.note_at(r_d.end[0] + 18, r_d.end[1] + 24, n_hcd)
 
 # drum outlet: shut-down valve, then the 6" suction header to both pumps
 r_out = d.run(out, "down",
@@ -146,4 +160,5 @@ d.note_at(uy["cx"] + 24, uy["cy"] - 14, n_lvl)
 for eq in (pa, pb):
     d.sig(uy, eq["motor"])
 
-d.save(os.path.join(HERE, "flare-ko-drum-pid.svg"))
+d.save(os.path.join(HERE, "flare-ko-drum-pid-conceptual.svg" if CONCEPT
+                    else "flare-ko-drum-pid.svg"))

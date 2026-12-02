@@ -1,6 +1,6 @@
 # P&ID review: 30-DD-01-PR-PID-0001 rev B
 
-**Flare network: HC flare knock-out drum and flare pumps** (IFD). Rules: `references/pid-rules.md` (ISA-5.1, ISO 10628, P&ID development practice).
+**Flare network: HC flare knock-out drum and flare pumps** (IFD, detailed level). Rules: `references/pid-rules.md` (ISA-5.1, ISO 10628, P&ID development practice).
 
 0 error(s), 0 warning(s).
 

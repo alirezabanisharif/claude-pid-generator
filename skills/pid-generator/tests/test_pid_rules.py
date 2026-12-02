@@ -122,6 +122,42 @@ def test_stray_note_and_revision():
     assert {"SH-02", "SH-04", "SH-06"} <= r_
 
 
+def concept_pump_sheet(discharge):
+    d = PIDSheet("Concept", "T-9", rev="A", detail="conceptual")
+    d.revision("A", "2026-12-01", "Issued for review")
+    d.ref_drawing("Legend", "L-001")
+    v = d.vessel_h(200, 200, 300, 90, "D-1", levels={"HLL": .8, "LLL": .2})
+    out = d.nozzle(v, "bottom", .5, kind="outlet", size='4"')
+    p = d.pump_c(450, 600, "P-1")
+    s = d.run(out, "down", pump_suction("STR-1", reducer='4"x3"', pi_loop="001"),
+              tag='4"-PL-001-A1-N', arrow=False)
+    d.pipe(s.end, p["suction"])
+    d.run(p["discharge"], "up", discharge, arrow=False, tail=60)
+    d.pump_vent_drain(p)
+    return d
+
+
+def test_conceptual_skips_piping_detail():
+    d = concept_pump_sheet(pump_discharge(pi_loop="002"))
+    kinds = {n["kind"] for n in d.nodes.values()}
+    assert not kinds & {"strainer", "reducer", "branch"}      # no strainer, reducer, drains
+    r_ = rules(d)
+    assert not {"PU-01", "PU-03", "IS-03", "LN-01", "VS-03"} & r_
+
+
+def test_conceptual_still_needs_check_valve():
+    assert "PU-02" in rules(concept_pump_sheet([Tap("PI", "002"), Valve("gate")]))
+
+
+def test_conceptual_cv_has_no_station():
+    d = PIDSheet("Concept", "T-10", rev="A", detail="conceptual")
+    d.cv_station((100, 300), "right", ControlValve("FV-100", "FC"), '4"', '3"',
+                 tag='4"-PL-010-A1-N')
+    kinds = [n["kind"] for n in d.nodes.values()]
+    assert "valve" not in kinds and "cv" in kinds
+    assert "VL-05" not in rules(d)
+
+
 if __name__ == "__main__":
     fails = 0
     for k, fn in list(globals().items()):
