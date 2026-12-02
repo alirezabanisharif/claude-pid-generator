@@ -48,6 +48,8 @@ The rulebook, [`references/pid-rules.md`](skills/pid-generator/references/pid-ru
 
 ## Install
 
+Step-by-step guide with example prompts: [MANUAL.md](MANUAL.md).
+
 **Claude.ai or the Claude desktop app:** download `skills/pid-generator` as a folder (or the repository zip), zip that folder, and upload it under Settings, Capabilities, Skills.
 
 **Claude Code:**
