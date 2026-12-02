@@ -2,9 +2,9 @@
 """
 pid_sheet - piping and instrumentation diagrams (P&IDs) on the pid_engine drawing engine.
 
-Draws a P&ID the way it is developed in practice (M. Toghraei, "Piping and
-Instrumentation Diagram Development", Wiley 2019; ISA-5.1; ISO 10628-2) and
-checks it against the rulebook in references/pid-rules.md:
+Draws a P&ID the way it is developed in practice (ISA-5.1, ISO 10628-2 and
+P&ID development practice) and checks it against the rulebook in
+references/pid-rules.md:
 
     from pid_sheet import *
     d = PIDSheet("Flare knock-out drum and pumps", "30-DD-01-PR-PID-0001")
@@ -15,7 +15,7 @@ checks it against the rulebook in references/pid-rules.md:
               tag='6"-FLL-00911-A12NR-E')
     d.pipe(out, s.start)
     ...
-    d.review()        # rule check (Toghraei T§19.3) + drafting check
+    d.review()        # rule check (references/pid-rules.md) + drafting check
     d.save("pid.svg") # SVG + PNG + PDF + VSDX, review_report.md, model.json
 
 Everything that is drawn is also recorded in a small piping model (nodes =
@@ -78,7 +78,7 @@ def _frange_down(a, b, step):
 
 # ================================================================ line tags
 class LineTagFormat:
-    """House anatomy of a line tag (T§6.3). Default: size-commodity-seq-class-insulation,
+    """House anatomy of a line tag. Default: size-commodity-seq-class-insulation,
     e.g. 6"-FLL-00911-A12NR-E. order lists the fields as they appear."""
 
     FIELD_RE = {
@@ -212,7 +212,7 @@ class Strainer(El):
 
 
 class SpecBreak(El):
-    """Piping class change (T§6.4): codes before / after, and the line tag
+    """Piping class change: codes before / after, and the line tag
     of the pipe after it."""
     kind = "specbreak"
     length = 14
@@ -295,7 +295,7 @@ class Tee(El):
 
 
 class Label(El):
-    """Short line remark (<= 4 words, T§3.5): NNF, NO POCKET, SLOPE 1:100..."""
+    """Short line remark (<= 4 words): NNF, NO POCKET, SLOPE 1:100..."""
     kind = "label"
     length = 0
 
@@ -328,7 +328,7 @@ class RunResult:
 
 # ================================================================ the sheet
 class PIDSheet(PFD):
-    """A3-landscape P&ID sheet (T§3): zone frame, drawing area on the left,
+    """A3-landscape P&ID sheet: zone frame, drawing area on the left,
     and a right-hand column with the notes, holds, reference drawings,
     revision block and title block with the ownership (logo) cell.
 
@@ -479,7 +479,7 @@ class PIDSheet(PFD):
         return self.label_clear(x, y, s, size=FS, anchor=anchor, weight="bold")
 
     def hold(self, box, text="HOLD"):
-        """Revision cloud with HOLD (T§3.5) around box = (x0, y0, x1, y1)."""
+        """Revision cloud with HOLD (SH-05) around box = (x0, y0, x1, y1)."""
         x0, y0, x1, y1 = box
         r = 9
         pts = []
@@ -499,7 +499,7 @@ class PIDSheet(PFD):
 
     # ------------------------------------------------------------ callouts
     def callout(self, eq_tag, name, data, where=None, x=None):
-        """Equipment callout (T§4.3.4): tag and name, then measurable data as
+        """Equipment callout (ID-03): tag and name, then measurable data as
         (label, value) pairs. Static equipment along the top of the sheet,
         rotating equipment along the bottom (where=None picks by type)."""
         eq = self.equipment.get(eq_tag, {})
@@ -1133,7 +1133,7 @@ class PIDSheet(PFD):
                         if self._clear(box):
                             self.vtxt(mx + dx, my + dy, tag, size=size, weight="bold")
                             return
-                # no room along the pipe: horizontal tag with a short leader (T§6.2.2)
+                # no room along the pipe: horizontal tag with a short leader
                 ylo, yhi = sorted((y1, y2))
                 for yy in [my + k * 12 for k in (0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5)]:
                     if not ylo + 4 < yy < yhi - 4:
@@ -1498,7 +1498,7 @@ class PIDSheet(PFD):
 
     # ================================================================ connectors
     def offpage(self, p, direction, text, dwg=None, incoming=False, utility=False):
-        """Off-page connector (DR-09, T§4.2.3). direction = flow direction; the
+        """Off-page connector (DR-09). direction = flow direction; the
         arrow box starts at p and points along the flow. Outgoing: p is the end
         of the line. Incoming: p is near the sheet edge and the returned point
         (the arrow tip) is where the line starts. text = stream / destination (FROM/TO is added), dwg = the
@@ -1550,7 +1550,7 @@ class PIDSheet(PFD):
     def psv(self, p, tag, set_p, size, case, outlet="right", inlet_valve=True,
             outlet_valve=True, outlet_items=(), outlet_tag=None, inlet_tag=None,
             spec=None, tail=90, label_side=None):
-        """Pressure safety valve on a top nozzle p (T§12, PR-01..04): inlet block
+        """Pressure safety valve on a top nozzle p (PR-01..04): inlet block
         valve FP + CSO, angle-body PSV with spring, outlet with optional spec
         break (spec=('A12NR', 'A12NR-LT')) and FP + CSO block valve.
         Returns {'end': outlet end point, 'body': centre}."""
@@ -1593,7 +1593,7 @@ class PIDSheet(PFD):
     def cv_station(self, start, direction, cv, line_size=None, cv_size=None, tag=None,
                    block="gate", bypass="globe", bypass_side=1, drain=True, h=62,
                    before=(), after=(), tail=140, arrow=True):
-        """Control-valve station (VL-05, T§7.13.1): block valve each side,
+        """Control-valve station (VL-05): block valve each side,
         reducer/enlarger to the valve size, drain between the blocks, and a
         throttling bypass with its own valve. cv = ControlValve(...). The
         bypass is drawn on bypass_side (+1 = left of flow, above a run going
@@ -1719,7 +1719,7 @@ class PIDSheet(PFD):
 
     def finish(self):
         """Draw the right-hand column: notes, holds, reference drawings,
-        utility P&IDs, revision block and title block (T§3). save() calls it."""
+        utility P&IDs, revision block and title block. save() calls it."""
         if getattr(self, "_finished", False):
             return
         self._finished = True
@@ -1838,7 +1838,7 @@ class PIDSheet(PFD):
                         else:
                             self._ln(x - gap, y, x + gap, y, w=3, color="#ffffff")
                             self._ln(x, y - gap - 1, x, y + gap + 1, w=W_MAJ, color=LINE)
-        # process line over process line: the vertical one breaks (T§4.2.1)
+        # process line over process line: the vertical one breaks (DR-05)
         for i, w1 in enumerate(pipes):
             for w2 in pipes[i + 1:]:
                 for (a, b) in zip(w1["pts"], w1["pts"][1:]):
@@ -2352,7 +2352,7 @@ class PIDSheet(PFD):
         F = self._findings if self._findings is not None else self.review(verbose=False)
         L = [f"# P&ID review: {self.dwg_no} rev {self.rev}", "",
              f"**{self.title_}** ({self.status}). Rules: `references/pid-rules.md` "
-             "(Toghraei 2019, ISA-5.1, ISO 10628).", "",
+             "(ISA-5.1, ISO 10628, P&ID development practice).", "",
              f"{sum(f.severity == 'error' for f in F)} error(s), "
              f"{sum(f.severity == 'warning' for f in F)} warning(s).", ""]
         if F:
@@ -2406,7 +2406,7 @@ class PIDSheet(PFD):
 
 # ---------------------------------------------------------------- item recipes
 def pump_suction(strainer_tag=None, reducer=None, pi_loop=None, block="gate", ecc="FOT"):
-    """Centrifugal pump suction in flow order (PU-01, T§10.6.1.1): block valve,
+    """Centrifugal pump suction in flow order (PU-01): block valve,
     strainer, reducer (eccentric FOT by default), pressure gauge."""
     items = [Valve(block), Strainer(strainer_tag, temporary=True)]
     if reducer:
@@ -2417,7 +2417,7 @@ def pump_suction(strainer_tag=None, reducer=None, pi_loop=None, block="gate", ec
 
 
 def pump_discharge(enlarger=None, pi_loop=None, block="gate", drain=True, tag_after=None):
-    """Centrifugal pump discharge in flow order (PU-02, T§10.6.1.2): enlarger,
+    """Centrifugal pump discharge in flow order (PU-02): enlarger,
     pressure gauge, check valve, drain, block valve."""
     items = []
     if enlarger:

@@ -3,8 +3,8 @@
 
 Modelled on a typical refinery flare KO drum sheet (horizontal drum, 2 x 100 %
 centrifugal pumps on level control, low-low level trip, shut-down valve on
-the drum outlet) and developed with the rules in references/pid-rules.md
-(Toghraei 2019): equipment callouts top/bottom, line tags once per line,
+the drum outlet) and developed with the rules in references/pid-rules.md:
+equipment callouts top/bottom, line tags once per line,
 pump suction/discharge typicals, CSO/FP valves, closed drains, interlocks.
 
 Data are illustrative. Run from this folder:  python3 build_flare_ko_drum_pid.py

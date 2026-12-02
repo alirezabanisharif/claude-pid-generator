@@ -1,6 +1,6 @@
 ---
 name: pid-generator
-description: Draw a piping and instrumentation diagram (P&ID) as an editable SVG plus PDF, PNG and Visio, with the Python script that drew it, developed by the rules of M. Toghraei's "Piping and Instrumentation Diagram Development" (2019) with ISA-5.1 and ISO 10628, and checked by an automatic rule review. Covers sheet anatomy (zone frame, notes, holds, reference and utility tables, revision and title blocks, equipment callouts), line tags, valves and fittings, spec breaks, vents and drains, pump, control-valve and PSV typicals, ISA instrumentation, signals and interlocks. Use when the user asks for a P&ID, piping and instrumentation diagram, line tags, valve arrangement or instrumentation drawing, or asks to review or check a P&ID drawn with this skill. For process flow diagrams (PFDs) use the pfd-generator skill instead. Not an approved issued-for-construction document: it does not size equipment or relief devices and does not perform hazard analysis.
+description: Draw a piping and instrumentation diagram (P&ID) as an editable SVG plus PDF, PNG and Visio, with the Python script that drew it, developed by industry P&ID development rules with ISA-5.1 and ISO 10628, and checked by an automatic rule review. Covers sheet anatomy (zone frame, notes, holds, reference and utility tables, revision and title blocks, equipment callouts), line tags, valves and fittings, spec breaks, vents and drains, pump, control-valve and PSV typicals, ISA instrumentation, signals and interlocks. Use when the user asks for a P&ID, piping and instrumentation diagram, line tags, valve arrangement or instrumentation drawing, or asks to review or check a P&ID drawn with this skill. For process flow diagrams (PFDs) use the pfd-generator skill instead. Not an approved issued-for-construction document: it does not size equipment or relief devices and does not perform hazard analysis.
 ---
 
 # P&ID generator
@@ -38,7 +38,7 @@ In the response, list the [judge] rules you decided (isolation philosophy, minim
 
 - `scripts/pid_sheet.py`: P&ID sheet, inline items, typicals, instruments, piping model, rule review
 - `scripts/pid_engine.py`: drawing engine (routing, QA check, export); a frozen copy of the PFD skill's engine, so this skill does not depend on it
-- `references/pid-rules.md`: rulebook (Toghraei 2019, ISA-5.1, ISO 10628, piping handbooks)
+- `references/pid-rules.md`: rulebook (P&ID development practice, ISA-5.1, ISO 10628, piping handbooks)
 - `tests/test_pid_rules.py`: one deliberate defect per test; run `python3 tests/test_pid_rules.py`
 
 ## What this skill does not do

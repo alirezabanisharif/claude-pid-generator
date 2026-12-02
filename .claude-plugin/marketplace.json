@@ -1,6 +1,6 @@
 {
   "name": "claude-pid-generator",
-  "description": "Draw P&IDs with Claude by Toghraei's P&ID development rules (ISA-5.1, ISO 10628): line tags, valves and fittings, pump/control-valve/PSV typicals, instrumentation, title blocks, and an automatic rule review. SVG, PDF, PNG and Visio.",
+  "description": "Draw P&IDs with Claude by industry P&ID development rules (ISA-5.1, ISO 10628): line tags, valves and fittings, pump/control-valve/PSV typicals, instrumentation, title blocks, and an automatic rule review. SVG, PDF, PNG and Visio.",
   "owner": {
     "name": "Alireza Banisharif"
   },
@@ -13,7 +13,7 @@
         "./skills/pid-generator"
       ],
       "strict": false,
-      "description": "Draw P&IDs with Claude by Toghraei's P&ID development rules (ISA-5.1, ISO 10628): line tags, valves and fittings, pump/control-valve/PSV typicals, instrumentation, title blocks, and an automatic rule review. SVG, PDF, PNG and Visio.",
+      "description": "Draw P&IDs with Claude by industry P&ID development rules (ISA-5.1, ISO 10628): line tags, valves and fittings, pump/control-valve/PSV typicals, instrumentation, title blocks, and an automatic rule review. SVG, PDF, PNG and Visio.",
       "category": "process-engineering",
       "tags": [
         "p&id",
