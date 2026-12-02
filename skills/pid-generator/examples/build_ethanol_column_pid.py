@@ -121,7 +121,7 @@ d.offpage(ps["end"], "left", "FLARE", "10-DD-05-PR-PID-0001")
 
 # overhead vapour to the condenser on sheet 2, PT on the line
 r_ov = d.run(ovhd, "up", [Gap(16), Turn("right"), Gap(150), Tap("PT", "0103", side=1, dist=40)],
-             tag='12"-P-10101-A1-H', arrow=False, tail=320)
+             tag='12"-P-10101-A1-H', arrow=False, tail=320, service="gas")
 d.offpage(r_ov.end, "right", "CONDENSER E-101", DWG2)
 if not CONCEPT:
     r_v = d.run(vent, "left", [Valve("gate")], minor=True, arrow=False, tail=10, gap=8)
@@ -184,7 +184,7 @@ if not CONCEPT:
         plug(d, rr.end)
 
 d.pipe(reb_n, reb_in, tag='8"-P-10106-A1-N', via=[(reb_n[0], 712), (reb_in[0], 712)])
-d.pipe(reb_out, ret_n, tag='10"-P-10107-A1-H')
+d.pipe(reb_out, ret_n, tag='10"-P-10107-A1-H', service="gas")
 
 # steam in through TV-0102 (TIC-0102 repeated here), condensate through the trap
 lps = d.offpage((1300, st_in[1]), "left", "LPS", utility=True, incoming=True)
@@ -259,7 +259,7 @@ if not CONCEPT:
         plug(d, rr.end)
 
 ov = d.offpage((40, 150), "right", "C-101 OVERHEAD", DWG1, incoming=True)
-d.pipe(ov, c_in, tag='12"-P-10101-A1-H')
+d.pipe(ov, c_in, tag='12"-P-10101-A1-H', service="gas")
 cws = d.offpage((40, cws_n[1]), "right", "CWS", utility=True, incoming=True)
 r_cws = d.run(cws, "right", [Gap(120), Valve("butterfly")], tag='8"-CWS-10130-A1',
               arrow=False, tail=20)
@@ -293,7 +293,7 @@ r_pv = d.run(d_vent, "up", [Gap(74), Turn("right"), Gap(10), Tap("PT", "0201", s
                             Valve("gate", pos="CSO", label_side=-1), Drain(side=1),
                             ControlValve("PV-0201", "FO", station=False),
                             Valve("gate", pos="CSO", label_side=-1)],
-             tag='2"-P-10103-A1-N', arrow=False, tail=150)
+             tag='2"-P-10103-A1-N', arrow=False, tail=150, service="gas")
 d.pipe(r_pv.end, d.offpage((1150, r_pv.end[1]), "right", "FLARE", "10-DD-05-PR-PID-0001"))
 pt = r_pv.points["PT-0201"]
 pic = d.balloon(pt["cx"], pt["cy"] - 48, "PIC", "0201", loc="central", kind="dcs")

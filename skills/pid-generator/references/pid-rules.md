@@ -196,6 +196,7 @@ draws either one. The user picks the level before drawing.
 | Stage | IFR, FEED, proposal, small packages | IFD, IFC (EPC engineering) |
 | Drawn | equipment and callouts, main lines, main block valves, check valves, control and on/off valves with fail position, PSVs with set pressure, instruments, loops, interlocks, notes, sheet blocks | all of the conceptual content, plus drains, vents, manways, strainers, reducers, spec breaks, blinds, control-valve stations (blocks, drain, bypass), PSV isolation valves (FP + CSO), pump casing vents and drains, full line tags |
 | Not checked | LN-01..05, IS-03, PU-01, PU-02 block valves, PU-03, VL-05, PR-03, PR-04, HX-01, VS-03, IN-07 | nothing: every [auto] rule |
+| Colour (default) | lines coloured by service, filled equipment, line-colour legend | black on white |
 
 On a conceptual sheet the code drops the piping-detail items silently, so the
 same build script can draw both levels. Line tags are optional there; give

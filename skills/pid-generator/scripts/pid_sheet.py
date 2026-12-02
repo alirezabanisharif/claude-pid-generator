@@ -29,6 +29,7 @@ import json
 
 from pid_engine import PFD, esc, text_width, _overlap, _seg_rect, _shrink, _simplify
 from pid_engine import W_MAIN, W_MED
+from pid_engine import PROC as C_LIQ, GAS as C_GAS, STEAM as C_STEAM, CW as C_CW
 
 # ----------------------------------------------------------------- style
 LINE = "#111111"        # process lines and symbols: P&IDs are black on white
@@ -45,6 +46,27 @@ W_EQ = 1.5              # equipment outline
 FS = 9.5                # standard text size on the sheet (>= 2.4 mm on A3)
 
 _DIRS = {"right": (1, 0), "left": (-1, 0), "down": (0, 1), "up": (0, -1)}
+
+# Line colours by service on a coloured sheet (same palette as the PFD skill).
+SERVICE_COLORS = {
+    "liquid": (C_LIQ, "Process liquid"),
+    "gas": (C_GAS, "Process vapour / gas"),
+    "flare": (C_GAS, "Relief / flare"),
+    "steam": (C_STEAM, "Steam"),
+    "condensate": (C_STEAM, "Condensate"),
+    "cw": (C_CW, "Cooling water"),
+    "drain": ("#606e84", "Drains / vents"),
+    "utility": ("#606e84", "Other utilities"),
+}
+# commodity code of the line tag -> service
+COMMODITY_SERVICE = {
+    "LPS": "steam", "MPS": "steam", "HPS": "steam", "LS": "steam", "MS": "steam", "HS": "steam",
+    "LPC": "condensate", "MPC": "condensate", "HPC": "condensate", "SC": "condensate",
+    "CWS": "cw", "CWR": "cw", "CW": "cw",
+    "FL": "flare", "FLG": "flare", "PRV": "flare",
+    "HCD": "drain", "OD": "drain", "CD": "drain",
+    "N": "utility", "IA": "utility", "PA": "utility", "NG": "utility",
+}
 
 
 def _unit(direction):
@@ -370,6 +392,8 @@ class PIDSheet(PFD):
     title     drawing name by content, not by equipment tag (SH-03)
     dwg_no    drawing number; sheet e.g. '3 of 5'; rev the current revision
     status    IFR | IFA | IFD | IFC (sets the stamp; IFC removes NOT FOR CONSTRUCTION)
+    color     lines coloured by service and equipment filled as on the PFD
+              (default: on for conceptual, off for detailed sheets)
     detail    'detailed' (engineering P&ID, IFD/IFC) or 'conceptual' (P&ID built
               on the PFD: main lines, main valves, loops, interlocks, relief).
               Ask the user which one before drawing; see SKILL.md.
@@ -379,20 +403,24 @@ class PIDSheet(PFD):
 
     def __init__(self, title, dwg_no, rev="A", sheet="1 of 1", w=1680, h=1188,
                  project=None, client=None, company=None, logo=None, status="IFD",
-                 unit=None, tag_format=None, scale="NONE", detail="detailed"):
+                 unit=None, tag_format=None, scale="NONE", detail="detailed", color=None):
         if detail not in LEVELS:
             raise ValueError(f"detail must be one of {LEVELS}")
         self.detail = detail
         self.detailed = detail == "detailed"
+        # coloured lines and equipment fills: default on for conceptual sheets
+        self.color = (not self.detailed) if color is None else bool(color)
+        self.services_used = []
         super().__init__(w, h, border=False)
         self.title_, self.dwg_no, self.rev, self.sheet_no = title, dwg_no, rev, sheet
         self.project, self.client, self.company, self.logo_path = project, client, company, logo
         self.status, self.unit, self.scale = status, unit, scale
         self.tag_format = tag_format or DEFAULT_TAG_FORMAT
-        # flat, black-on-white symbols: neutralise the PFD gradients
-        self.o = [re.sub(r'stop-color="#[0-9a-fA-F]{6}"', 'stop-color="#ffffff"', s)
-                  if s.startswith("<linearGradient") or s.startswith("<radialGradient")
-                  else s for s in self.o]
+        # flat, black-on-white symbols: neutralise the PFD gradients (mono sheets)
+        if not self.color:
+            self.o = [re.sub(r'stop-color="#[0-9a-fA-F]{6}"', 'stop-color="#ffffff"', s)
+                      if s.startswith("<linearGradient") or s.startswith("<radialGradient")
+                      else s for s in self.o]
         # ---- model
         self.nodes, self.edges = {}, []
         self.equipment, self.instruments, self.signals = {}, {}, []
@@ -445,6 +473,40 @@ class PIDSheet(PFD):
         o.update(kw)
         self.obstacles.append(o)
         return o
+
+    # ------------------------------------------------------------ colour helpers
+    def line_color(self, service=None, tag=None, minor=False):
+        """Colour of a pipe: explicit service, else from the line tag's
+        commodity code, else process liquid (drain/vent stubs: drain grey)."""
+        if not self.color:
+            return LINE
+        if service is None and tag:
+            parsed = self.tag_format.parse(tag)
+            com = parsed.get("commodity") if parsed else None
+            if com is None:
+                m = re.match(r'^[^-]+-([A-Z]+)-', tag)
+                com = m.group(1) if m else None
+            service = COMMODITY_SERVICE.get(com, None)
+        if service is None:
+            service = "drain" if minor else "liquid"
+        if service not in SERVICE_COLORS:
+            raise ValueError(f"service must be one of {list(SERVICE_COLORS)}")
+        if service not in self.services_used:
+            self.services_used.append(service)
+        return SERVICE_COLORS[service][0]
+
+    def _color_at(self, p):
+        """Colour of an already drawn pipe that starts or ends at p."""
+        for w_ in reversed(self.wires):
+            if w_.get("signal") or w_.get("lead") or "color" not in w_:
+                continue
+            for q in (w_["pts"][0], w_["pts"][-1]):
+                if abs(q[0] - p[0]) + abs(q[1] - p[1]) < 1.5:
+                    return w_["color"]
+        return None
+
+    def _fill(self, key):
+        return f"url(#g_{key})" if self.color else "#ffffff"
 
     # ------------------------------------------------------------ model helpers
     def _node(self, kind, xy, **attrs):
@@ -608,7 +670,7 @@ class PIDSheet(PFD):
         hw = h / 4.0
         d = (f"M {x+hw},{y} L {x+w-hw},{y} A {hw} {h/2} 0 0 1 {x+w-hw},{y+h} "
              f"L {x+hw},{y+h} A {hw} {h/2} 0 0 1 {x+hw},{y} Z")
-        self.add(f'<path d="{d}" fill="#ffffff" stroke="{LINE}" stroke-width="{W_EQ}"/>')
+        self.add(f'<path d="{d}" fill="{self._fill('vessel')}" stroke="{LINE}" stroke-width="{W_EQ}"/>')
         for xx in (x + hw, x + w - hw):
             self._ln(xx, y, xx, y + h, w=0.6, color=HAIR)
         eq = self._equip(tag, "vessel_h", (x, y, x + w, y + h),
@@ -619,12 +681,13 @@ class PIDSheet(PFD):
             self._eq_tag(x + w / 2, y + h * 0.42, tag)
         return eq
 
-    def vessel_v(self, x, y, w, h, tag, levels=None, tag_pos="below", demister=False):
+    def vessel_v(self, x, y, w, h, tag, levels=None, tag_pos="below", demister=False,
+                 fill="vessel"):
         """Vertical vessel / KO drum / column shell with 2:1 heads."""
         hh = w / 4.0
         d = (f"M {x},{y+hh} A {w/2} {hh} 0 0 1 {x+w},{y+hh} L {x+w},{y+h-hh} "
              f"A {w/2} {hh} 0 0 1 {x},{y+h-hh} Z")
-        self.add(f'<path d="{d}" fill="#ffffff" stroke="{LINE}" stroke-width="{W_EQ}"/>')
+        self.add(f'<path d="{d}" fill="{self._fill(fill)}" stroke="{LINE}" stroke-width="{W_EQ}"/>')
         for yy in (y + hh, y + h - hh):
             self._ln(x, yy, x + w, yy, w=0.6, color=HAIR)
         if demister:
@@ -646,7 +709,7 @@ class PIDSheet(PFD):
         numbered (top tray, feed tray, bottom tray, draw-off and instrument
         trays), e.g. trays=[(0.08, "1"), (0.55, "18 FEED"), (0.86, "30")] with
         the fraction measured down the straight shell. levels = sump levels."""
-        eq = self.vessel_v(x, y, w, h, tag, levels=levels, tag_pos=tag_pos)
+        eq = self.vessel_v(x, y, w, h, tag, levels=levels, tag_pos=tag_pos, fill="column")
         eq["column"] = True
         hh = eq["geom"]["hh"]
         for i, (f, lab) in enumerate(trays):
@@ -668,7 +731,7 @@ class PIDSheet(PFD):
             d = f"M {x},{y+r} L {x},{y+h} L {x+w},{y+h} L {x+w},{y+r}"
         else:
             d = f"M {x},{y+r} L {x+w/2},{y} L {x+w},{y+r} L {x+w},{y+h} L {x},{y+h} Z"
-        self.add(f'<path d="{d}" fill="#ffffff" stroke="{LINE}" stroke-width="{W_EQ}"/>')
+        self.add(f'<path d="{d}" fill="{self._fill('tank')}" stroke="{LINE}" stroke-width="{W_EQ}"/>')
         eq = self._equip(tag, "tank", (x, y, x + w, y + h),
                          {"x": x, "y": y, "w": w, "h": h, "r": r, "roof": roof})
         if levels:
@@ -689,11 +752,11 @@ class PIDSheet(PFD):
         'left-top', 'left-bottom', 'right-top', 'right-bottom' on the channel
         heads (tube side vents, drains, condensate)."""
         ch = h * 0.5
-        self.add(f'<rect x="{x+ch}" y="{y}" width="{w-2*ch}" height="{h}" fill="#ffffff" '
-                 f'stroke="{LINE}" stroke-width="{W_EQ}"/>')
+        self.add(f'<rect x="{x+ch}" y="{y}" width="{w-2*ch}" height="{h}" '
+                 f'fill="{self._fill("hx")}" stroke="{LINE}" stroke-width="{W_EQ}"/>')
         for xx, sw in ((x + ch, 0), (x + w - ch, 1)):
             self.add(f'<path d="M {xx},{y} A {ch} {h/2} 0 0 {sw} {xx},{y+h} Z" '
-                     f'fill="#ffffff" stroke="{LINE}" stroke-width="{W_EQ}"/>')
+                     f'fill="{self._fill("hx")}" stroke="{LINE}" stroke-width="{W_EQ}"/>')
         self._ln(x + ch, y + h * 0.5, x + w - ch, y + h * 0.5, w=0.8, color=SUB)
         eq = self._equip(tag, "hx", (x, y, x + w, y + h),
                          {"x": x, "y": y, "w": w, "h": h, "ch": ch})
@@ -706,7 +769,7 @@ class PIDSheet(PFD):
         Returns the equipment dict with 'suction', 'discharge', 'motor' points."""
         s_ = 1 if facing == "right" else -1
         self._poly([(cx - r, cy + r + 7), (cx + r, cy + r + 7), (cx, cy + 2)], w=W_EQ)
-        self.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" stroke="{LINE}" '
+        self.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{self._fill("rot")}" stroke="{LINE}" '
                  f'stroke-width="{W_EQ}"/>')
         xo, xi = cx + s_ * r, cx + s_ * (r - 9)
         top = cy - r - 12
@@ -750,7 +813,7 @@ class PIDSheet(PFD):
         discharge relief valve and a check valve)."""
         s_ = 1 if facing == "right" else -1
         self._poly([(cx - r, cy + r + 7), (cx + r, cy + r + 7), (cx, cy + 2)], w=W_EQ)
-        self.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" stroke="{LINE}" '
+        self.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{self._fill("rot")}" stroke="{LINE}" '
                  f'stroke-width="{W_EQ}"/>')
         if ptype == "reciprocating":
             self.add(f'<rect x="{cx-7}" y="{cy-6}" width="14" height="12" fill="none" '
@@ -1048,11 +1111,18 @@ class PIDSheet(PFD):
 
     # ================================================================ piping
     def pipe(self, a, b, tag=None, minor=False, arrow=True, start=None, end=None, via=None,
-             tag_side=1):
+             tag_side=1, service=None):
         """Process line between two points (nozzles, run ends), routed
-        automatically. tag = line tag written once on this line (LN-02)."""
-        path = self.route(a, b, color=LINE, arrow=arrow, main=not minor, start=start,
+        automatically. tag = line tag written once on this line (LN-02).
+        service (coloured sheets): liquid | gas | flare | steam | condensate |
+        cw | drain | utility; default from the tag, else from the run it joins."""
+        if service is None and not tag:
+            col = self._color_at(a) or self._color_at(b) or self.line_color(None, None, minor)
+        else:
+            col = self.line_color(service, tag, minor)
+        path = self.route(a, b, color=col, arrow=arrow, main=not minor, start=start,
                           end=end, via=via)
+        self.wires[-1]["color"] = col
         self._run_id += 1
         rid = self._run_id
         ei = self._edge(self.node_at(a), self.node_at(b), run=rid, minor=minor, tag=tag)
@@ -1065,7 +1135,7 @@ class PIDSheet(PFD):
         pass
 
     def run(self, start, direction, items, tag=None, minor=False, arrow=True, gap=12,
-            tail=22, label_side=1, tag_side=1):
+            tail=22, label_side=1, tag_side=1, service=None):
         """Straight pipe run with inline items (valves, fittings, instruments,
         drains, tees), drawn in flow order from `start`. Use Turn('up') to bend.
         tag = line tag of the first pipe piece (others via Reducer/SpecBreak
@@ -1105,8 +1175,14 @@ class PIDSheet(PFD):
             end = (cur[0] + d[0] * tail, cur[1] + d[1] * tail)
         path.append(end)
         path = _simplify(path)
-        self.stream("M " + " L ".join(f"{x:.2f},{y:.2f}" for x, y in path), color=LINE,
+        if service is None and not tag:
+            col = self._color_at(start) or self.line_color(None, None, minor)
+        else:
+            col = self.line_color(service, tag, minor)
+        self._run_color = col
+        self.stream("M " + " L ".join(f"{x:.2f},{y:.2f}" for x, y in path), color=col,
                     arrow=arrow, width=W_MIN if minor else W_MAJ)
+        self.wires[-1]["color"] = col
         wid = self.wires[-1]["id"] if self.wires else 0
         points, nodes = {}, []
         prev = self.node_at(start)
@@ -1514,8 +1590,10 @@ class PIDSheet(PFD):
             bd = (n[0] * el.side, n[1] * el.side)
             vc = (c[0] + bd[0] * 20, c[1] + bd[1] * 20)
             e = (c[0] + bd[0] * el.stub, c[1] + bd[1] * el.stub)
-            self.stream(f"M {c[0]:.2f},{c[1]:.2f} L {e[0]:.2f},{e[1]:.2f}", color=LINE,
+            dcol = self.line_color("drain") if self.color else LINE
+            self.stream(f"M {c[0]:.2f},{c[1]:.2f} L {e[0]:.2f},{e[1]:.2f}", color=dcol,
                         arrow=bool(el.to), width=W_MIN)
+            self.wires[-1]["color"] = dcol
             bw = self.wires[-1]["id"]
             pts = self._valve_body(vc, bd, el.vtype, nc=(el.pos == "NC"))
             o = self._inline_obs(pts + [e], f"{k} valve", bw)
@@ -1562,7 +1640,7 @@ class PIDSheet(PFD):
             return self._node("trap", c, tag=el.tag)
         if k == "tee":
             if el.dot:
-                self.junction(c[0], c[1], color=LINE)
+                self.junction(c[0], c[1], color=getattr(self, "_run_color", LINE))
             points[el.name] = c
             return self._node("tee", c, name=el.name, newtag=el.tag)
         if k == "label":
@@ -1729,10 +1807,12 @@ class PIDSheet(PFD):
         n = _left_normal(_unit(direction))
         A = (a[0] + n[0] * bypass_side * h, a[1] + n[1] * bypass_side * h)
         B = (b[0] + n[0] * bypass_side * h, b[1] + n[1] * bypass_side * h)
+        bcol = getattr(self, "_run_color", LINE)          # the bypass is the same line
         for q in (a, b):
-            self.junction(q[0], q[1], color=LINE)
+            self.junction(q[0], q[1], color=bcol)
         self.stream(f"M {a[0]:.2f},{a[1]:.2f} L {A[0]:.2f},{A[1]:.2f} L {B[0]:.2f},{B[1]:.2f} "
-                    f"L {b[0]:.2f},{b[1]:.2f}", color=LINE, arrow=False, width=W_MIN)
+                    f"L {b[0]:.2f},{b[1]:.2f}", color=bcol, arrow=False, width=W_MIN)
+        self.wires[-1]["color"] = bcol
         wid = self.wires[-1]["id"]
         mid = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2)
         pts = self._valve_body(mid, _unit(direction), bypass)
@@ -1870,6 +1950,18 @@ class PIDSheet(PFD):
             for i, hd in enumerate(sorted(set(self.holds))):
                 self.t(xi, y, f"H{i+1}  {hd}", size=8.6, fill=HOLD)
                 y += 12
+        if self.color and self.services_used:
+            y = self._head(x0, x1, y + 4, "LINE COLOURS") + 14
+            rows = {}                                   # one row per colour
+            for sv in self.services_used:
+                col, lab = SERVICE_COLORS[sv]
+                rows.setdefault(col, [])
+                if lab not in rows[col]:
+                    rows[col].append(lab)
+            for col, labs in rows.items():
+                self._ln(xi, y - 3.5, xi + 30, y - 3.5, w=W_MAJ, color=col)
+                self.t(xi + 40, y, ", ".join(labs), size=8.6)
+                y += 14
         self._notes_bottom = y
         # ---- bottom-up: title block, revision block, utility table, references
         tb_h = 170
@@ -1949,12 +2041,13 @@ class PIDSheet(PFD):
                                 min(c[1], d_[1]) + 3 < y < max(c[1], d_[1]) - 3
                         if not ok:
                             continue
+                        pc = pw.get("color", LINE)
                         if sv:
                             self._ln(x, y - gap, x, y + gap, w=3, color="#ffffff")
-                            self._ln(x - gap - 1, y, x + gap + 1, y, w=W_MAJ, color=LINE)
+                            self._ln(x - gap - 1, y, x + gap + 1, y, w=W_MAJ, color=pc)
                         else:
                             self._ln(x - gap, y, x + gap, y, w=3, color="#ffffff")
-                            self._ln(x, y - gap - 1, x, y + gap + 1, w=W_MAJ, color=LINE)
+                            self._ln(x, y - gap - 1, x, y + gap + 1, w=W_MAJ, color=pc)
         # process line over process line: the vertical one breaks (DR-05)
         for i, w1 in enumerate(pipes):
             for w2 in pipes[i + 1:]:
@@ -1964,12 +2057,13 @@ class PIDSheet(PFD):
                         if v1 == v2:
                             continue
                         (va, vb), (ha, hb) = ((a, b), (c, d_)) if v1 else ((c, d_), (a, b))
+                        hcol = (w2 if v1 else w1).get("color", LINE)
                         x, y = va[0], ha[1]
                         if not (min(ha[0], hb[0]) + 3 < x < max(ha[0], hb[0]) - 3 and
                                 min(va[1], vb[1]) + 3 < y < max(va[1], vb[1]) - 3):
                             continue
                         self._ln(x, y - 4.5, x, y + 4.5, w=4, color="#ffffff")
-                        self._ln(x - 6, y, x + 6, y, w=W_MAJ, color=LINE)
+                        self._ln(x - 6, y, x + 6, y, w=W_MAJ, color=hcol)
 
     def _title_block(self, x0, y0, x1, y1):
         self.add(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="#ffffff" '

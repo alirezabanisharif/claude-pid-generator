@@ -1,32 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
 <defs>
-<linearGradient id="g_vessel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<linearGradient id="gh_vessel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<radialGradient id="gr_vessel" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
-<linearGradient id="g_column" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<linearGradient id="gh_column" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<radialGradient id="gr_column" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
-<linearGradient id="g_hx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<linearGradient id="gh_hx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<radialGradient id="gr_hx" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
-<linearGradient id="g_rot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<linearGradient id="gh_rot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<radialGradient id="gr_rot" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
-<linearGradient id="g_reactor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<linearGradient id="gh_reactor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<radialGradient id="gr_reactor" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
-<linearGradient id="g_tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<linearGradient id="gh_tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<radialGradient id="gr_tank" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
-<linearGradient id="g_fired" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<linearGradient id="gh_fired" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<radialGradient id="gr_fired" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
-<linearGradient id="g_solid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<linearGradient id="gh_solid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<radialGradient id="gr_solid" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
-<linearGradient id="g_chem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<linearGradient id="gh_chem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-<radialGradient id="gr_chem" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+<linearGradient id="g_vessel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#edf2fa"/><stop offset="0.38" stop-color="#f6f8fc"/><stop offset="1" stop-color="#edf2fa"/></linearGradient>
+<linearGradient id="gh_vessel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edf2fa"/><stop offset="0.38" stop-color="#f6f8fc"/><stop offset="1" stop-color="#edf2fa"/></linearGradient>
+<radialGradient id="gr_vessel" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#f6f8fc"/><stop offset="1" stop-color="#edf2fa"/></radialGradient>
+<linearGradient id="g_column" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ecf0fa"/><stop offset="0.38" stop-color="#f6f8fc"/><stop offset="1" stop-color="#ecf0fa"/></linearGradient>
+<linearGradient id="gh_column" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecf0fa"/><stop offset="0.38" stop-color="#f6f8fc"/><stop offset="1" stop-color="#ecf0fa"/></linearGradient>
+<radialGradient id="gr_column" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#f6f8fc"/><stop offset="1" stop-color="#ecf0fa"/></radialGradient>
+<linearGradient id="g_hx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6fcfe"/><stop offset="0.38" stop-color="#f2fefe"/><stop offset="1" stop-color="#e6fcfe"/></linearGradient>
+<linearGradient id="gh_hx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6fcfe"/><stop offset="0.38" stop-color="#f2fefe"/><stop offset="1" stop-color="#e6fcfe"/></linearGradient>
+<radialGradient id="gr_hx" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#f2fefe"/><stop offset="1" stop-color="#e6fcfe"/></radialGradient>
+<linearGradient id="g_rot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3f4ed"/><stop offset="0.38" stop-color="#f9faf6"/><stop offset="1" stop-color="#f3f4ed"/></linearGradient>
+<linearGradient id="gh_rot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f4ed"/><stop offset="0.38" stop-color="#f9faf6"/><stop offset="1" stop-color="#f3f4ed"/></linearGradient>
+<radialGradient id="gr_rot" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#f9faf6"/><stop offset="1" stop-color="#f3f4ed"/></radialGradient>
+<linearGradient id="g_reactor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff1e2"/><stop offset="0.38" stop-color="#fff8f0"/><stop offset="1" stop-color="#fff1e2"/></linearGradient>
+<linearGradient id="gh_reactor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1e2"/><stop offset="0.38" stop-color="#fff8f0"/><stop offset="1" stop-color="#fff1e2"/></linearGradient>
+<radialGradient id="gr_reactor" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#fff8f0"/><stop offset="1" stop-color="#fff1e2"/></radialGradient>
+<linearGradient id="g_tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef3f7"/><stop offset="0.38" stop-color="#f6f9fb"/><stop offset="1" stop-color="#eef3f7"/></linearGradient>
+<linearGradient id="gh_tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f7"/><stop offset="0.38" stop-color="#f6f9fb"/><stop offset="1" stop-color="#eef3f7"/></linearGradient>
+<radialGradient id="gr_tank" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#f6f9fb"/><stop offset="1" stop-color="#eef3f7"/></radialGradient>
+<linearGradient id="g_fired" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffeae6"/><stop offset="0.38" stop-color="#fff4f2"/><stop offset="1" stop-color="#ffeae6"/></linearGradient>
+<linearGradient id="gh_fired" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeae6"/><stop offset="0.38" stop-color="#fff4f2"/><stop offset="1" stop-color="#ffeae6"/></linearGradient>
+<radialGradient id="gr_fired" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#fff4f2"/><stop offset="1" stop-color="#ffeae6"/></radialGradient>
+<linearGradient id="g_solid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0f4eb"/><stop offset="0.38" stop-color="#f8faf5"/><stop offset="1" stop-color="#f0f4eb"/></linearGradient>
+<linearGradient id="gh_solid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f4eb"/><stop offset="0.38" stop-color="#f8faf5"/><stop offset="1" stop-color="#f0f4eb"/></linearGradient>
+<radialGradient id="gr_solid" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#f8faf5"/><stop offset="1" stop-color="#f0f4eb"/></radialGradient>
+<linearGradient id="g_chem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef3f7"/><stop offset="0.38" stop-color="#f6f9fb"/><stop offset="1" stop-color="#eef3f7"/></linearGradient>
+<linearGradient id="gh_chem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f7"/><stop offset="0.38" stop-color="#f6f9fb"/><stop offset="1" stop-color="#eef3f7"/></linearGradient>
+<radialGradient id="gr_chem" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#f6f9fb"/><stop offset="1" stop-color="#eef3f7"/></radialGradient>
 <pattern id="catalyst" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#404d60" fill-opacity="0.3"/></pattern>
 </defs>
 <rect width="1680" height="1188" fill="#ffffff"/>
@@ -133,9 +133,9 @@
 <line x1="14.00" y1="1158.00" x2="30.00" y2="1158.00" stroke="#111111" stroke-width="0.8"/>
 <line x1="1650.00" y1="1158.00" x2="1666.00" y2="1158.00" stroke="#111111" stroke-width="0.8"/>
 <line x1="1320.00" y1="30.00" x2="1320.00" y2="1158.00" stroke="#111111" stroke-width="1.2"/>
-<rect x="404.0" y="230" width="212.0" height="48" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
-<path d="M 404.0,230 A 24.0 24.0 0 0 0 404.0,278 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
-<path d="M 616.0,230 A 24.0 24.0 0 0 1 616.0,278 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<rect x="404.0" y="230" width="212.0" height="48" fill="url(#g_hx)" stroke="#111111" stroke-width="1.5"/>
+<path d="M 404.0,230 A 24.0 24.0 0 0 0 404.0,278 Z" fill="url(#g_hx)" stroke="#111111" stroke-width="1.5"/>
+<path d="M 616.0,230 A 24.0 24.0 0 0 1 616.0,278 Z" fill="url(#g_hx)" stroke="#111111" stroke-width="1.5"/>
 <line x1="404.00" y1="254.00" x2="616.00" y2="254.00" stroke="#4a5363" stroke-width="0.8"/>
 <text x="510.0" y="294" font-size="10.5" font-weight="bold" fill="#111111" text-anchor="middle">E-101</text>
 <text x="330.0" y="52" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">E-101</text>
@@ -163,15 +163,16 @@
 <path d="M 40.00,139.00 L 148.90,139.00 L 158.90,150.00 L 148.90,161.00 L 40.00,161.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
 <text x="94.44999999999999" y="153" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">FROM C-101 OVERHEAD</text>
 <text x="94.44999999999999" y="172" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle">10-DD-01-PR-PID-0001</text>
-<defs><marker id="a11111112" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0,0.6 L 10,5 L 0,9.4 L 3,5 Z" fill="#111111" stroke="#111111" stroke-width="0.4" stroke-linejoin="round"/></marker></defs>
-<path d="M 158.90,150.00 L 438.40,150.00 Q 446.40,150.00 446.40,158.00 L 446.40,203.60" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<defs><marker id="a2a8a3e12" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0,0.6 L 10,5 L 0,9.4 L 3,5 Z" fill="#2a8a3e" stroke="#2a8a3e" stroke-width="0.4" stroke-linejoin="round"/></marker></defs>
+<path d="M 158.90,150.00 L 438.40,150.00 Q 446.40,150.00 446.40,158.00 L 446.40,203.60" fill="none" stroke="#2a8a3e" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2a8a3e12)"/>
 <path d="M 40.00,245.00 L 73.00,245.00 L 80.00,254.00 L 73.00,263.00 L 40.00,263.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
 <text x="56.5" y="257.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">CWS</text>
-<path d="M 80.00,254.00 L 250.00,254.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 80.00,254.00 L 250.00,254.00" fill="none" stroke="#0284c7" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <line x1="221.00" y1="262.00" x2="221.00" y2="246.00" stroke="#111111" stroke-width="1.2"/>
 <path d="M 214.00,261.00 L 214.00,247.00 L 228.00,261.00 L 228.00,247.00" fill="none" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
-<path d="M 250.00,254.00 L 353.60,254.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
-<path d="M 658.00,254.00 L 659.00,254.00 Q 660.00,254.00 660.00,253.00 L 660.00,212.00 Q 660.00,204.00 668.00,204.00 L 1016.00,204.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<defs><marker id="a0284c712" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0,0.6 L 10,5 L 0,9.4 L 3,5 Z" fill="#0284c7" stroke="#0284c7" stroke-width="0.4" stroke-linejoin="round"/></marker></defs>
+<path d="M 250.00,254.00 L 353.60,254.00" fill="none" stroke="#0284c7" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a0284c712)"/>
+<path d="M 658.00,254.00 L 659.00,254.00 Q 660.00,254.00 660.00,253.00 L 660.00,212.00 Q 660.00,204.00 668.00,204.00 L 1016.00,204.00" fill="none" stroke="#0284c7" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <line x1="668.00" y1="213.00" x2="652.00" y2="213.00" stroke="#111111" stroke-width="1.2"/>
 <path d="M 667.00,220.00 L 653.00,220.00 L 667.00,206.00 L 653.00,206.00" fill="none" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <line x1="709.00" y1="204.00" x2="709.00" y2="182.00" stroke="#111111" stroke-width="0.8"/>
@@ -180,7 +181,7 @@
 <text x="709.0" y="177.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0206</text>
 <path d="M 1016.00,195.00 L 1049.00,195.00 L 1056.00,204.00 L 1049.00,213.00 L 1016.00,213.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
 <text x="1032.5" y="207.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">CWR</text>
-<path d="M 545.0,440 L 895.0,440 A 25.0 50.0 0 0 1 895.0,540 L 545.0,540 A 25.0 50.0 0 0 1 545.0,440 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<path d="M 545.0,440 L 895.0,440 A 25.0 50.0 0 0 1 895.0,540 L 545.0,540 A 25.0 50.0 0 0 1 545.0,440 Z" fill="url(#g_vessel)" stroke="#111111" stroke-width="1.5"/>
 <line x1="545.00" y1="440.00" x2="545.00" y2="540.00" stroke="#9aa3af" stroke-width="0.6"/>
 <line x1="895.00" y1="440.00" x2="895.00" y2="540.00" stroke="#9aa3af" stroke-width="0.6"/>
 <line x1="551.00" y1="455.00" x2="855.00" y2="455.00" stroke="#4a5363" stroke-width="0.7" stroke-dasharray="4,3"/>
@@ -225,8 +226,9 @@
 <line x1="635.00" y1="558.00" x2="645.00" y2="558.00" stroke="#111111" stroke-width="1.2"/>
 <line x1="635.00" y1="554.00" x2="645.00" y2="554.00" stroke="#111111" stroke-width="1.2"/>
 <text x="648.0" y="557" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="start">4" N5</text>
-<path d="M 573.60,296.00 L 573.60,413.60" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
-<path d="M 700.00,422.00 L 700.00,356.00 Q 700.00,348.00 708.00,348.00 L 978.00,348.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<defs><marker id="a2349ac12" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0,0.6 L 10,5 L 0,9.4 L 3,5 Z" fill="#2349ac" stroke="#2349ac" stroke-width="0.4" stroke-linejoin="round"/></marker></defs>
+<path d="M 573.60,296.00 L 573.60,413.60" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2349ac12)"/>
+<path d="M 700.00,422.00 L 700.00,356.00 Q 700.00,348.00 708.00,348.00 L 978.00,348.00" fill="none" stroke="#2a8a3e" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <line x1="729.00" y1="348.00" x2="729.00" y2="322.00" stroke="#111111" stroke-width="0.8"/>
 <circle cx="729.0" cy="308.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <text x="729.0" y="305.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PT</text>
@@ -247,7 +249,7 @@
 <path d="M 1150.00,337.00 L 1250.00,337.00 L 1260.00,348.00 L 1250.00,359.00 L 1150.00,359.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
 <text x="1200.0" y="351.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">TO FLARE</text>
 <text x="1200.0" y="370.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle">10-DD-05-PR-PID-0001</text>
-<path d="M 978.00,348.00 L 1141.60,348.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 978.00,348.00 L 1141.60,348.00" fill="none" stroke="#2a8a3e" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2a8a3e12)"/>
 <rect x="715.0" y="246.0" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <circle cx="729.0" cy="260.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <line x1="715.00" y1="260.00" x2="743.00" y2="260.00" stroke="#111111" stroke-width="0.9"/>
@@ -288,11 +290,11 @@
 <circle cx="984.0" cy="490.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <text x="984.0" y="487.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">LG</text>
 <text x="984.0" y="499.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0203</text>
-<path d="M 640.00,558.00 L 640.00,566.00 Q 640.00,574.00 632.00,574.00 L 351.00,574.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<circle cx="623.0" cy="574.0" r="3" fill="#111111"/>
-<circle cx="351.0" cy="574.0" r="3" fill="#111111"/>
+<path d="M 640.00,558.00 L 640.00,566.00 Q 640.00,574.00 632.00,574.00 L 351.00,574.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="623.0" cy="574.0" r="3" fill="#2349ac"/>
+<circle cx="351.0" cy="574.0" r="3" fill="#2349ac"/>
 <path d="M 438.00,924.00 L 472.00,924.00 L 455.00,902.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="miter"/>
-<circle cx="455" cy="900" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<circle cx="455" cy="900" r="17" fill="url(#g_rot)" stroke="#111111" stroke-width="1.5"/>
 <path d="M 472,900 L 472,871 L 463,871 L 463,885.00" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
 <line x1="461.00" y1="871.00" x2="474.00" y2="871.00" stroke="#111111" stroke-width="1.2"/>
 <line x1="461.00" y1="867.00" x2="474.00" y2="867.00" stroke="#111111" stroke-width="1.2"/>
@@ -303,16 +305,16 @@
 <text x="455" y="946.5" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="middle">M</text>
 <text x="402.2" y="951" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">P-101A</text>
 <line x1="382.40" y1="954.00" x2="422.00" y2="954.00" stroke="#111111" stroke-width="1"/>
-<path d="M 351.00,574.00 L 351.00,648.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 351.00,574.00 L 351.00,648.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M 345.00,586.00 L 357.00,586.00 L 351.00,595.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 345.00,604.00 L 357.00,604.00 L 351.00,595.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <line x1="351.00" y1="623.00" x2="321.00" y2="623.00" stroke="#111111" stroke-width="0.8"/>
 <circle cx="307.0" cy="623.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <text x="307.0" y="620.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PI</text>
 <text x="307.0" y="632.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0207A</text>
-<path d="M 351.00,648.00 L 351.00,892.00 Q 351.00,900.00 359.00,900.00 L 419.60,900.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 351.00,648.00 L 351.00,892.00 Q 351.00,900.00 359.00,900.00 L 419.60,900.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2349ac12)"/>
 <path d="M 688.00,924.00 L 722.00,924.00 L 705.00,902.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="miter"/>
-<circle cx="705" cy="900" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<circle cx="705" cy="900" r="17" fill="url(#g_rot)" stroke="#111111" stroke-width="1.5"/>
 <path d="M 722,900 L 722,871 L 713,871 L 713,885.00" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
 <line x1="711.00" y1="871.00" x2="724.00" y2="871.00" stroke="#111111" stroke-width="1.2"/>
 <line x1="711.00" y1="867.00" x2="724.00" y2="867.00" stroke="#111111" stroke-width="1.2"/>
@@ -323,15 +325,15 @@
 <text x="705" y="946.5" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="middle">M</text>
 <text x="652.2" y="951" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">P-101B</text>
 <line x1="632.40" y1="954.00" x2="672.00" y2="954.00" stroke="#111111" stroke-width="1"/>
-<path d="M 623.00,574.00 L 623.00,648.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 623.00,574.00 L 623.00,648.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M 617.00,586.00 L 629.00,586.00 L 623.00,595.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 617.00,604.00 L 629.00,604.00 L 623.00,595.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <line x1="623.00" y1="623.00" x2="593.00" y2="623.00" stroke="#111111" stroke-width="0.8"/>
 <circle cx="579.0" cy="623.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <text x="579.0" y="620.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PI</text>
 <text x="579.0" y="632.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0207B</text>
-<path d="M 623.00,648.00 L 623.00,892.00 Q 623.00,900.00 631.00,900.00 L 669.60,900.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
-<path d="M 467.50,867.00 L 467.50,775.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 623.00,648.00 L 623.00,892.00 Q 623.00,900.00 631.00,900.00 L 669.60,900.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2349ac12)"/>
+<path d="M 467.50,867.00 L 467.50,775.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <line x1="467.50" y1="848.00" x2="437.50" y2="848.00" stroke="#111111" stroke-width="0.8"/>
 <circle cx="423.5" cy="848.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <text x="423.5" y="845.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PI</text>
@@ -340,7 +342,7 @@
 <path d="M 473.50,811.00 L 461.50,811.00 L 467.50,820.00 Z" fill="#111111" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 473.50,799.00 L 461.50,799.00 L 467.50,790.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 473.50,781.00 L 461.50,781.00 L 467.50,790.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
-<path d="M 717.50,867.00 L 717.50,667.00 Q 717.50,659.00 725.50,659.00 L 804.50,659.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 717.50,867.00 L 717.50,667.00 Q 717.50,659.00 725.50,659.00 L 804.50,659.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <line x1="717.50" y1="848.00" x2="687.50" y2="848.00" stroke="#111111" stroke-width="0.8"/>
 <circle cx="673.5" cy="848.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <text x="673.5" y="845.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PI</text>
@@ -349,10 +351,10 @@
 <path d="M 723.50,811.00 L 711.50,811.00 L 717.50,820.00 Z" fill="#111111" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 723.50,799.00 L 711.50,799.00 L 717.50,790.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 723.50,781.00 L 711.50,781.00 L 717.50,790.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
-<circle cx="717.5" cy="760.0" r="3" fill="#111111"/>
-<circle cx="804.5" cy="659.0" r="3" fill="#111111"/>
-<path d="M 467.50,775.00 L 467.50,767.50 Q 467.50,760.00 475.00,760.00 L 717.50,760.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<path d="M 804.50,659.00 L 862.10,659.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<circle cx="717.5" cy="760.0" r="3" fill="#2349ac"/>
+<circle cx="804.5" cy="659.0" r="3" fill="#2349ac"/>
+<path d="M 467.50,775.00 L 467.50,767.50 Q 467.50,760.00 475.00,760.00 L 717.50,760.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 804.50,659.00 L 862.10,659.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2349ac12)"/>
 <line x1="820.00" y1="667.00" x2="820.00" y2="651.00" stroke="#111111" stroke-width="1.2"/>
 <line x1="825.00" y1="667.00" x2="825.00" y2="651.00" stroke="#111111" stroke-width="1.2"/>
 <line x1="822.50" y1="667.00" x2="822.50" y2="689.00" stroke="#111111" stroke-width="0.8"/>
@@ -369,7 +371,7 @@
 <path d="M 1150.00,648.00 L 1250.00,648.00 L 1260.00,659.00 L 1250.00,670.00 L 1150.00,670.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
 <text x="1200.0" y="662.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">TO C-101 REFLUX</text>
 <text x="1200.0" y="681.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle">10-DD-01-PR-PID-0001</text>
-<path d="M 870.50,659.00 L 1141.60,659.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 870.50,659.00 L 1141.60,659.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2349ac12)"/>
 <rect x="808.5" y="741.0" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <circle cx="822.5" cy="755.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <line x1="808.50" y1="755.00" x2="836.50" y2="755.00" stroke="#111111" stroke-width="0.9"/>
@@ -377,8 +379,8 @@
 <text x="822.5" y="764.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0202</text>
 <path d="M 822.50,717.00 L 822.50,741.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
 <path d="M 822.50,741.00 L 850.50,741.00 L 850.50,681.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
-<path d="M 804.50,659.00 L 804.50,907.00 Q 804.50,909.00 806.50,909.00 L 808.50,909.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<path d="M 808.50,909.00 L 842.10,909.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 804.50,659.00 L 804.50,907.00 Q 804.50,909.00 806.50,909.00 L 808.50,909.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 808.50,909.00 L 842.10,909.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2349ac12)"/>
 <path d="M 821.50,915.00 L 821.50,903.00 L 830.50,909.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 839.50,915.00 L 839.50,903.00 L 830.50,909.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <circle cx="830.50" cy="909.00" r="3" fill="#111111"/>
@@ -389,7 +391,7 @@
 <path d="M 1150.00,898.00 L 1250.00,898.00 L 1260.00,909.00 L 1250.00,920.00 L 1150.00,920.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
 <text x="1200.0" y="912.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">TO PRODUCT TANK</text>
 <text x="1200.0" y="931.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle">10-DD-03-PR-PID-0001</text>
-<path d="M 850.50,909.00 L 1141.60,909.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 850.50,909.00 L 1141.60,909.00" fill="none" stroke="#2349ac" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a2349ac12)"/>
 <rect x="816.5" y="777.0" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <circle cx="830.5" cy="791.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
 <line x1="816.50" y1="791.00" x2="844.50" y2="791.00" stroke="#111111" stroke-width="0.9"/>
@@ -423,7 +425,7 @@
 <text x="917.5" y="651.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">3"-P-10110-A1-N</text>
 <text x="798.5" y="784.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 798.5 784.0)">2"-P-10111-A1-N</text>
 <line x1="623.00" y1="755.50" x2="623.00" y2="764.50" stroke="#ffffff" stroke-width="4"/>
-<line x1="617.00" y1="760.00" x2="629.00" y2="760.00" stroke="#111111" stroke-width="2.0"/>
+<line x1="617.00" y1="760.00" x2="629.00" y2="760.00" stroke="#2349ac" stroke-width="2.0"/>
 <rect x="1320" y="30" width="330" height="18" fill="#ffffff" stroke="#111111" stroke-width="1"/>
 <text x="1485.0" y="43" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">GENERAL NOTES</text>
 <text x="1328" y="62" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">- Line class A1: carbon steel, 150# RF. Class A2: stainless steel</text>
@@ -439,6 +441,14 @@
 <text x="1346" y="176.0" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">PV-0201 vents inerts to flare; block valves car-sealed open,</text>
 <text x="1328" y="176.0" font-size="8.6" font-weight="bold" fill="#111111" text-anchor="start">3.</text>
 <text x="1346" y="187.5" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">no bypass.</text>
+<rect x="1320" y="206.0" width="330" height="18" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="1485.0" y="219.0" font-size="10" font-weight="bold" fill="#111111" text-anchor="middle">LINE COLOURS</text>
+<line x1="1328.00" y1="234.50" x2="1358.00" y2="234.50" stroke="#2a8a3e" stroke-width="2.0"/>
+<text x="1368" y="238.0" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">Process vapour / gas</text>
+<line x1="1328.00" y1="248.50" x2="1358.00" y2="248.50" stroke="#0284c7" stroke-width="2.0"/>
+<text x="1368" y="252.0" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">Cooling water</text>
+<line x1="1328.00" y1="262.50" x2="1358.00" y2="262.50" stroke="#2349ac" stroke-width="2.0"/>
+<text x="1368" y="266.0" font-size="8.6" font-weight="normal" fill="#111111" text-anchor="start">Process liquid</text>
 <rect x="1320" y="988" width="330" height="170" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
 <line x1="1320.00" y1="1050.00" x2="1650.00" y2="1050.00" stroke="#111111" stroke-width="0.8"/>
 <line x1="1420.00" y1="988.00" x2="1420.00" y2="1050.00" stroke="#111111" stroke-width="0.8"/>

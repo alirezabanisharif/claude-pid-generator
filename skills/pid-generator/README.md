@@ -13,7 +13,7 @@ Claude asks first which P&ID you need, and the same build script draws either:
 - **Conceptual P&ID**, built on the PFD (review, FEED, proposals, small packages): equipment, main lines, main valves, check valves, control loops, interlocks and relief devices.
 - **Detailed P&ID**, the engineering document (IFD / IFC): everything above plus every drain, vent, strainer, reducer, spec break, control-valve station and full line tag.
 
-The review checks only the rules that belong to the chosen level.
+The review checks only the rules that belong to the chosen level. A conceptual sheet is drawn in colour like the companion PFD skill (lines by service, filled equipment, a line-colour legend); a detailed sheet stays black and white, as issued engineering drawings are. Either can be switched with `color=True / False`.
 
 ![Conceptual P&ID of the same drum](examples/flare-ko-drum-pid-conceptual.png)
 
