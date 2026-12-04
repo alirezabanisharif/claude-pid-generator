@@ -48,7 +48,7 @@ The rulebook, [`references/pid-rules.md`](skills/pid-generator/references/pid-ru
 
 ## Check an existing P&ID
 
-Give it a finished P&ID as a PDF, vector or scanned, and ask Claude to check it. Claude reads the drawing into a process knowledge graph with Scott Duncan's [PID-to-Knowledge-Graph](https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph) skill. `pid_check.py` then runs the rulebook's connectivity rules on that graph: pump block and check valves, control-valve stations, locked-open relief isolation, vessel relief, level gauges and trips, vents and drains, utility tie-ins, instrument loops and duplicate tags. Every finding comes back as a numbered red cloud on a copy of the original PDF, with a findings list at the end.
+Give it a finished P&ID as a PDF, vector or scanned, and ask Claude to check it. Claude reads the drawing into a process knowledge graph with the bundled reader, Scott Duncan's [PID-to-Knowledge-Graph](https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph) (MIT, included in `reader/`, nothing extra to install). `pid_check.py` then runs the rulebook's connectivity rules on that graph: pump block and check valves, control-valve stations, locked-open relief isolation, vessel relief, level gauges and trips, vents and drains, utility tie-ins, instrument loops and duplicate tags. Every finding comes back as a numbered red cloud on a copy of the original PDF, with a findings list at the end.
 
 ![Red-cloud markup of a test sheet](skills/pid-generator/examples/check-demo/check-demo-pid_markup_p1.png)
 
@@ -76,11 +76,12 @@ Then describe the system: *"Draw a P&ID for a horizontal KO drum with two 2 x 10
 ```text
 .claude-plugin/                     Claude Code plugin listing
 skills/pid-generator/
-  SKILL.md                          Drawing workflow
+  SKILL.md                          Drawing and checking workflow
   references/pid-rules.md           P&ID development and review rulebook
-  scripts/                          pid_sheet.py, pid_engine.py, requirements.txt
-  examples/                         Example sheet and the script that drew it
-  tests/                            Rule-review tests
+  scripts/                          pid_sheet.py, pid_engine.py, pid_check.py, requirements.txt
+  reader/                           Bundled P&ID reader (PID-to-Knowledge-Graph, MIT, own LICENSE)
+  examples/                         Example sheets, check demo and the scripts that drew them
+  tests/                            Rule-review and check tests
 ```
 
 For process flow diagrams, see the companion skill [claude-pfd-generator](https://github.com/alirezabanisharif/claude-pfd-generator).
@@ -91,4 +92,4 @@ The output is a P&ID drawn to issued-for-design conventions, not an approved doc
 
 ## Credits & license
 
-By Alireza Banisharif. The drawing engine comes from the MIT-licensed pfd-generator (after Scott Duncan's original); reading existing drawings uses Scott Duncan's MIT-licensed PID-to-Knowledge-Graph skill. P&ID rules paraphrased after M. Toghraei, *Piping and Instrumentation Diagram Development*, Wiley 2019; the book gives the reasoning behind each rule. MIT License.
+By Alireza Banisharif. The drawing engine comes from the MIT-licensed pfd-generator (after Scott Duncan's original); the drawing reader in `skills/pid-generator/reader/` is Scott Duncan's MIT-licensed PID-to-Knowledge-Graph, bundled with its own licence. P&ID rules paraphrased after M. Toghraei, *Piping and Instrumentation Diagram Development*, Wiley 2019; the book gives the reasoning behind each rule. MIT License.
