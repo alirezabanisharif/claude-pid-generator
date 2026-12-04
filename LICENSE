@@ -21,9 +21,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-skills/pid-generator/reader/ is a copy of PID-to-Knowledge-Graph by Scott Duncan
-(https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph), distributed under its
-own MIT License: see skills/pid-generator/reader/LICENSE.

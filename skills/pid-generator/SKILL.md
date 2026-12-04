@@ -37,8 +37,8 @@ In the response, list the [judge] rules you decided (isolation philosophy, minim
 
 When the user gives a finished P&ID (theirs, a vendor's, an old revision) and asks to check, review or mark it up, do not draw anything:
 
-1. **Read the drawing into a graph** with the bundled reader in `reader/` (Scott Duncan's PID-to-Knowledge-Graph, MIT). Follow `reader/WORKFLOW.md` and its `references/extraction_procedure.md`: probe the PDF (pick only the P&ID pages), render, look at every tile and write one extraction file per sheet, then build `kg/graph.json`. The scripts need `pip install -r reader/scripts/requirements.txt`; DuckDB and OCR are optional. Record only what is drawn: a valve you invent hides a real fault, a valve you miss makes a false one.
-2. **Run the check:** `python3 scripts/pid_check.py <work>/kg/graph.json --pdf <drawing.pdf> --out <name>`. It writes `<name>_check.md`, `<name>_check.json`, `<name>_markup.pdf` (the original pages with a numbered red cloud at each error, orange at each warning, and a findings list at the end) and a PNG preview per page.
+1. **Read the drawing into a graph** with the reader in `reader/`: follow `reader/READING.md`. `python3 reader/pid_read.py prepare <drawing.pdf> --work <W> [--pages ...]` renders each P&ID sheet with an overview and tiles; you look at every tile and write one reading file per sheet (`<W>/sheets/page_NN.json`: equipment, valves, instruments, lines in flow order, signals, connectors); `python3 reader/pid_read.py build <W>` makes `<W>/graph.json` and a reading report. Record only what is drawn: a valve you invent hides a real fault, a valve you miss makes a false one.
+2. **Run the check:** `python3 scripts/pid_check.py <W>/graph.json --pdf <drawing.pdf> --out <name>`. It writes `<name>_check.md`, `<name>_check.json`, `<name>_markup.pdf` (the original pages with a numbered red cloud at each error, orange at each warning, and a findings list at the end) and a PNG preview per page.
 3. **Verify every finding on the drawing** (open the preview, zoom into the cloud). A finding caused by a misread (missed valve, wrong symbol) is fixed in the extraction file, then build and check again. Only real findings go to the user.
 4. **Deliver** the markup PDF and the report, with a short summary of the main findings and the limits: connectivity rules only (pumps, control valves, relief valves, vessels, utility tie-ins, instrument loops, duplicate tags), no layout rules, and every finding needs an engineer's review.
 
@@ -58,7 +58,7 @@ The rules run here are the [auto] connectivity rules of the rulebook: PU-01, PU-
 - `tests/test_pid_rules.py`: one deliberate defect per test, both levels; run `python3 tests/test_pid_rules.py`
 - `examples/build_flare_ko_drum_pid.py`: one script, both levels (`python3 build_flare_ko_drum_pid.py conceptual`)
 - `examples/build_symbol_legend.py`: the P&ID symbols and legend sheet (every symbol with its call, abbreviations, line codes, instrument letters, line colours); open it to look up the call for a symbol
-- `reader/`: bundled PID-to-Knowledge-Graph reader (MIT, own `LICENSE`), turns a P&ID PDF into `graph.json`; workflow in `reader/WORKFLOW.md`
+- `reader/pid_read.py` and `reader/READING.md`: renders an existing P&ID for reading, crops, and builds `graph.json` from the reading files
 - `scripts/pid_check.py`: checks an existing P&ID from its knowledge graph and marks the findings on the original PDF
 - `examples/build_check_demo_pid.py` and `examples/check-demo/`: test sheet with planted faults, its graph and the check result
 - `examples/build_ethanol_column_pid.py`: a two-sheet set (column + reboiler + bottoms pumps; condenser + reflux drum + reflux pumps) with paired off-page connectors: the pattern for anything bigger than one sheet

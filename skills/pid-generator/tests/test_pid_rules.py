@@ -186,6 +186,26 @@ def test_check_findings_have_positions():
     assert all(x["bbox"] for x in f if x["severity"] == "error")
 
 
+
+def test_reader_builds_the_demo_graph():
+    # the reading file in the demo rebuilds to the same findings
+    import json, shutil, tempfile
+    sys.path.insert(0, os.path.join(HERE, "..", "reader"))
+    import pid_read, pid_check
+    w = tempfile.mkdtemp()
+    os.makedirs(os.path.join(w, "sheets"))
+    shutil.copy(os.path.join(HERE, "..", "examples", "check-demo", "reading_page_01.json"),
+                os.path.join(w, "sheets", "page_01.json"))
+    json.dump({"source": "check-demo-pid.pdf", "pages": []}, open(os.path.join(w, "manifest.json"), "w"))
+    pid_read.Builder(w).build()
+    g = json.load(open(os.path.join(w, "graph.json")))
+    f = pid_check.Checker(pid_check.Graph(g)).run()
+    rules = {(x["rule"], x["severity"]) for x in f}
+    for r in ("PU-01", "PU-02", "PR-03", "UT-01", "ID-02"):
+        assert (r, "error") in rules, r
+    shutil.rmtree(w)
+
+
 if __name__ == "__main__":
     fails = 0
     for k, fn in list(globals().items()):

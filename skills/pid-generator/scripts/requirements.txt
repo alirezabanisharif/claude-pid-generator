@@ -8,3 +8,10 @@ pillow>=10.0
 # arrowheads. Read the render step in SKILL.md before relying on it.
 svglib>=1.5
 pymupdf>=1.24
+
+# Checking an existing P&ID (reader/pid_read.py, scripts/pid_check.py)
+pypdfium2>=4.30
+pypdf>=4.0
+reportlab>=4.0
+# Optional: OCR tag hints on scanned drawings (needs the tesseract program)
+# pytesseract>=0.3

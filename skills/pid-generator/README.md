@@ -48,7 +48,7 @@ The rulebook, [`references/pid-rules.md`](references/pid-rules.md), follows esta
 
 ## Check an existing P&ID
 
-Give it a finished P&ID as a PDF, vector or scanned, and ask Claude to check it. Claude reads the drawing into a process knowledge graph with the bundled reader, Scott Duncan's [PID-to-Knowledge-Graph](https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph) (MIT, included in `reader/`, nothing extra to install). `pid_check.py` then runs the rulebook's connectivity rules on that graph: pump block and check valves, control-valve stations, locked-open relief isolation, vessel relief, level gauges and trips, vents and drains, utility tie-ins, instrument loops and duplicate tags. Every finding comes back as a numbered red cloud on a copy of the original PDF, with a findings list at the end.
+Give it a finished P&ID as a PDF, vector or scanned, and ask Claude to check it. Claude reads the drawing into a process graph with the skill's own reader (`reader/pid_read.py`): the page is rendered and tiled, Claude reads every tile and writes down the equipment, valves, instruments, lines in flow order and signals, and the reader builds the graph. `pid_check.py` then runs the rulebook's connectivity rules on that graph: pump block and check valves, control-valve stations, locked-open relief isolation, vessel relief, level gauges and trips, vents and drains, utility tie-ins, instrument loops and duplicate tags. Every finding comes back as a numbered red cloud on a copy of the original PDF, with a findings list at the end.
 
 ![Red-cloud markup of a test sheet](examples/check-demo/check-demo-pid_markup_p1.png)
 

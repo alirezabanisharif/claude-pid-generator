@@ -44,7 +44,7 @@
    "P01.V3",
    "PSV-0201"
   ],
-  "item": "gate valve",
+  "item": "gate_valve",
   "message": "isolation valve at PSV-0201 is not locked or car-sealed (LO/CSO on the duty valve, LC/CSC on a spare)",
   "n": 2,
   "page": 1,
@@ -313,11 +313,39 @@
   "rule": "DR-09",
   "severity": "info",
   "items": [
+   "P01.OPC1"
+  ],
+  "item": "FROM FEED",
+  "message": "connector 'FROM FEED' goes to 40-DD-01-PR-PID-0003, which is not in this set",
+  "n": 11,
+  "page": 1,
+  "bbox": [
+   0.05,
+   0.3296,
+   0.1115,
+   0.3456
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.05,
+     0.3296,
+     0.1115,
+     0.3456
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "DR-09",
+  "severity": "info",
+  "items": [
    "P01.OPC2"
   ],
   "item": "TO FLARE KO DRUM",
-  "message": "off-page connector 'TO FLARE KO DRUM' (to 40-DD-02-PR-PID-0004) has no matching connector or item",
-  "n": 11,
+  "message": "connector 'TO FLARE KO DRUM' goes to 40-DD-02-PR-PID-0004, which is not in this set",
+  "n": 12,
   "page": 1,
   "bbox": [
    0.7675,
@@ -344,8 +372,8 @@
    "P01.OPC3"
   ],
   "item": "TO FLARE",
-  "message": "off-page connector 'TO FLARE' (to 40-DD-02-PR-PID-0004) has no matching connector or item",
-  "n": 12,
+  "message": "connector 'TO FLARE' goes to 40-DD-02-PR-PID-0004, which is not in this set",
+  "n": 13,
   "page": 1,
   "bbox": [
    0.1588,
@@ -372,8 +400,8 @@
    "P01.OPC4"
   ],
   "item": "TO STORAGE",
-  "message": "off-page connector 'TO STORAGE' (to 40-DD-02-PR-PID-0005) has no matching connector or item",
-  "n": 13,
+  "message": "connector 'TO STORAGE' goes to 40-DD-02-PR-PID-0005, which is not in this set",
+  "n": 14,
   "page": 1,
   "bbox": [
    0.7056,
@@ -394,39 +422,11 @@
   ]
  },
  {
-  "rule": "DR-09",
-  "severity": "info",
-  "items": [
-   "P01.OPC1"
-  ],
-  "item": "FROM FEED",
-  "message": "off-page connector 'FROM FEED' (from 40-DD-01-PR-PID-0003) has no matching connector or item",
-  "n": 14,
-  "page": 1,
-  "bbox": [
-   0.05,
-   0.3296,
-   0.1115,
-   0.3456
-  ],
-  "boxes": [
-   [
-    1,
-    [
-     0.05,
-     0.3296,
-     0.1115,
-     0.3456
-    ]
-   ]
-  ]
- },
- {
   "rule": "LN-01",
   "severity": "info",
   "items": [],
   "item": "",
-  "message": "1 line(s) on a P&ID sheet have no line number (L3) (vent/drain stubs and valve bypasses may go without one)",
+  "message": "1 line(s) without a line number (L3) (vent/drain stubs and valve bypasses may go without one)",
   "n": 15,
   "page": null,
   "bbox": null,

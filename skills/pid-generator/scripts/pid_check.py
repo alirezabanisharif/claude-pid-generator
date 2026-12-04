@@ -1,12 +1,13 @@
 """Check an existing P&ID against the P&ID development rules.
 
-The drawing is first read into a process knowledge graph (graph.json, as made
-by the PID-to-Knowledge-Graph skill: equipment, components, instruments, pipe
-segments, signals and loops, each with its position on the sheet). This
-module runs the connectivity rules of references/pid-rules.md on that graph
-and marks every finding on a copy of the original PDF with a numbered cloud.
+The drawing is first read into a process graph (graph.json, made by
+reader/pid_read.py from the reading files: equipment, components,
+instruments, pipe segments and signals, each with its position on the
+sheet). This module runs the connectivity rules of references/pid-rules.md
+on that graph and marks every finding on a copy of the original PDF with a
+numbered cloud.
 
-    python3 pid_check.py work/kg/graph.json --pdf drawing.pdf --out work/check
+    python3 pid_check.py W/graph.json --pdf drawing.pdf --out W/check
 
 Writes <out>_check.md (report), <out>_check.json (findings) and, with --pdf,
 <out>_markup.pdf plus a PNG preview of each marked page.
@@ -573,11 +574,14 @@ def preview(pdf_out, pages, out_prefix):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("graph", help="graph.json, or the kg folder that holds it")
+    ap.add_argument("graph", help="graph.json, or the work folder that holds it")
     ap.add_argument("--pdf", help="original drawing PDF, to mark up")
     ap.add_argument("--out", default="pid", help="output path prefix")
     a = ap.parse_args()
-    gp = os.path.join(a.graph, "graph.json") if os.path.isdir(a.graph) else a.graph
+    gp = a.graph
+    if os.path.isdir(gp):
+        gp = os.path.join(gp, "graph.json") if os.path.exists(os.path.join(gp, "graph.json")) \
+            else os.path.join(gp, "kg", "graph.json")
     g = Graph(json.load(open(gp, encoding="utf-8")))
     findings = Checker(g).run()
     report(findings, g, a.out + "_check.md")
