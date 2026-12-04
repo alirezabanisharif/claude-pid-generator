@@ -1,6 +1,6 @@
 ---
 name: pid-generator
-description: Draw a piping and instrumentation diagram (P&ID), conceptual (built on the PFD) or detailed (engineering, IFD/IFC), as an editable SVG plus PDF, PNG and Visio, with the Python script that drew it, developed by industry P&ID development rules with ISA-5.1 and ISO 10628, and checked by an automatic rule review. Covers sheet anatomy (zone frame, notes, holds, reference and utility tables, revision and title blocks, equipment callouts), line tags, valves and fittings, spec breaks, vents and drains, pump, control-valve and PSV typicals, ISA instrumentation, signals and interlocks. Use when the user asks for a P&ID, piping and instrumentation diagram, line tags, valve arrangement or instrumentation drawing, or asks to review or check a P&ID drawn with this skill. For process flow diagrams (PFDs) use the pfd-generator skill instead. Not an approved issued-for-construction document: it does not size equipment or relief devices and does not perform hazard analysis.
+description: Draw a piping and instrumentation diagram (P&ID), conceptual (built on the PFD) or detailed (engineering, IFD/IFC), as editable SVG plus PDF, PNG and Visio with the Python script, developed by industry P&ID development rules (ISA-5.1, ISO 10628) and checked by an automatic rule review; or check an existing P&ID (PDF, vector or scanned) against the same rules and return a red-cloud markup. Covers sheet anatomy, line tags, valves and fittings, spec breaks, vents and drains, pump, control-valve and PSV typicals, ISA instrumentation, signals and interlocks. Use when the user asks for a P&ID, piping and instrumentation diagram, line tags, valve arrangement or instrumentation drawing, or asks to review, check or mark up a P&ID. For process flow diagrams (PFDs) use the pfd-generator skill instead. Not an approved issued-for-construction document: it does not size equipment or relief devices and does not perform hazard analysis.
 ---
 
 # P&ID generator
@@ -33,6 +33,17 @@ before drawing. Start from `examples/build_flare_ko_drum_pid.py`.
 
 In the response, list the [judge] rules you decided (isolation philosophy, minimum-flow protection, drain destinations) and say that the design check against PFD, H&MB and data sheets is the engineer's.
 
+## Checking an existing P&ID (`scripts/pid_check.py`)
+
+When the user gives a finished P&ID (theirs, a vendor's, an old revision) and asks to check, review or mark it up, do not draw anything:
+
+1. **Read the drawing into a graph.** Use the PID-to-Knowledge-Graph skill (`pid-to-kg`) if it is installed: follow its workflow (probe, render, extract each sheet by looking at it, build) to get `kg/graph.json`. If it is not installed, say that it is needed and where to get it (github.com/ScottDuncanAI/PID-to-Knowledge-Graph). Record only what is drawn: a valve you invent hides a real fault, a valve you miss makes a false one.
+2. **Run the check:** `python3 scripts/pid_check.py <work>/kg/graph.json --pdf <drawing.pdf> --out <name>`. It writes `<name>_check.md`, `<name>_check.json`, `<name>_markup.pdf` (the original pages with a numbered red cloud at each error, orange at each warning, and a findings list at the end) and a PNG preview per page.
+3. **Verify every finding on the drawing** (open the preview, zoom into the cloud). A finding caused by a misread (missed valve, wrong symbol) is fixed in the extraction file, then build and check again. Only real findings go to the user.
+4. **Deliver** the markup PDF and the report, with a short summary of the main findings and the limits: connectivity rules only (pumps, control valves, relief valves, vessels, utility tie-ins, instrument loops, duplicate tags), no layout rules, and every finding needs an engineer's review.
+
+The rules run here are the [auto] connectivity rules of the rulebook: PU-01, PU-02, PU-06, PU-08, IN-07, VL-02, VL-05, IN-03, PR-01, PR-03, VS-05, VS-07, IS-04, UT-01, IN-01, IN-02, ID-02, LN-01, DR-04, DR-09. `examples/check-demo/` is a worked example: a test sheet with six faults drawn on purpose, its graph, and the markup the check returns.
+
 ## Layout tips
 
 - Leave room: about 60 px between nozzles on a vessel top, and straight stretches of 120 px or more where a line tag must go.
@@ -47,8 +58,10 @@ In the response, list the [judge] rules you decided (isolation philosophy, minim
 - `tests/test_pid_rules.py`: one deliberate defect per test, both levels; run `python3 tests/test_pid_rules.py`
 - `examples/build_flare_ko_drum_pid.py`: one script, both levels (`python3 build_flare_ko_drum_pid.py conceptual`)
 - `examples/build_symbol_legend.py`: the P&ID symbols and legend sheet (every symbol with its call, abbreviations, line codes, instrument letters, line colours); open it to look up the call for a symbol
+- `scripts/pid_check.py`: checks an existing P&ID from its knowledge graph and marks the findings on the original PDF
+- `examples/build_check_demo_pid.py` and `examples/check-demo/`: test sheet with planted faults, its graph and the check result
 - `examples/build_ethanol_column_pid.py`: a two-sheet set (column + reboiler + bottoms pumps; condenser + reflux drum + reflux pumps) with paired off-page connectors: the pattern for anything bigger than one sheet
 
 ## What this skill does not do
 
-It draws P&IDs and checks them against drafting and development rules. It does not approve a design: it does not check sizes against the heat and material balance or data sheets, does not size equipment or relief devices, and does not perform hazard analysis. Say so if the user's framing suggests they expect otherwise.
+It draws P&IDs and checks them, or existing ones, against drafting and development rules. It does not approve a design: it does not check sizes against the heat and material balance or data sheets, does not size equipment or relief devices, and does not perform hazard analysis. Say so if the user's framing suggests they expect otherwise.

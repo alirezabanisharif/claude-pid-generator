@@ -1,0 +1,857 @@
+{
+ "drawing": {
+  "number": "40-DD-02-PR-PID-0001",
+  "rev": "A",
+  "title": "Test sheet for the P&ID check: separator and transfer pump",
+  "sheet": "1 of 1",
+  "status": "IFR"
+ },
+ "equipment": {
+  "40-V-0201": {
+   "tag": "40-V-0201",
+   "kind": "vessel_v",
+   "box": [
+    520.0,
+    300.0,
+    640.0,
+    600.0
+   ],
+   "geom": {
+    "x": 520,
+    "y": 300,
+    "w": 120,
+    "h": 300,
+    "hh": 30.0
+   },
+   "rotating": false,
+   "callout": {
+    "NAME": "Separator",
+    "DES PRESS": "10 barg",
+    "DES TEMP": "120 degC",
+    "SIZE": "1500 ID x 4000 T/T mm"
+   },
+   "levels": {
+    "HLL": 0.7,
+    "NLL": 0.5,
+    "LLL": 0.3
+   },
+   "nozzles": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "40-P-0201": {
+   "tag": "40-P-0201",
+   "kind": "pump_c",
+   "box": [
+    673.0,
+    865.0,
+    719.0,
+    953.0
+   ],
+   "geom": {
+    "cx": 700,
+    "cy": 900,
+    "r": 17,
+    "facing": "right"
+   },
+   "rotating": true,
+   "callout": null,
+   "levels": {},
+   "nozzles": [
+    25,
+    26
+   ],
+   "suction": [
+    673,
+    900
+   ],
+   "discharge": [
+    712.5,
+    867
+   ],
+   "motor": [
+    700,
+    953
+   ],
+   "motor_node": 27
+  }
+ },
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "nozzle",
+   "pos": [
+    502,
+    390.0
+   ],
+   "owner": "40-V-0201",
+   "nkind": "inlet",
+   "size": "4\"",
+   "label": "N1",
+   "side": "left"
+  },
+  {
+   "id": 2,
+   "kind": "nozzle",
+   "pos": [
+    604.0,
+    284.5
+   ],
+   "owner": "40-V-0201",
+   "nkind": "outlet",
+   "size": "3\"",
+   "label": "N2",
+   "side": "top"
+  },
+  {
+   "id": 3,
+   "kind": "nozzle",
+   "pos": [
+    556.0,
+    284.5
+   ],
+   "owner": "40-V-0201",
+   "nkind": "process",
+   "size": "2\"",
+   "label": "N3",
+   "side": "top"
+  },
+  {
+   "id": 4,
+   "kind": "nozzle",
+   "pos": [
+    658,
+    336.0
+   ],
+   "owner": "40-V-0201",
+   "nkind": "process",
+   "size": "1\"",
+   "label": "N4",
+   "side": "right"
+  },
+  {
+   "id": 5,
+   "kind": "nozzle",
+   "pos": [
+    658,
+    435.0
+   ],
+   "owner": "40-V-0201",
+   "nkind": "instrument",
+   "size": "2\"",
+   "label": "N5",
+   "side": "right"
+  },
+  {
+   "id": 6,
+   "kind": "nozzle",
+   "pos": [
+    580.0,
+    618.0
+   ],
+   "owner": "40-V-0201",
+   "nkind": "outlet",
+   "size": "4\"",
+   "label": "N6",
+   "side": "bottom"
+  },
+  {
+   "id": 7,
+   "kind": "offpage",
+   "pos": [
+    150,
+    390.0
+   ],
+   "text": "FEED",
+   "dwg": "40-DD-01-PR-PID-0003",
+   "incoming": true,
+   "utility": false
+  },
+  {
+   "id": 8,
+   "kind": "valve",
+   "pos": [
+    291.0,
+    390.0
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 9,
+   "kind": "instrument",
+   "pos": [
+    379.0,
+    350.0
+   ],
+   "tag": "PI-0203",
+   "func": "PI",
+   "loop": "0203",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 10,
+   "kind": "tap",
+   "pos": [
+    379.0,
+    390.0
+   ],
+   "inst": "PI-0203"
+  },
+  {
+   "id": 11,
+   "kind": "point",
+   "pos": [
+    426.0,
+    390.0
+   ]
+  },
+  {
+   "id": 12,
+   "kind": "valve",
+   "pos": [
+    705.0,
+    244.5
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 13,
+   "kind": "offpage",
+   "pos": [
+    1314.0,
+    244.5
+   ],
+   "text": "FLARE KO DRUM",
+   "dwg": "40-DD-02-PR-PID-0004",
+   "incoming": false,
+   "utility": false
+  },
+  {
+   "id": 14,
+   "kind": "valve",
+   "pos": [
+    556.0,
+    265.5
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 15,
+   "kind": "point",
+   "pos": [
+    556.0,
+    250.5
+   ]
+  },
+  {
+   "id": 16,
+   "kind": "point",
+   "pos": [
+    556.0,
+    240.5
+   ]
+  },
+  {
+   "id": 17,
+   "kind": "psv",
+   "pos": [
+    556.0,
+    228.5
+   ],
+   "tag": "PSV-0201",
+   "set": "10 barg",
+   "size": "1\"D2\"",
+   "case": "BLOCKED OUTLET"
+  },
+  {
+   "id": 18,
+   "kind": "point",
+   "pos": [
+    544.0,
+    228.5
+   ]
+  },
+  {
+   "id": 19,
+   "kind": "offpage",
+   "pos": [
+    344.0,
+    228.5
+   ],
+   "text": "FLARE",
+   "dwg": "40-DD-02-PR-PID-0004",
+   "incoming": false,
+   "utility": false
+  },
+  {
+   "id": 20,
+   "kind": "offpage",
+   "pos": [
+    1100,
+    336.0
+   ],
+   "text": "NIT",
+   "dwg": null,
+   "incoming": true,
+   "utility": true
+  },
+  {
+   "id": 21,
+   "kind": "valve",
+   "pos": [
+    1019.0,
+    336.0
+   ],
+   "vtype": "globe",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 22,
+   "kind": "point",
+   "pos": [
+    970.0,
+    336.0
+   ]
+  },
+  {
+   "id": 23,
+   "kind": "instrument",
+   "pos": [
+    718,
+    435.0
+   ],
+   "tag": "LT-0201",
+   "func": "LT",
+   "loop": "0201",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 24,
+   "kind": "instrument",
+   "pos": [
+    808,
+    435.0
+   ],
+   "tag": "LIC-0201",
+   "func": "LIC",
+   "loop": "0201",
+   "loc": "central",
+   "ikind": "dcs"
+  },
+  {
+   "id": 25,
+   "kind": "nozzle",
+   "pos": [
+    673,
+    900
+   ],
+   "owner": "40-P-0201",
+   "nkind": "suction"
+  },
+  {
+   "id": 26,
+   "kind": "nozzle",
+   "pos": [
+    712.5,
+    867
+   ],
+   "owner": "40-P-0201",
+   "nkind": "discharge"
+  },
+  {
+   "id": 27,
+   "kind": "motor",
+   "pos": [
+    700,
+    953
+   ],
+   "owner": "40-P-0201"
+  },
+  {
+   "id": 28,
+   "kind": "point",
+   "pos": [
+    580.0,
+    748.0
+   ]
+  },
+  {
+   "id": 29,
+   "kind": "instrument",
+   "pos": [
+    672.5,
+    818.0
+   ],
+   "tag": "PI-0203",
+   "func": "PI",
+   "loop": "0203",
+   "loc": "field",
+   "ikind": "discrete"
+  },
+  {
+   "id": 30,
+   "kind": "tap",
+   "pos": [
+    712.5,
+    818.0
+   ],
+   "inst": "PI-0203"
+  },
+  {
+   "id": 31,
+   "kind": "valve",
+   "pos": [
+    712.5,
+    770.0
+   ],
+   "vtype": "gate",
+   "tag": null,
+   "vpos": null,
+   "fp": false,
+   "size": null
+  },
+  {
+   "id": 32,
+   "kind": "cv",
+   "pos": [
+    854.5,
+    721.0
+   ],
+   "tag": "LV-0201",
+   "func": "LV",
+   "loop": "0201",
+   "fail": "FC",
+   "station": true,
+   "setpoint": null,
+   "tip": [
+    854.5,
+    699.0
+   ]
+  },
+  {
+   "id": 33,
+   "kind": "offpage",
+   "pos": [
+    1204.5,
+    721.0
+   ],
+   "text": "STORAGE",
+   "dwg": "40-DD-02-PR-PID-0005",
+   "incoming": false,
+   "utility": false
+  }
+ ],
+ "edges": [
+  {
+   "a": 7,
+   "b": 8,
+   "run": 1,
+   "minor": false,
+   "signal": false,
+   "tag": "4\"-P-40201-A1-N"
+  },
+  {
+   "a": 10,
+   "b": 9,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 8,
+   "b": 10,
+   "run": 1,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 10,
+   "b": 11,
+   "run": 1,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 11,
+   "b": 1,
+   "run": 2,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 2,
+   "b": 12,
+   "run": 3,
+   "minor": false,
+   "signal": false,
+   "tag": "3\"-P-40202-A1-N"
+  },
+  {
+   "a": 12,
+   "b": 13,
+   "run": 3,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 3,
+   "b": 14,
+   "run": 4,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 14,
+   "b": 15,
+   "run": 4,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 15,
+   "b": 16,
+   "run": 5,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 16,
+   "b": 17,
+   "run": [],
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 17,
+   "b": 18,
+   "run": null,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 18,
+   "b": 19,
+   "run": 6,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 20,
+   "b": 21,
+   "run": 7,
+   "minor": true,
+   "signal": false,
+   "tag": "1\"-NIT-40210-A1-N"
+  },
+  {
+   "a": 21,
+   "b": 22,
+   "run": 7,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 22,
+   "b": 4,
+   "run": 8,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 5,
+   "b": 23,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 23,
+   "b": 24,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  },
+  {
+   "a": 6,
+   "b": 28,
+   "run": 9,
+   "minor": false,
+   "signal": false,
+   "tag": "4\"-P-40203-A1-N"
+  },
+  {
+   "a": 28,
+   "b": 25,
+   "run": 10,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 30,
+   "b": 29,
+   "run": null,
+   "minor": true,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 26,
+   "b": 30,
+   "run": 11,
+   "minor": false,
+   "signal": false,
+   "tag": "3\"-P-40204-A1-N"
+  },
+  {
+   "a": 30,
+   "b": 31,
+   "run": 11,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 31,
+   "b": 32,
+   "run": 11,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 32,
+   "b": 33,
+   "run": 11,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 24,
+   "b": 32,
+   "run": null,
+   "minor": false,
+   "signal": true,
+   "tag": null
+  }
+ ],
+ "pieces": [
+  {
+   "tags": [
+    "4\"-P-40201-A1-N"
+   ],
+   "nodes": [
+    1,
+    7,
+    8,
+    10,
+    11
+   ]
+  },
+  {
+   "tags": [
+    "3\"-P-40202-A1-N"
+   ],
+   "nodes": [
+    2,
+    12,
+    13
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    3,
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "tags": [],
+   "nodes": [
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "tags": [
+    "1\"-NIT-40210-A1-N"
+   ],
+   "nodes": [
+    4,
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "tags": [
+    "4\"-P-40203-A1-N"
+   ],
+   "nodes": [
+    6,
+    25,
+    28
+   ]
+  },
+  {
+   "tags": [
+    "3\"-P-40204-A1-N"
+   ],
+   "nodes": [
+    26,
+    30,
+    31,
+    32,
+    33
+   ]
+  }
+ ],
+ "signals": [
+  {
+   "a": 23,
+   "b": 24,
+   "kind": "electric"
+  },
+  {
+   "a": 24,
+   "b": 32,
+   "kind": "electric"
+  }
+ ],
+ "connectors": [
+  {
+   "node": 7,
+   "text": "FEED",
+   "dwg": "40-DD-01-PR-PID-0003",
+   "utility": false,
+   "pos": [
+    150,
+    390.0
+   ],
+   "incoming": true,
+   "box": [
+    39.0,
+    378.0,
+    151.0,
+    415.0
+   ]
+  },
+  {
+   "node": 13,
+   "text": "FLARE KO DRUM",
+   "dwg": "40-DD-02-PR-PID-0004",
+   "utility": false,
+   "pos": [
+    1314.0,
+    244.5
+   ],
+   "incoming": false,
+   "box": [
+    1313.0,
+    232.504545830265,
+    1425.0,
+    269.504545830265
+   ]
+  },
+  {
+   "node": 19,
+   "text": "FLARE",
+   "dwg": "40-DD-02-PR-PID-0004",
+   "utility": false,
+   "pos": [
+    344.0,
+    228.5
+   ],
+   "incoming": false,
+   "box": [
+    233.0,
+    216.504545830265,
+    345.0,
+    253.504545830265
+   ]
+  },
+  {
+   "node": 20,
+   "text": "NIT",
+   "dwg": null,
+   "utility": true,
+   "pos": [
+    1100,
+    336.0
+   ],
+   "incoming": true,
+   "box": [
+    1099.0,
+    326.0,
+    1141.0,
+    346.0
+   ]
+  },
+  {
+   "node": 33,
+   "text": "STORAGE",
+   "dwg": "40-DD-02-PR-PID-0005",
+   "utility": false,
+   "pos": [
+    1204.5,
+    721.0
+   ],
+   "incoming": false,
+   "box": [
+    1203.5,
+    709.0,
+    1315.5,
+    746.0
+   ]
+  }
+ ],
+ "notes": [],
+ "references": [
+  [
+   "P&ID symbols and legend",
+   "10-00-00-PR-PID-1001"
+  ]
+ ]
+}

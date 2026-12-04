@@ -1,0 +1,325 @@
+{
+ "schema_version": "1.0",
+ "page": 1,
+ "sheet": {
+  "drawing_number": "40-DD-02-PR-PID-0001",
+  "title": "Test sheet for the P&ID check: separator and transfer pump",
+  "revision": "A",
+  "drawing_type": "pid",
+  "issue_status": "issued for review"
+ },
+ "equipment": [
+  {
+   "id": "40-V-0201",
+   "tag": "40-V-0201",
+   "kind": "pressure_vessel",
+   "name": "SEPARATOR",
+   "bbox": [
+    0.3196,
+    0.2645,
+    0.3882,
+    0.5059
+   ],
+   "attributes": {
+    "design_pressure": "10 barg",
+    "design_temperature": "120 degC"
+   }
+  },
+  {
+   "id": "40-P-0201",
+   "tag": "40-P-0201",
+   "kind": "centrifugal_pump",
+   "bbox": [
+    0.4095,
+    0.7271,
+    0.4331,
+    0.764
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "V1",
+   "kind": "gate_valve",
+   "bbox": [
+    0.1843,
+    0.3282,
+    0.1976,
+    0.347
+   ]
+  },
+  {
+   "id": "V2",
+   "kind": "gate_valve",
+   "bbox": [
+    0.4175,
+    0.2122,
+    0.4308,
+    0.231
+   ]
+  },
+  {
+   "id": "V3",
+   "kind": "gate_valve",
+   "bbox": [
+    0.3333,
+    0.229,
+    0.3466,
+    0.2478
+   ]
+  },
+  {
+   "id": "PSV-0201",
+   "tag": "PSV-0201",
+   "kind": "relief_valve",
+   "bbox": [
+    0.3319,
+    0.1995,
+    0.3452,
+    0.2183
+   ],
+   "attributes": {
+    "set": "10 barg",
+    "size": "1\"D2\"",
+    "case": "BLOCKED OUTLET"
+   }
+  },
+  {
+   "id": "V4",
+   "kind": "globe_valve",
+   "bbox": [
+    0.5944,
+    0.2853,
+    0.6077,
+    0.3041
+   ]
+  },
+  {
+   "id": "V5",
+   "kind": "gate_valve",
+   "bbox": [
+    0.4218,
+    0.6313,
+    0.435,
+    0.65
+   ]
+  },
+  {
+   "id": "LV-0201",
+   "tag": "LV-0201",
+   "kind": "control_valve",
+   "fail_position": "FC",
+   "actuator": "pneumatic",
+   "bbox": [
+    0.4998,
+    0.5843,
+    0.5169,
+    0.6085
+   ]
+  }
+ ],
+ "instruments": [
+  {
+   "id": "PI-0203",
+   "tag": "PI-0203",
+   "location": "field",
+   "measures": {
+    "line": "L1",
+    "after": "V1"
+   },
+   "bbox": [
+    0.2326,
+    0.294,
+    0.2487,
+    0.3168
+   ]
+  },
+  {
+   "id": "PI-0203b",
+   "tag": "PI-0203",
+   "location": "field",
+   "measures": {
+    "line": "L6"
+   },
+   "bbox": [
+    0.3977,
+    0.6675,
+    0.4137,
+    0.6903
+   ]
+  },
+  {
+   "id": "LT-0201",
+   "tag": "LT-0201",
+   "location": "field",
+   "measures": {
+    "item": "40-V-0201"
+   },
+   "bbox": [
+    0.4232,
+    0.3617,
+    0.4393,
+    0.3845
+   ]
+  },
+  {
+   "id": "LIC-0201",
+   "tag": "LIC-0201",
+   "location": "dcs",
+   "bbox": [
+    0.4738,
+    0.3617,
+    0.4899,
+    0.3845
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "L1",
+   "line_number": "4\"-P-40201-A1-N",
+   "from": "OPC1",
+   "to": "40-V-0201",
+   "path": [
+    "V1"
+   ]
+  },
+  {
+   "id": "L2",
+   "line_number": "3\"-P-40202-A1-N",
+   "from": "40-V-0201",
+   "to": "OPC2",
+   "path": [
+    "V2"
+   ]
+  },
+  {
+   "id": "L3",
+   "from": "40-V-0201",
+   "to": "OPC3",
+   "path": [
+    "V3",
+    "PSV-0201"
+   ]
+  },
+  {
+   "id": "L4",
+   "line_number": "1\"-NIT-40210-A1-N",
+   "from": "NIT",
+   "to": "40-V-0201",
+   "path": [
+    "V4"
+   ]
+  },
+  {
+   "id": "L5",
+   "line_number": "4\"-P-40203-A1-N",
+   "from": "40-V-0201",
+   "to": "40-P-0201",
+   "path": []
+  },
+  {
+   "id": "L6",
+   "line_number": "3\"-P-40204-A1-N",
+   "from": "40-P-0201",
+   "to": "OPC4",
+   "path": [
+    "V5",
+    "LV-0201"
+   ]
+  }
+ ],
+ "signals": [
+  {
+   "from": "LT-0201",
+   "to": "LIC-0201",
+   "type": "electrical",
+   "purpose": "measurement"
+  },
+  {
+   "from": "LIC-0201",
+   "to": "LV-0201",
+   "type": "electrical",
+   "purpose": "control"
+  }
+ ],
+ "off_page_connectors": [
+  {
+   "id": "OPC1",
+   "direction": "in",
+   "name": "FROM FEED",
+   "other_drawing": "40-DD-01-PR-PID-0003",
+   "line_number": "4\"-P-40201-A1-N",
+   "bbox": [
+    0.05,
+    0.3296,
+    0.1115,
+    0.3456
+   ]
+  },
+  {
+   "id": "OPC2",
+   "direction": "out",
+   "name": "TO FLARE KO DRUM",
+   "other_drawing": "40-DD-02-PR-PID-0004",
+   "bbox": [
+    0.7675,
+    0.2136,
+    0.829,
+    0.2297
+   ]
+  },
+  {
+   "id": "OPC3",
+   "direction": "out",
+   "name": "TO FLARE",
+   "other_drawing": "40-DD-02-PR-PID-0004",
+   "bbox": [
+    0.1588,
+    0.2008,
+    0.2212,
+    0.2169
+   ]
+  },
+  {
+   "id": "OPC4",
+   "direction": "out",
+   "name": "TO STORAGE",
+   "other_drawing": "40-DD-02-PR-PID-0005",
+   "bbox": [
+    0.7056,
+    0.5937,
+    0.7675,
+    0.6098
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "NIT",
+   "name": "NIT",
+   "direction": "source",
+   "bbox": [
+    0.6469,
+    0.288,
+    0.6696,
+    0.3014
+   ]
+  }
+ ],
+ "tiles_reviewed": [
+  "r1c1",
+  "r1c2",
+  "r1c3",
+  "r1c4",
+  "r2c1",
+  "r2c2",
+  "r2c3",
+  "r2c4",
+  "r3c1",
+  "r3c2",
+  "r3c3",
+  "r3c4"
+ ],
+ "unreadable": []
+}

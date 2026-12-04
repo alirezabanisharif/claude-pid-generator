@@ -46,6 +46,16 @@ The rulebook, [`references/pid-rules.md`](references/pid-rules.md), follows esta
 
 *The lead sheet of the set: every symbol the skill draws, with the call that draws it, plus valve positions, line tag codes, instrument letters and line colours (`python3 build_symbol_legend.py`). [PDF](examples/pid-symbol-legend.pdf) · [Visio](examples/pid-symbol-legend.vsdx)*
 
+## Check an existing P&ID
+
+Give it a finished P&ID as a PDF, vector or scanned, and ask Claude to check it. Claude reads the drawing into a process knowledge graph with Scott Duncan's [PID-to-Knowledge-Graph](https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph) skill. `pid_check.py` then runs the rulebook's connectivity rules on that graph: pump block and check valves, control-valve stations, locked-open relief isolation, vessel relief, level gauges and trips, vents and drains, utility tie-ins, instrument loops and duplicate tags. Every finding comes back as a numbered red cloud on a copy of the original PDF, with a findings list at the end.
+
+![Red-cloud markup of a test sheet](examples/check-demo/check-demo-pid_markup_p1.png)
+
+*A test sheet with six faults drawn on purpose; the check finds all six (`examples/check-demo/`). [Markup PDF](examples/check-demo/check-demo-pid_markup.pdf) · [Report](examples/check-demo/check-demo-pid_check.md)*
+
+The check is only as good as the reading of the drawing: a missed valve shows up as a false finding, so Claude verifies each cloud on the drawing before reporting it. Layout rules are not checked on someone else's drawing.
+
 ## Limits
 
 The output is a P&ID drawn to issued-for-design conventions, not an approved document. The review checks drafting and development rules, not the design itself (sizes against the H&MB and data sheets, relief loads, isolation philosophy, HAZOP actions). A qualified engineer must review every drawing before relying on it.

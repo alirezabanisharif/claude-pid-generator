@@ -1,7 +1,7 @@
 {
   "name": "pid-generator",
-  "version": "1.3.0",
-  "description": "Draw P&IDs with Claude by industry P&ID development rules (ISA-5.1, ISO 10628): line tags, valves and fittings, pump/control-valve/PSV typicals, instrumentation, title blocks, and an automatic rule review. SVG, PDF, PNG and Visio.",
+  "version": "1.4.0",
+  "description": "Draw and check P&IDs with Claude by industry P&ID development rules (ISA-5.1, ISO 10628): line tags, valves and fittings, pump/control-valve/PSV typicals, instrumentation, title blocks, and an automatic rule review. SVG, PDF, PNG and Visio.",
   "author": {
     "name": "Alireza Banisharif",
     "url": "https://github.com/alirezabanisharif"

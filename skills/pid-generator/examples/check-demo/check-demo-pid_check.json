@@ -1,0 +1,435 @@
+[
+ {
+  "rule": "ID-02",
+  "severity": "error",
+  "items": [
+   "PI-0203",
+   "PI-0203#2"
+  ],
+  "item": "PI-0203",
+  "message": "tag PI-0203 is used for two different items",
+  "n": 1,
+  "page": 1,
+  "bbox": [
+   0.2326,
+   0.294,
+   0.2487,
+   0.3168
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.2326,
+     0.294,
+     0.2487,
+     0.3168
+    ]
+   ],
+   [
+    1,
+    [
+     0.3977,
+     0.6675,
+     0.4137,
+     0.6903
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "PR-03",
+  "severity": "error",
+  "items": [
+   "P01.V3",
+   "PSV-0201"
+  ],
+  "item": "gate valve",
+  "message": "isolation valve at PSV-0201 is not locked or car-sealed (LO/CSO on the duty valve, LC/CSC on a spare)",
+  "n": 2,
+  "page": 1,
+  "bbox": [
+   0.3333,
+   0.229,
+   0.3466,
+   0.2478
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.3333,
+     0.229,
+     0.3466,
+     0.2478
+    ]
+   ],
+   [
+    1,
+    [
+     0.3319,
+     0.1995,
+     0.3452,
+     0.2183
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "PU-01",
+  "severity": "error",
+  "items": [
+   "40-P-0201"
+  ],
+  "item": "40-P-0201",
+  "message": "40-P-0201: no block valve on the suction",
+  "n": 3,
+  "page": 1,
+  "bbox": [
+   0.4095,
+   0.7271,
+   0.4331,
+   0.764
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.4095,
+     0.7271,
+     0.4331,
+     0.764
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "PU-02",
+  "severity": "error",
+  "items": [
+   "40-P-0201"
+  ],
+  "item": "40-P-0201",
+  "message": "40-P-0201: no check valve on the discharge",
+  "n": 4,
+  "page": 1,
+  "bbox": [
+   0.4095,
+   0.7271,
+   0.4331,
+   0.764
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.4095,
+     0.7271,
+     0.4331,
+     0.764
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "UT-01",
+  "severity": "error",
+  "items": [
+   "BOUNDARY:NIT"
+  ],
+  "item": "NIT",
+  "message": "utility connection from NIT has no check valve (backflow into the utility network)",
+  "n": 5,
+  "page": 1,
+  "bbox": [
+   0.6469,
+   0.288,
+   0.6696,
+   0.3014
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.6469,
+     0.288,
+     0.6696,
+     0.3014
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "IS-04",
+  "severity": "warning",
+  "items": [
+   "40-V-0201"
+  ],
+  "item": "40-V-0201",
+  "message": "40-V-0201: no drain connection drawn",
+  "n": 6,
+  "page": 1,
+  "bbox": [
+   0.3196,
+   0.2645,
+   0.3882,
+   0.5059
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.3196,
+     0.2645,
+     0.3882,
+     0.5059
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "PU-08",
+  "severity": "warning",
+  "items": [
+   "40-P-0201",
+   "40-V-0201"
+  ],
+  "item": "40-P-0201",
+  "message": "40-P-0201: no trip from the low-low level of 40-V-0201 (dry-run protection)",
+  "n": 7,
+  "page": 1,
+  "bbox": [
+   0.4095,
+   0.7271,
+   0.4331,
+   0.764
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.4095,
+     0.7271,
+     0.4331,
+     0.764
+    ]
+   ],
+   [
+    1,
+    [
+     0.3196,
+     0.2645,
+     0.3882,
+     0.5059
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "VL-05",
+  "severity": "warning",
+  "items": [
+   "LV-0201"
+  ],
+  "item": "LV-0201",
+  "message": "LV-0201: no block valves around the control valve and no bypass (it cannot be maintained on line)",
+  "n": 8,
+  "page": 1,
+  "bbox": [
+   0.4998,
+   0.5843,
+   0.5169,
+   0.6085
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.4998,
+     0.5843,
+     0.5169,
+     0.6085
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "VS-07",
+  "severity": "warning",
+  "items": [
+   "40-V-0201"
+  ],
+  "item": "40-V-0201",
+  "message": "40-V-0201: no level gauge (LG)",
+  "n": 9,
+  "page": 1,
+  "bbox": [
+   0.3196,
+   0.2645,
+   0.3882,
+   0.5059
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.3196,
+     0.2645,
+     0.3882,
+     0.5059
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "VS-07",
+  "severity": "warning",
+  "items": [
+   "40-V-0201"
+  ],
+  "item": "40-V-0201",
+  "message": "40-V-0201: no independent level switch (LSHH/LSLL) separate from the level transmitter; needed where level trips protect the process",
+  "n": 10,
+  "page": 1,
+  "bbox": [
+   0.3196,
+   0.2645,
+   0.3882,
+   0.5059
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.3196,
+     0.2645,
+     0.3882,
+     0.5059
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "DR-09",
+  "severity": "info",
+  "items": [
+   "P01.OPC2"
+  ],
+  "item": "TO FLARE KO DRUM",
+  "message": "off-page connector 'TO FLARE KO DRUM' (to 40-DD-02-PR-PID-0004) has no matching connector or item",
+  "n": 11,
+  "page": 1,
+  "bbox": [
+   0.7675,
+   0.2136,
+   0.829,
+   0.2297
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.7675,
+     0.2136,
+     0.829,
+     0.2297
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "DR-09",
+  "severity": "info",
+  "items": [
+   "P01.OPC3"
+  ],
+  "item": "TO FLARE",
+  "message": "off-page connector 'TO FLARE' (to 40-DD-02-PR-PID-0004) has no matching connector or item",
+  "n": 12,
+  "page": 1,
+  "bbox": [
+   0.1588,
+   0.2008,
+   0.2212,
+   0.2169
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.1588,
+     0.2008,
+     0.2212,
+     0.2169
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "DR-09",
+  "severity": "info",
+  "items": [
+   "P01.OPC4"
+  ],
+  "item": "TO STORAGE",
+  "message": "off-page connector 'TO STORAGE' (to 40-DD-02-PR-PID-0005) has no matching connector or item",
+  "n": 13,
+  "page": 1,
+  "bbox": [
+   0.7056,
+   0.5937,
+   0.7675,
+   0.6098
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.7056,
+     0.5937,
+     0.7675,
+     0.6098
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "DR-09",
+  "severity": "info",
+  "items": [
+   "P01.OPC1"
+  ],
+  "item": "FROM FEED",
+  "message": "off-page connector 'FROM FEED' (from 40-DD-01-PR-PID-0003) has no matching connector or item",
+  "n": 14,
+  "page": 1,
+  "bbox": [
+   0.05,
+   0.3296,
+   0.1115,
+   0.3456
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.05,
+     0.3296,
+     0.1115,
+     0.3456
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "LN-01",
+  "severity": "info",
+  "items": [],
+  "item": "",
+  "message": "1 line(s) on a P&ID sheet have no line number (L3) (vent/drain stubs and valve bypasses may go without one)",
+  "n": 15,
+  "page": null,
+  "bbox": null,
+  "boxes": []
+ }
+]

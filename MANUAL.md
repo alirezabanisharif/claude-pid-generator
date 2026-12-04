@@ -6,6 +6,7 @@
   - **Detailed:** the engineering P&ID (IFD / IFC), with every drain, vent, strainer, reducer, spec break, control-valve station and line tag.
 - **Colour on conceptual sheets.** Lines are coloured by service (process liquid, vapour, relief, steam, condensate, cooling water, drains), equipment gets PFD-style fills, and a line-colour legend is added. Detailed sheets stay black on white. Switch either with `color=True / False`.
 - **Automatic rule review.** Every sheet is checked against P&ID development rules (ISA-5.1, ISO 10628) and gets a review report (`_review.md`) plus a model file (`_model.json`).
+- **Check an existing P&ID.** Give Claude a finished P&ID as a PDF (vector or scanned) and ask it to check it. It reads the drawing, runs the connectivity rules (pumps, control valves, relief valves, vessels, utility tie-ins, instrument loops, duplicate tags) and returns the original drawing with a numbered red cloud at each finding. Reading needs the PID-to-Knowledge-Graph skill installed as well.
 - **Symbols and legend sheet.** It shows every symbol with the call that draws it, plus abbreviations, line tag codes, instrument letters and line colours.
 - **Examples:**
   - flare knock-out drum, at both levels
@@ -18,6 +19,7 @@
 3. Start a new chat and describe your process. Say "conceptual" or "detailed", or Claude will ask.
 
 ## Use
+- *"Check this P&ID and mark up what is wrong"* (attach the PDF).
 - *"Draw a detailed P&ID of a flare knock-out drum with two pumps."*
 - *"Make a conceptual P&ID from this PFD"* (attach the PFD).
 - Read the review report that comes with each sheet. Fix any errors before issuing.

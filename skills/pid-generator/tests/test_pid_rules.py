@@ -158,6 +158,34 @@ def test_conceptual_cv_has_no_station():
     assert "VL-05" not in rules(d)
 
 
+# ------------------------------------------------------------ checking an existing P&ID
+def _check_demo():
+    import json
+    import pid_check
+    here = os.path.dirname(os.path.abspath(__file__))
+    g = json.load(open(os.path.join(here, "..", "examples", "check-demo", "graph.json")))
+    return pid_check.Checker(pid_check.Graph(g)).run()
+
+
+def test_check_finds_the_planted_faults():
+    f = _check_demo()
+    found = {(x["rule"], x["severity"]) for x in f}
+    for rule in ("PU-01", "PU-02", "PR-03", "UT-01", "ID-02"):
+        assert (rule, "error") in found, rule
+    assert ("VL-05", "warning") in found
+
+
+def test_check_no_false_utility_block():
+    # the nitrogen tie-in has a globe valve: no "no block valve" finding
+    f = _check_demo()
+    assert not any(x["rule"] == "UT-01" and "block" in x["message"] for x in f)
+
+
+def test_check_findings_have_positions():
+    f = _check_demo()
+    assert all(x["bbox"] for x in f if x["severity"] == "error")
+
+
 if __name__ == "__main__":
     fails = 0
     for k, fn in list(globals().items()):

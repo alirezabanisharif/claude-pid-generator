@@ -46,6 +46,16 @@ The rulebook, [`references/pid-rules.md`](skills/pid-generator/references/pid-ru
 
 *The lead sheet of the set: every symbol the skill draws, with the call that draws it, plus valve positions, line tag codes, instrument letters and line colours (`python3 build_symbol_legend.py`). [PDF](skills/pid-generator/examples/pid-symbol-legend.pdf) · [Visio](skills/pid-generator/examples/pid-symbol-legend.vsdx)*
 
+## Check an existing P&ID
+
+Give it a finished P&ID as a PDF, vector or scanned, and ask Claude to check it. Claude reads the drawing into a process knowledge graph with Scott Duncan's [PID-to-Knowledge-Graph](https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph) skill. `pid_check.py` then runs the rulebook's connectivity rules on that graph: pump block and check valves, control-valve stations, locked-open relief isolation, vessel relief, level gauges and trips, vents and drains, utility tie-ins, instrument loops and duplicate tags. Every finding comes back as a numbered red cloud on a copy of the original PDF, with a findings list at the end.
+
+![Red-cloud markup of a test sheet](skills/pid-generator/examples/check-demo/check-demo-pid_markup_p1.png)
+
+*A test sheet with six faults drawn on purpose; the check finds all six (`examples/check-demo/`). [Markup PDF](skills/pid-generator/examples/check-demo/check-demo-pid_markup.pdf) · [Report](skills/pid-generator/examples/check-demo/check-demo-pid_check.md)*
+
+The check is only as good as the reading of the drawing: a missed valve shows up as a false finding, so Claude verifies each cloud on the drawing before reporting it. Layout rules are not checked on someone else's drawing.
+
 ## Install
 
 Step-by-step guide with example prompts: [MANUAL.md](MANUAL.md).
@@ -81,4 +91,4 @@ The output is a P&ID drawn to issued-for-design conventions, not an approved doc
 
 ## Credits & license
 
-By Alireza Banisharif. The drawing engine comes from the MIT-licensed pfd-generator (after Scott Duncan's original). P&ID rules paraphrased after M. Toghraei, *Piping and Instrumentation Diagram Development*, Wiley 2019; the book gives the reasoning behind each rule. MIT License.
+By Alireza Banisharif. The drawing engine comes from the MIT-licensed pfd-generator (after Scott Duncan's original); reading existing drawings uses Scott Duncan's MIT-licensed PID-to-Knowledge-Graph skill. P&ID rules paraphrased after M. Toghraei, *Piping and Instrumentation Diagram Development*, Wiley 2019; the book gives the reasoning behind each rule. MIT License.
