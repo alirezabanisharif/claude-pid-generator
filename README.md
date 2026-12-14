@@ -40,6 +40,21 @@ The rulebook, [`references/pid-rules.md`](skills/pid-generator/references/pid-ru
 - **Tidy drawing**: line tags written last in free space, signals kept short with reference bubbles, signal and pipe crossings drawn with breaks, no pipe sticking out past a tee.
 - **Review**: everything drawn is also a piping model, so `review()` walks the real connectivity and reports 44 automatic rules by ID: a pump without a check valve, an isolable span without a drain, a control valve without its station or fail position, a pipe piece without a tag or with sizes that do not match its reducer, a missing level gauge, relief device or dry-run trip, stray notes, and every drafting collision.
 
+## Project lists from the P&ID
+
+Every sheet also writes its lists to an Excel workbook (`<name>_lists.xlsx`), read from the drawn sheet itself. So they always match the P&ID, with nothing typed twice:
+
+| List | What it holds |
+|---|---|
+| Line list | line tag split into size, fluid code, service, number, pipe class and insulation; From and To (equipment nozzle, off-page connector, PSV outlet or the line it branches from); valves on the line |
+| Instrument index | tag, function, loop, type (DCS, SIS, PLC, discrete, control valve, interlock), location, the line or equipment it is on, fail position, signals to and from |
+| Equipment list | tag, type, name, design pressure and temperature, size and the other callout data |
+| Nozzle schedule | every nozzle of every item: size, service, side and the line it connects |
+| Valve list | type, size, locked or car-sealed position, line, role (drain, vent, bypass) |
+| Relief valves | set pressure, size, relieving case and what each one protects |
+
+For a P&ID set, `python3 scripts/pid_lists.py sheet-1_model.json sheet-2_model.json -o unit_lists.xlsx` merges the sheets: a line or an instrument drawn on two sheets gives one row, with both drawing numbers. The workbook is written with the standard library only, like the Visio file. Example: [ethanol column set](skills/pid-generator/examples/ethanol-column-pid_lists.xlsx) · [flare KO drum](skills/pid-generator/examples/flare-ko-drum-pid_lists.xlsx).
+
 ## Symbol legend
 
 ![P&ID symbols and legend](skills/pid-generator/examples/pid-symbol-legend.png)
@@ -78,10 +93,10 @@ Then describe the system: *"Draw a P&ID for a horizontal KO drum with two 2 x 10
 skills/pid-generator/
   SKILL.md                          Drawing and checking workflow
   references/pid-rules.md           P&ID development and review rulebook
-  scripts/                          pid_sheet.py, pid_engine.py, pid_check.py, requirements.txt
+  scripts/                          pid_sheet.py, pid_engine.py, pid_check.py, pid_lists.py, requirements.txt
   reader/                           P&ID reader for the check: pid_read.py, READING.md
   examples/                         Example sheets, check demo and the scripts that drew them
-  tests/                            Rule-review and check tests
+  tests/                            Rule-review, check and list tests
 ```
 
 For process flow diagrams, see the companion skill [claude-pfd-generator](https://github.com/alirezabanisharif/claude-pfd-generator).

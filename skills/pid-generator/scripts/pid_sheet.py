@@ -2602,19 +2602,30 @@ class PIDSheet(PFD):
             pieces.append({"tags": tags, "nodes": nodes})
         return {"drawing": {"number": self.dwg_no, "rev": self.rev, "title": self.title_,
                             "sheet": self.sheet_no, "status": self.status},
+                "tag_format": {"order": list(self.tag_format.order), "sep": self.tag_format.sep,
+                               "optional": sorted(self.tag_format.optional)},
                 "equipment": eqs, "nodes": list(self.nodes.values()), "edges": self.edges,
                 "pieces": pieces, "signals": self.signals, "connectors": self.connectors,
                 "notes": self.notes_, "references": self.refs}
 
-    def save(self, path, formats=("png", "pdf", "vsdx"), paper="A3", dpi=None, qa=True):
+    def save(self, path, formats=("png", "pdf", "vsdx"), paper="A3", dpi=None, qa=True,
+             lists=True):
         """Finish the sheet, run review() (printed), write the SVG with PNG,
-        PDF and Visio next to it, plus <name>_review.md and <name>_model.json."""
+        PDF and Visio next to it, plus <name>_review.md and <name>_model.json,
+        and the project lists read from the sheet (<name>_lists.xlsx: line
+        list, instrument index, equipment list, nozzle schedule, valve and
+        relief valve lists; see pid_lists.py, which also merges a P&ID set)."""
         self.finish()
+        base = re.sub(r"\.svg$", "", path)
         if qa:
             self.review()
-            self.report(re.sub(r"\.svg$", "", path) + "_review.md")
-        with open(re.sub(r"\.svg$", "", path) + "_model.json", "w", encoding="utf-8") as fh:
-            json.dump(self.model(), fh, indent=1, default=str)
+            self.report(base + "_review.md")
+        model = self.model()
+        with open(base + "_model.json", "w", encoding="utf-8") as fh:
+            json.dump(model, fh, indent=1, default=str)
+        if lists:
+            from pid_lists import write_lists
+            write_lists([json.loads(json.dumps(model, default=str))], base + "_lists.xlsx")
         return super().save(path, formats=formats, paper=paper, dpi=dpi, qa=False)
 
 

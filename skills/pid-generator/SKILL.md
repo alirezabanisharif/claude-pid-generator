@@ -11,7 +11,7 @@ before drawing. Start from `examples/build_flare_ko_drum_pid.py`.
 
 ## Non-negotiable output rules
 
-- Deliver the SVG, PDF, PNG and Visio files, the build script, `<name>_review.md` and `<name>_model.json`. `save()` writes them all.
+- Deliver the SVG, PDF, PNG and Visio files, the build script, `<name>_review.md`, `<name>_model.json` and `<name>_lists.xlsx` (line list, instrument index, equipment list, nozzle schedule, valve and relief valve lists). `save()` writes them all. For a set of sheets, also run `python3 scripts/pid_lists.py <sheet>_model.json ... -o <unit>_lists.xlsx` to get one set of lists for the unit.
 - Fix every review **error**. Fix each **warning** or state in a note why it does not apply.
 - Look at the rendered PNG once before delivering: tidy signals, nothing sticking out, no text on lines.
 - Generic only: no company house style unless the user supplies it.
@@ -56,6 +56,8 @@ The rules run here are the [auto] connectivity rules of the rulebook: PU-01, PU-
 - `scripts/pid_engine.py`: drawing engine (routing, QA check, export); a frozen copy of the PFD skill's engine, so this skill does not depend on it
 - `references/pid-rules.md`: rulebook (P&ID development practice, ISA-5.1, ISO 10628, piping handbooks)
 - `tests/test_pid_rules.py`: one deliberate defect per test, both levels; run `python3 tests/test_pid_rules.py`
+- `scripts/pid_lists.py`: project lists (line list, instrument index, equipment list, nozzle schedule, valve and relief valve lists) read from `<name>_model.json`, one sheet or a set, to .xlsx
+- `tests/test_lists.py`: every line, instrument, equipment item and valve of the examples is listed; run `python3 tests/test_lists.py`
 - `examples/build_flare_ko_drum_pid.py`: one script, both levels (`python3 build_flare_ko_drum_pid.py conceptual`)
 - `examples/build_symbol_legend.py`: the P&ID symbols and legend sheet (every symbol with its call, abbreviations, line codes, instrument letters, line colours); open it to look up the call for a symbol
 - `reader/pid_read.py` and `reader/READING.md`: renders an existing P&ID for reading, crops, and builds `graph.json` from the reading files
