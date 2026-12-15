@@ -1,0 +1,425 @@
+[
+ {
+  "rule": "VL-10",
+  "severity": "error",
+  "items": [
+   "XV-0301",
+   "P01.V6"
+  ],
+  "item": "XV-0301",
+  "message": "XV-0301: bypass around a trip valve is not locked or car-sealed closed (it would defeat the trip)",
+  "n": 1,
+  "page": 1,
+  "bbox": [
+   0.565,
+   0.5997,
+   0.583,
+   0.6252
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.565,
+     0.5997,
+     0.583,
+     0.6252
+    ]
+   ],
+   [
+    1,
+    [
+     0.558,
+     0.6315,
+     0.572,
+     0.6513
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "HX-04",
+  "severity": "warning",
+  "items": [
+   "50-E-0301"
+  ],
+  "item": "50-E-0301",
+  "message": "50-E-0301: the cooling-water side can be blocked in and heated, but has no thermal relief valve",
+  "n": 2,
+  "page": 1,
+  "bbox": [
+   0.3875,
+   0.5997,
+   0.5,
+   0.6351
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.3875,
+     0.5997,
+     0.5,
+     0.6351
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "IN-09",
+  "severity": "warning",
+  "items": [
+   "LT-0301"
+  ],
+  "item": "LT-0301",
+  "message": "LT-0301: a high-high or low-low point with no trip or action drawn (say what it stops, or make it an alarm only)",
+  "n": 3,
+  "page": 1,
+  "bbox": [
+   0.2705,
+   0.4031,
+   0.2875,
+   0.4272
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.2705,
+     0.4031,
+     0.2875,
+     0.4272
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "PU-10",
+  "severity": "warning",
+  "items": [
+   "50-K-0301",
+   "50-V-0302"
+  ],
+  "item": "50-K-0301",
+  "message": "50-K-0301: no trip from the high-high level of the knock-out drum 50-V-0302 (liquid carry-over into the machine)",
+  "n": 4,
+  "page": 1,
+  "bbox": [
+   0.619,
+   0.1471,
+   0.651,
+   0.1994
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.619,
+     0.1471,
+     0.651,
+     0.1994
+    ]
+   ],
+   [
+    1,
+    [
+     0.4885,
+     0.2093,
+     0.545,
+     0.3854
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "UT-06",
+  "severity": "warning",
+  "items": [
+   "P01.ST1"
+  ],
+  "item": "steam trap",
+  "message": "steam trap: steam trap without isolation on both sides (it cannot be changed while the steam user runs)",
+  "n": 5,
+  "page": 1,
+  "bbox": [
+   0.095,
+   0.5149,
+   0.109,
+   0.5347
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.095,
+     0.5149,
+     0.109,
+     0.5347
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "VS-07",
+  "severity": "warning",
+  "items": [
+   "50-TK-0301"
+  ],
+  "item": "50-TK-0301",
+  "message": "50-TK-0301: no level gauge (LG)",
+  "n": 6,
+  "page": 1,
+  "bbox": [
+   0.139,
+   0.3451,
+   0.236,
+   0.5446
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.139,
+     0.3451,
+     0.236,
+     0.5446
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "VS-07",
+  "severity": "warning",
+  "items": [
+   "50-V-0302"
+  ],
+  "item": "50-V-0302",
+  "message": "50-V-0302: no level gauge (LG)",
+  "n": 7,
+  "page": 1,
+  "bbox": [
+   0.4885,
+   0.2093,
+   0.545,
+   0.3854
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.4885,
+     0.2093,
+     0.545,
+     0.3854
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "VS-07",
+  "severity": "warning",
+  "items": [
+   "50-V-0302"
+  ],
+  "item": "50-V-0302",
+  "message": "50-V-0302: no independent level switch (LSHH/LSLL) separate from the level transmitter; needed where level trips protect the process",
+  "n": 8,
+  "page": 1,
+  "bbox": [
+   0.4885,
+   0.2093,
+   0.545,
+   0.3854
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.4885,
+     0.2093,
+     0.545,
+     0.3854
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "VS-09",
+  "severity": "warning",
+  "items": [
+   "50-V-0302"
+  ],
+  "item": "50-V-0302",
+  "message": "50-V-0302: no pressure indication on the vessel or its vapour line",
+  "n": 9,
+  "page": 1,
+  "bbox": [
+   0.4885,
+   0.2093,
+   0.545,
+   0.3854
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.4885,
+     0.2093,
+     0.545,
+     0.3854
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "VS-10",
+  "severity": "warning",
+  "items": [
+   "50-TK-0301"
+  ],
+  "item": "50-TK-0301",
+  "message": "50-TK-0301: no high level alarm or high-high switch (overfill protection)",
+  "n": 10,
+  "page": 1,
+  "bbox": [
+   0.139,
+   0.3451,
+   0.236,
+   0.5446
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.139,
+     0.3451,
+     0.236,
+     0.5446
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "DR-09",
+  "severity": "info",
+  "items": [
+   "P01.C1"
+  ],
+  "item": "FROM UNIT 40",
+  "message": "connector 'FROM UNIT 40' goes to 40-DD-02-PR-PID-0004, which is not in this set",
+  "n": 11,
+  "page": 1,
+  "bbox": [
+   0.049,
+   0.2567,
+   0.111,
+   0.2744
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.049,
+     0.2567,
+     0.111,
+     0.2744
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "DR-09",
+  "severity": "info",
+  "items": [
+   "P01.C2"
+  ],
+  "item": "FROM VENT GAS",
+  "message": "connector 'FROM VENT GAS' goes to 40-DD-02-PR-PID-0004, which is not in this set",
+  "n": 12,
+  "page": 1,
+  "bbox": [
+   0.2915,
+   0.2709,
+   0.353,
+   0.2885
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.2915,
+     0.2709,
+     0.353,
+     0.2885
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "DR-09",
+  "severity": "info",
+  "items": [
+   "P01.C3"
+  ],
+  "item": "TO UNIT 60",
+  "message": "connector 'TO UNIT 60' goes to 60-DD-01-PR-PID-0001, which is not in this set",
+  "n": 13,
+  "page": 1,
+  "bbox": [
+   0.6485,
+   0.6082,
+   0.71,
+   0.6266
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.6485,
+     0.6082,
+     0.71,
+     0.6266
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "DR-09",
+  "severity": "info",
+  "items": [
+   "P01.C4"
+  ],
+  "item": "TO OXIDISER",
+  "message": "connector 'TO OXIDISER' goes to 70-DD-01-PR-PID-0001, which is not in this set",
+  "n": 14,
+  "page": 1,
+  "bbox": [
+   0.653,
+   0.1966,
+   0.666,
+   0.2843
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.653,
+     0.1966,
+     0.666,
+     0.2843
+    ]
+   ]
+  ]
+ },
+ {
+  "rule": "LN-01",
+  "severity": "info",
+  "items": [],
+  "item": "",
+  "message": "4 line(s) without a line number (L2, L5d, L8, L15) (vent/drain stubs and valve bypasses may go without one)",
+  "n": 15,
+  "page": null,
+  "bbox": null,
+  "boxes": []
+ }
+]

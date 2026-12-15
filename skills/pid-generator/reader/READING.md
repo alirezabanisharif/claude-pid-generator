@@ -92,6 +92,10 @@ line). Split a line at every piece of equipment: one line into a pump, a new
 line out of it. Branches, bypasses, drains and vents are their own lines. A
 control valve, flow element or orifice on the line goes in `via`, not in `on`.
 
+A valved stub that just ends (a drain or vent left open or capped) ends in a
+boundary named DRAIN or VENT by where it sits: bottom of an item is a drain,
+top is a vent.
+
 **Signals** go from the sensing end to the acting end: transmitter to
 controller to valve. `kind`: electric (dashed), pneumatic (double slashes),
 software (small circles), capillary, hydraulic, mechanical. `purpose`:

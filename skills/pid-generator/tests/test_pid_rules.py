@@ -279,6 +279,16 @@ def test_position_switch_is_not_a_controller():
     assert pid_check.isa_role("FY") == "relay"
 
 
+
+def test_check_demo2_finds_the_new_faults():
+    # second test sheet: seven faults for the v1.6 rules, drawn on purpose
+    import json, pid_check
+    g = json.load(open(os.path.join(HERE, "..", "examples", "check-demo2", "graph.json")))
+    rules = {x["rule"] for x in pid_check.Checker(pid_check.Graph(g)).run()}
+    for r in ("VS-10", "IN-09", "UT-06", "HX-04", "VL-10", "PU-10", "VS-09"):
+        assert r in rules, r
+
+
 if __name__ == "__main__":
     fails = 0
     for k, fn in list(globals().items()):
