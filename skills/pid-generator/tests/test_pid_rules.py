@@ -206,6 +206,79 @@ def test_reader_builds_the_demo_graph():
     shutil.rmtree(w)
 
 
+def _mini(nodes, flows, extra=()):
+    """A small graph: nodes as (id, type, kind, attributes), flows as id chains."""
+    import pid_check
+    ns = [{"id": i, "type": t, "kind": k, "label": i, "tag": i, "attributes": dict(a)}
+          for i, t, k, a in nodes]
+    es = []
+    for chain in flows:
+        es += [{"source": a, "target": b, "type": "FLOWS_TO", "attributes": {}}
+               for a, b in zip(chain, chain[1:])]
+    es += [{"source": a, "target": b, "type": t, "attributes": {}} for a, b, t in extra]
+    return pid_check.Checker(pid_check.Graph({"nodes": ns, "edges": es, "issues": []})).run()
+
+
+def _seg(i):
+    return (i, "PipeSegment", None, {})
+
+
+def test_check_trip_valve_bypass_must_be_locked():
+    n = [("B1", "Boundary", None, {"direction": "source"}), ("B2", "Boundary", None, {}),
+         _seg("S1"), _seg("S2"), _seg("S3"), _seg("S4"),
+         ("XV-1", "Component", "on_off_valve", {"fail_position": "FC"}),
+         ("HV-1", "Component", "gate_valve", {}),
+         ("LSLL-1", "Instrument", "switch", {"isa_letters": "LSLL", "variable": "level"})]
+    f = _mini(n, [["B1", "S1", "XV-1", "S2", "B2"], ["S1", "HV-1", "S2"]],
+              [("LSLL-1", "XV-1", "TRIPS"), ("LSLL-1", "XV-1", "SIGNAL_TO")])
+    assert any(x["rule"] == "VL-10" for x in f)
+    n[-2] = ("HV-1", "Component", "gate_valve", {"lock": "CSC"})
+    f = _mini(n, [["B1", "S1", "XV-1", "S2", "B2"], ["S1", "HV-1", "S2"]],
+              [("LSLL-1", "XV-1", "TRIPS"), ("LSLL-1", "XV-1", "SIGNAL_TO")])
+    assert not any(x["rule"] == "VL-10" for x in f)
+
+
+def test_check_trip_point_with_no_action():
+    n = [("V-1", "Equipment", "drum", {}),
+         ("LT-1", "Instrument", "transmitter", {"isa_letters": "LT", "variable": "level", "alarms": "L/LL"})]
+    f = _mini(n, [], [("LT-1", "V-1", "MEASURES")])
+    assert any(x["rule"] == "IN-09" for x in f)
+
+
+def test_check_tank_overfill():
+    n = [("TK-1", "Equipment", "tank", {}),
+         ("LT-1", "Instrument", "transmitter", {"isa_letters": "LT", "variable": "level", "alarms": "L"})]
+    assert any(x["rule"] == "VS-10" for x in _mini(n, [], [("LT-1", "TK-1", "MEASURES")]))
+    n[1][3]["alarms"] = "H/L"
+    assert not any(x["rule"] == "VS-10" for x in _mini(n, [], [("LT-1", "TK-1", "MEASURES")]))
+
+
+def test_check_cooling_water_thermal_relief():
+    n = [("CWS", "Boundary", None, {"direction": "source"}), ("CWR", "Boundary", None, {}),
+         _seg("S1"), _seg("S2"), ("E-1", "Equipment", "heat_exchanger", {}),
+         ("V1", "Component", "gate_valve", {}), ("V2", "Component", "gate_valve", {})]
+    f = _mini(n, [["CWS", "S1", "V1", "E-1", "V2", "S2", "CWR"]])
+    assert any(x["rule"] == "HX-04" for x in f)
+    assert not any(x["rule"] == "UT-01" for x in f)     # a cooling medium is not a utility tie-in
+
+
+def test_check_written_exception_sets_finding_aside():
+    n = [("B1", "Boundary", None, {}), ("B2", "Boundary", None, {}), _seg("S1"), _seg("S2"),
+         ("FV-1", "Component", "control_valve", {"fail_position": "FC",
+                                                  "exceptions": {"VL-05": "air damper, no isolation"}}),
+         ("FIC-1", "Instrument", "controller", {"isa_letters": "FIC", "variable": "flow"})]
+    f = _mini(n, [["B1", "S1", "FV-1", "S2", "B2"]], [("FIC-1", "FV-1", "SIGNAL_TO")])
+    vl = [x for x in f if x["rule"] == "VL-05"]
+    assert vl and vl[0]["severity"] == "info" and "air damper" in vl[0]["message"]
+
+
+def test_position_switch_is_not_a_controller():
+    import pid_check
+    assert pid_check.isa_role("ZSC") == "switch"
+    assert pid_check.isa_role("LIC") == "controller"
+    assert pid_check.isa_role("FY") == "relay"
+
+
 if __name__ == "__main__":
     fails = 0
     for k, fn in list(globals().items()):

@@ -198,14 +198,17 @@ def instrument_role(letters):
     if not letters:
         return "unknown"
     succ = letters[1:]
-    if letters.startswith(("PSV", "PRV", "TSV")):
+    if letters.startswith(("PSV", "PRV", "TSV", "PSE")):
         return "relief_device"
-    if "C" in succ and not succ.endswith("V"):
-        return "controller"
+    # a switch first: the C of ZSC or the H of LSHH qualify the switch, they are not a controller
+    if succ.startswith("S") or (succ[:1] in "DFQKR" and succ[1:2] == "S"):
+        return "switch"
     if succ.endswith("V"):
         return "final_element"
     if succ.endswith("Y"):
         return "relay"
+    if "C" in succ:
+        return "controller"
     if "S" in succ:
         return "switch"
     if succ.endswith("T"):
@@ -325,6 +328,12 @@ class Builder:
                           attributes={"direction": it.get("direction")})
             else:
                 self.issue("error", "unknown_type", f"{lid}: item type '{typ}'", page=page)
+            # a reason written on the drawing for breaking a rule on purpose
+            gid = ids.get(lid)
+            if gid in self.nodes:
+                for k in ("exception", "exceptions"):
+                    if it.get(k):
+                        self.nodes[gid].setdefault("attributes", {})[k] = it[k]
 
         # lines -> chains of pipe segments
         segs = {}                                   # line id -> [segment ids]

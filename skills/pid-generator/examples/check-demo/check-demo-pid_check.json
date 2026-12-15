@@ -188,6 +188,34 @@
   ]
  },
  {
+  "rule": "PU-01",
+  "severity": "warning",
+  "items": [
+   "40-P-0201"
+  ],
+  "item": "40-P-0201",
+  "message": "40-P-0201: no suction strainer (temporary for commissioning, permanent where solids are expected)",
+  "n": 7,
+  "page": 1,
+  "bbox": [
+   0.4095,
+   0.7271,
+   0.4331,
+   0.764
+  ],
+  "boxes": [
+   [
+    1,
+    [
+     0.4095,
+     0.7271,
+     0.4331,
+     0.764
+    ]
+   ]
+  ]
+ },
+ {
   "rule": "PU-08",
   "severity": "warning",
   "items": [
@@ -196,7 +224,7 @@
   ],
   "item": "40-P-0201",
   "message": "40-P-0201: no trip from the low-low level of 40-V-0201 (dry-run protection)",
-  "n": 7,
+  "n": 8,
   "page": 1,
   "bbox": [
    0.4095,
@@ -233,7 +261,7 @@
   ],
   "item": "LV-0201",
   "message": "LV-0201: no block valves around the control valve and no bypass (it cannot be maintained on line)",
-  "n": 8,
+  "n": 9,
   "page": 1,
   "bbox": [
    0.4998,
@@ -261,7 +289,7 @@
   ],
   "item": "40-V-0201",
   "message": "40-V-0201: no level gauge (LG)",
-  "n": 9,
+  "n": 10,
   "page": 1,
   "bbox": [
    0.3196,
@@ -289,7 +317,7 @@
   ],
   "item": "40-V-0201",
   "message": "40-V-0201: no independent level switch (LSHH/LSLL) separate from the level transmitter; needed where level trips protect the process",
-  "n": 10,
+  "n": 11,
   "page": 1,
   "bbox": [
    0.3196,
@@ -317,7 +345,7 @@
   ],
   "item": "FROM FEED",
   "message": "connector 'FROM FEED' goes to 40-DD-01-PR-PID-0003, which is not in this set",
-  "n": 11,
+  "n": 12,
   "page": 1,
   "bbox": [
    0.05,
@@ -345,7 +373,7 @@
   ],
   "item": "TO FLARE KO DRUM",
   "message": "connector 'TO FLARE KO DRUM' goes to 40-DD-02-PR-PID-0004, which is not in this set",
-  "n": 12,
+  "n": 13,
   "page": 1,
   "bbox": [
    0.7675,
@@ -373,7 +401,7 @@
   ],
   "item": "TO FLARE",
   "message": "connector 'TO FLARE' goes to 40-DD-02-PR-PID-0004, which is not in this set",
-  "n": 13,
+  "n": 14,
   "page": 1,
   "bbox": [
    0.1588,
@@ -401,7 +429,7 @@
   ],
   "item": "TO STORAGE",
   "message": "connector 'TO STORAGE' goes to 40-DD-02-PR-PID-0005, which is not in this set",
-  "n": 14,
+  "n": 15,
   "page": 1,
   "bbox": [
    0.7056,
@@ -427,7 +455,7 @@
   "items": [],
   "item": "",
   "message": "1 line(s) without a line number (L3) (vent/drain stubs and valve bypasses may go without one)",
-  "n": 15,
+  "n": 16,
   "page": null,
   "bbox": null,
   "boxes": []

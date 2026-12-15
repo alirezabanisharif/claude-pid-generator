@@ -137,15 +137,166 @@ class Graph:
         return None, None
 
 
+def isa_role(letters):
+    """Role of an instrument from its ISA letters (modifiers such as the C of
+    ZSC, 'closed', are read as part of a switch, not as a controller)."""
+    if not letters:
+        return None
+    succ = letters[1:].lstrip("DFQKR") if letters[:1] in "PTLF" and letters[1:2] in "DFQKR" else letters[1:]
+    if letters.startswith(("PSV", "PRV", "TSV", "PSE")):
+        return "relief_device"
+    if succ.startswith("S") or (succ[:1] in "AI" and "S" in succ):
+        return "switch"
+    if succ.endswith("V"):
+        return "final_element"
+    if succ.endswith("Y"):
+        return "relay"
+    if "C" in succ:
+        return "controller"
+    if succ.endswith("T"):
+        return "transmitter"
+    if succ.endswith("E"):
+        return "element"
+    if "G" in succ:
+        return "gauge"
+    return "indicator"
+
+
+HEAT_MEDIA = re.compile(r"\b(LPS|MPS|HPS|STEAM|LPC|MPC|HPC|CONDENSATE|CWS|CWR|CW|COOLING WATER|"
+                        r"HOT OIL|HM|HTF|GLYCOL|CHW|CHILLED|BFW)\b", re.I)
+COOLANT = re.compile(r"\b(CWS|CWR|CW|COOLING WATER|CHW|CHILLED|GLYCOL)\b", re.I)
+OPEN_PASS = {"reducer", "strainer", "flow_element", "orifice", "spec_break", "steam_trap", "sample_point",
+             "flame_arrester", "other", None, ""}
+CONNECTED_VOLUMES = {"heat_exchanger", "air_cooler", "column", "drum", "vessel", "pressure_vessel",
+                     "separator", "scrubber", "reactor"}
+COMPRESSORS = {"compressor", "blower", "fan"}
+# rules whose finding is set aside when the item carries a written reason ("exception")
+EXCEPTABLE = {"VL-05", "VL-07", "VS-05", "VS-07", "VS-09", "VS-10", "PU-01", "PU-08", "PU-10", "IN-03",
+              "IN-09", "IS-03", "IS-04", "UT-01", "UT-06", "HX-04", "PR-05"}
+
+
 class Checker:
     def __init__(self, g):
         self.g = g
         self.findings = []
+        # instrument roles from their letters, so every reader is judged the same way
+        for i, x in g.n.items():
+            if x["type"] == "Instrument":
+                r = isa_role(str(g.attr(i, "isa_letters", "") or ""))
+                if r:
+                    x.setdefault("attributes", {})["role"] = r
 
     def add(self, rule, sev, items, msg):
         items = [i for i in items if i]
+        why = None
+        if items and rule in EXCEPTABLE:
+            # a written reason on the item the finding is about: "exception" for any rule,
+            # or "exceptions" {rule or rule family: reason} for named rules only
+            why = self.g.attr(items[0], "exception")
+            named = self.g.attr(items[0], "exceptions") or {}
+            why = named.get(rule) or named.get(rule[:2]) or why
+        if why:
+            sev, msg = "info", f"{msg} (set aside, written reason: {why})"
         self.findings.append({"rule": rule, "severity": sev, "items": items,
                               "item": self.g.label(items[0]) if items else "", "message": msg})
+
+    # ---------------------------------------------------------------- helpers
+    def _segments(self, start, down=True, limit=12):
+        nxt = self.g.succ if down else self.g.pred
+        out, seen = [], set()
+        q = deque(nxt[start])
+        while q:
+            v = q.popleft()
+            if v in seen or self.g.is_stop(v):
+                continue
+            seen.add(v)
+            if self.g.typ(v) == "PipeSegment":
+                out.append(v)
+            if len(seen) > limit:
+                break
+            q.extend(nxt[v])
+        return out
+
+    def _sources(self, item):
+        _, ends = self.g.walk(item, down=False)
+        return [e for e in ends if self.g.typ(e) == "Equipment"]
+
+    def _alarms(self, i):
+        a = self.g.attr(i, "alarms")
+        if isinstance(a, list):
+            a = "/".join(a)
+        return str(a or "").upper()
+
+    def _level_instruments(self, e):
+        """Level instruments on the vessel, including those on a bridle (a line
+        that leaves the vessel and comes back to it)."""
+        g = self.g
+        out = [i for i in g.measures[e] if g.attr(i, "variable") == "level"]
+        for seg, insts in g.measures.items():
+            if g.typ(seg) != "PipeSegment":
+                continue
+            lv = [i for i in insts if g.attr(i, "variable") == "level"]
+            if not lv:
+                continue
+            up = {x for x in g.walk(seg, down=False)[1] if g.typ(x) == "Equipment"}
+            dn = {x for x in g.walk(seg, down=True)[1] if g.typ(x) == "Equipment"}
+            if up == {e} and dn == {e}:
+                out += lv
+        return out
+
+    def _relieved(self, e):
+        """A relief device reachable from e through pipe, open fittings,
+        locked-open valves and connected volumes that cannot be closed off."""
+        g = self.g
+        seen, q = {e}, deque([(e, 0)])
+        while q:
+            v, d = q.popleft()
+            for w in g.succ[v] + g.pred[v]:
+                if w in seen:
+                    continue
+                seen.add(w)
+                k, t = g.kind(w), g.typ(w)
+                if t == "Component" and k in RELIEF:
+                    return w
+                if t == "PipeSegment" or (t == "Component" and k in OPEN_PASS):
+                    q.append((w, d))
+                elif t == "Component" and str(g.attr(w, "lock", "") or "").upper() in LOCKED_OPEN:
+                    q.append((w, d))
+                elif t == "Equipment" and k in CONNECTED_VOLUMES and d < 3:
+                    q.append((w, d + 1))
+        return None
+
+    def _bypass_legs(self, v):
+        """Components on a branch that leaves the line upstream of v and
+        rejoins it downstream (the bypass), or [] when there is none."""
+        g = self.g
+        ups, downs = set(), set()
+        for start, nxt, acc in ((g.pred[v], g.pred, ups), (g.succ[v], g.succ, downs)):
+            q, seen = deque(start), set()
+            while q and len(seen) < 8:
+                a = q.popleft()
+                if a in seen or g.is_stop(a):
+                    continue
+                seen.add(a); acc.add(a); q.extend(nxt[a])
+        for a in ups:
+            for b in g.succ[a]:
+                if b == v or b in ups:
+                    continue
+                path, q, seen = [], deque([b]), set()
+                while q and len(seen) < 10:
+                    c = q.popleft()
+                    if c in seen or c == v or g.is_stop(c):
+                        continue
+                    if c in downs:
+                        return path or ["(open bypass)"]
+                    seen.add(c)
+                    if g.typ(c) == "Component":
+                        path.append(c)
+                    q.extend(g.succ[c])
+        return []
+
+    def _bypassed(self, v):
+        return bool(self._bypass_legs(v))
 
     # ---------------------------------------------------------------- rules
     def pumps(self):
@@ -161,6 +312,9 @@ class Checker:
             dnk = [(i, g.kind(i)) for i, _ in dn]
             if not any(k in BLOCK for k in upk):
                 self.add("PU-01", "error", [p], f"{g.label(p)}: no block valve on the suction")
+            if g.kind(p) not in PD_PUMPS and "strainer" not in upk:
+                self.add("PU-01", "warning", [p], f"{g.label(p)}: no suction strainer (temporary for "
+                         "commissioning, permanent where solids are expected)")
             if not any(k in CHECK for _, k in dnk):
                 self.add("PU-02", "error", [p], f"{g.label(p)}: no check valve on the discharge")
             if not any(k in BLOCK for _, k in dnk):
@@ -176,42 +330,29 @@ class Checker:
             if g.kind(p) in PD_PUMPS and not any(k in RELIEF for _, k in dnk):
                 self.add("PU-06", "error", [p], f"{g.label(p)}: positive displacement pump without "
                          "a relief valve on the discharge")
-            # pressure gauge on the discharge
             segs = self._segments(p, down=True)
             if not any(g.attr(i, "variable") == "pressure" for s in segs for i in g.measures[s]):
                 self.add("IN-07", "warning", [p], f"{g.label(p)}: no pressure gauge/transmitter on the discharge")
             # dry-run protection
-            srcs = self._sources(p)
-            for v in srcs:
+            for v in self._sources(p):
                 if g.kind(v) not in VESSELS:
                     continue
-                lows = [i for i in g.measures[v] if g.attr(i, "variable") == "level"]
-                trips = [i for i in g.trips[p]] + [s for s in g.sig_in[p]]
+                trips = g.trips[p] + g.sig_in[p]
                 if not trips:
                     self.add("PU-08", "warning", [p, v], f"{g.label(p)}: no trip from the low-low level of "
                              f"{g.label(v)} (dry-run protection)")
-                elif not lows:
+                elif not self._level_instruments(v):
                     self.add("PU-08", "warning", [p, v], f"{g.label(v)} has no level instrument to protect {g.label(p)}")
-
-    def _segments(self, start, down=True):
-        nxt = self.g.succ if down else self.g.pred
-        out, v, seen = [], start, set()
-        q = deque(nxt[start])
-        while q:
-            v = q.popleft()
-            if v in seen or self.g.is_stop(v):
+        # knock-out drum ahead of a compressor or blower
+        for c, x in g.n.items():
+            if x["type"] != "Equipment" or g.kind(c) not in COMPRESSORS:
                 continue
-            seen.add(v)
-            if self.g.typ(v) == "PipeSegment":
-                out.append(v)
-            if len(seen) > 12:
-                break
-            q.extend(nxt[v])
-        return out
-
-    def _sources(self, item):
-        _, ends = self.g.walk(item, down=False)
-        return [e for e in ends if self.g.typ(e) == "Equipment"]
+            for v in self._sources(c):
+                if g.kind(v) not in VESSELS or g.kind(v) in TANKS:
+                    continue
+                if not (g.trips[c] or g.sig_in[c]):
+                    self.add("PU-10", "warning", [c, v], f"{g.label(c)}: no trip from the high-high level of "
+                             f"the knock-out drum {g.label(v)} (liquid carry-over into the machine)")
 
     def control_valves(self):
         g = self.g
@@ -223,44 +364,43 @@ class Checker:
             if not (g.sig_in[v] or g.actuates_in[v] or g.trips[v]):
                 self.add("IN-03", "error", [v], f"{g.label(v)}: automatic valve with no signal from a "
                          "controller or interlock")
+            legs = [i for i in self._bypass_legs(v) if i in g.n]
+            # a safety (trip) valve with a bypass: the bypass is locked or car-sealed closed
+            if g.kind(v) == "on_off_valve" and g.trips[v] and self._bypass_legs(v):
+                if not any(str(g.attr(i, "lock", "") or "").upper() in ("LC", "CSC") for i in legs):
+                    self.add("VL-10", "error", [v] + legs, f"{g.label(v)}: bypass around a trip valve is not "
+                             "locked or car-sealed closed (it would defeat the trip)")
             if g.kind(v) != "control_valve":
                 continue
             up = g.first_run(v, down=False)
             dn = g.first_run(v, down=True)
-            if not any(g.kind(i) in BLOCK for i in up) or not any(g.kind(i) in BLOCK for i in dn):
-                # a bypass around the valve also counts as a station with blocks on the legs
-                if not self._bypassed(v):
-                    self.add("VL-05", "warning", [v], f"{g.label(v)}: no block valves around the control "
-                             "valve and no bypass (it cannot be maintained on line)")
+            station = any(g.kind(i) in BLOCK for i in up) and any(g.kind(i) in BLOCK for i in dn)
+            if not station and not legs:
+                self.add("VL-05", "warning", [v], f"{g.label(v)}: no block valves around the control "
+                         "valve and no bypass (it cannot be maintained on line)")
+            if legs and not any(g.kind(i) in THROTTLE for i in legs) and any(g.kind(i) == "gate_valve" for i in legs):
+                self.add("VL-01", "warning", [v] + legs, f"{g.label(v)}: bypass valve is a gate valve; a bypass "
+                         "is throttled, so it should be a globe valve")
+            if station and not self._drain_between(v, up):
+                self.add("IS-03", "info", [v], f"{g.label(v)}: no drain or bleed between the upstream block "
+                         "valve and the control valve (needed to depressure the valve before removal)")
 
-    def _bypassed(self, v):
+    def _drain_between(self, v, up):
+        """Is there a drain/bleed branch on the line between v and its upstream block valve?"""
         g = self.g
-        ups = set()
-        q, seen = deque(g.pred[v]), set()
-        while q and len(seen) < 8:
-            a = q.popleft()
-            if a in seen or g.is_stop(a):
-                continue
-            seen.add(a); ups.add(a); q.extend(g.pred[a])
-        downs = set()
-        q, seen = deque(g.succ[v]), set()
-        while q and len(seen) < 8:
-            a = q.popleft()
-            if a in seen or g.is_stop(a):
-                continue
-            seen.add(a); downs.add(a); q.extend(g.succ[a])
-        for a in ups:
-            for b in g.succ[a]:
-                if b == v or b in ups:
-                    continue
-                q, seen = deque([b]), set()
-                while q and len(seen) < 10:
-                    c = q.popleft()
-                    if c in seen or c == v or g.is_stop(c):
-                        continue
-                    if c in downs:
+        a = v
+        for _ in range(12):
+            prev = g.pred[a]
+            if len(prev) != 1:
+                return False
+            a = prev[0]
+            if g.typ(a) == "PipeSegment":
+                for w in g.succ[a]:
+                    if g.typ(w) == "Component" and (g.kind(w) in ("drain", "vent") or
+                                                    any(g.typ(z) == "Boundary" for z in g.succ[w])):
                         return True
-                    seen.add(c); q.extend(g.succ[c])
+            elif g.kind(a) in BLOCK:
+                return False
         return False
 
     def relief(self):
@@ -279,56 +419,101 @@ class Checker:
                                  "car-sealed (LO/CSO on the duty valve, LC/CSC on a spare)")
                     elif lock in ("LC", "CSC") and not spare:
                         self.add("PR-03", "error", [i, v], f"isolation valve at {g.label(v)} is locked closed")
-        # vessels without a relief device on this sheet
+            _, ends = g.walk(v, down=True, max_items=30)
+            if not g.succ[v]:
+                self.add("PR-05", "warning", [v], f"{g.label(v)}: relief outlet not drawn; show where it "
+                         "discharges (flare, closed system or TO SAFE LOCATION)")
         for e, x in g.n.items():
             if x["type"] != "Equipment" or g.kind(e) not in VESSELS or g.kind(e) in TANKS:
                 continue
             items, _ = g.walk(e, down=True, max_items=40)
-            if not any(g.kind(i) in RELIEF for i, _ in items):
-                self.add("VS-05", "warning", [e], f"{g.label(e)}: no pressure relief device drawn "
-                         "(add one, or reference the sheet that has it)")
+            if not any(g.kind(i) in RELIEF for i, _ in items) and not self._relieved(e):
+                self.add("VS-05", "warning", [e], f"{g.label(e)}: no pressure relief device drawn, nor one "
+                         "reachable without a closable valve (add one, or reference the sheet that has it)")
 
     def vessels(self):
         g = self.g
         for e, x in g.n.items():
             if x["type"] != "Equipment" or g.kind(e) not in VESSELS:
                 continue
-            levels = [i for i in g.measures[e] if g.attr(i, "variable") == "level"]
+            levels = self._level_instruments(e)
             letters = [str(g.attr(i, "isa_letters", "")) for i in levels]
-            if levels or g.kind(e) in ("pressure_vessel", "separator", "vessel", "drum", "tank"):
+            if levels or g.kind(e) in ("pressure_vessel", "separator", "vessel", "drum"):
                 if not any(l.startswith("LG") for l in letters):
                     self.add("VS-07", "warning", [e], f"{g.label(e)}: no level gauge (LG)")
-                if not any(l.startswith("LT") or l.startswith("LIT") for l in letters):
+                if not any(l.startswith(("LT", "LIT")) for l in letters):
                     self.add("VS-07", "warning", [e], f"{g.label(e)}: no level transmitter")
             trips = [i for i in levels if str(g.attr(i, "isa_letters", "")).startswith(("LS", "LZ"))]
             if levels and not trips and g.kind(e) not in TANKS:
                 self.add("VS-07", "warning", [e], f"{g.label(e)}: no independent level switch (LSHH/LSLL) "
                          "separate from the level transmitter; needed where level trips protect the process")
-            # drain / vent
+            # a tank that is filled must not overfill: a high alarm or a high-high switch
+            if g.kind(e) in TANKS and levels:
+                high = any("H" in self._alarms(i) or str(g.attr(i, "isa_letters", "")).startswith(("LSH", "LAH"))
+                           for i in levels)
+                if not high:
+                    self.add("VS-10", "warning", [e], f"{g.label(e)}: no high level alarm or high-high switch "
+                             "(overfill protection)")
+            # a closed vessel shows its pressure
+            if g.kind(e) not in TANKS:
+                near = self._segments(e, True, 6) + self._segments(e, False, 6)
+                press = [i for i in g.measures[e] + [j for s in near for j in g.measures[s]]
+                         if g.attr(i, "variable") == "pressure"]
+                if not press:
+                    self.add("VS-09", "warning", [e], f"{g.label(e)}: no pressure indication on the vessel "
+                             "or its vapour line")
             items, ends = g.walk(e, down=True, max_items=40)
             kinds = {g.kind(i) for i, _ in items}
             names = " ".join(g.label(b) for b in ends)
             if "drain" not in kinds and not DRAIN_SINKS.search(names):
                 self.add("IS-04", "warning", [e], f"{g.label(e)}: no drain connection drawn")
-            if "vent" not in kinds and not VENT_SINKS.search(names):
+            if "vent" not in kinds and not VENT_SINKS.search(names) and not self._relieved(e):
                 self.add("IS-04", "warning", [e], f"{g.label(e)}: no vent connection drawn")
+
+    def exchangers(self):
+        """Cooling-water side that can be blocked in needs thermal relief."""
+        g = self.g
+        for e, x in g.n.items():
+            if x["type"] != "Equipment" or g.kind(e) not in ("heat_exchanger", "air_cooler"):
+                continue
+            up, starts = g.walk(e, down=False)
+            dn, ends = g.walk(e, down=True)
+            cw_in = [b for b in starts if g.typ(b) == "Boundary" and COOLANT.search(g.label(b))]
+            cw_out = [b for b in ends if g.typ(b) == "Boundary" and COOLANT.search(g.label(b))]
+            if not (cw_in and cw_out):
+                continue
+            blocks_in = any(g.kind(i) in BLOCK | THROTTLE | AUTO for i, _ in up)
+            blocks_out = any(g.kind(i) in BLOCK | THROTTLE | AUTO for i, _ in dn)
+            relief = any(g.kind(i) in RELIEF for i, _ in up + dn)
+            if blocks_in and blocks_out and not relief:
+                self.add("HX-04", "warning", [e], f"{g.label(e)}: the cooling-water side can be blocked in "
+                         "and heated, but has no thermal relief valve")
 
     def utilities(self):
         g = self.g
         for b, x in g.n.items():
             if x["type"] != "Boundary" or not UTILITY_SOURCES.search(g.label(b)):
                 continue
-            if g.attr(b, "direction") not in (None, "source"):
+            if g.attr(b, "direction") not in (None, "source") or not g.succ[b]:
                 continue
-            run = []
-            for s in g.succ[b]:
-                run += g.first_run(b)
-            ks = {g.kind(i) for i in run}
+            if HEAT_MEDIA.search(g.label(b)):
+                continue        # heating and cooling media to a coil, jacket or exchanger
+            items, _ = g.walk(b, down=True, max_items=12)
+            ks = {g.kind(i) for i, _ in items}
             if not ks & CHECK:
                 self.add("UT-01", "error", [b], f"utility connection from {g.label(b)} has no check valve "
                          "(backflow into the utility network)")
             if not ks & (BLOCK | THROTTLE):
                 self.add("UT-01", "error", [b], f"utility connection from {g.label(b)} has no block valve")
+        for t, x in g.n.items():
+            if x["type"] != "Component" or g.kind(t) != "steam_trap":
+                continue
+            up, _ = g.walk(t, down=False, max_items=6)
+            dn, _ = g.walk(t, down=True, max_items=6)
+            if not any(g.kind(i) in BLOCK | THROTTLE for i, _ in up) or \
+                    not any(g.kind(i) in BLOCK | THROTTLE | CHECK for i, _ in dn):
+                self.add("UT-06", "warning", [t], f"{g.label(t)}: steam trap without isolation on both sides "
+                         "(it cannot be changed while the steam user runs)")
 
     def instruments(self):
         g = self.g
@@ -336,22 +521,31 @@ class Checker:
             if x["type"] != "Instrument":
                 continue
             role = g.attr(i, "role")
+            alarms = self._alarms(i)
             if role == "controller":
                 if not g.sig_in[i] and not g.measured_by.get(i):
                     self.add("IN-03", "error", [i], f"{g.label(i)}: controller with no measurement signal in")
                 if not g.sig_out[i]:
                     self.add("IN-03", "error", [i], f"{g.label(i)}: controller with no output to a final element")
-            if role == "transmitter" and not g.sig_out[i]:
-                self.add("IN-03", "warning", [i], f"{g.label(i)}: transmitter whose signal goes nowhere")
+            if role == "transmitter" and not g.sig_out[i] and not alarms:
+                self.add("IN-03", "info", [i], f"{g.label(i)}: transmitter with no loop, alarm or trip "
+                         "(indication only; say so, or connect it)")
+            letters0 = str(g.attr(i, "isa_letters", "") or "")[:1]
             if g.attr(i, "location") == "field" and role in ("transmitter", "switch", "gauge", "indicator") \
+                    and letters0 in "PTLFAD" \
                     and i not in g.measured_by and not g.sig_in[i]:
                 self.add("IN-02", "warning", [i], f"{g.label(i)}: field instrument not connected to the process")
-        # loop numbers that do not match along a measurement signal
+            # an LL or HH alarm, or a HH/LL switch, should do something
+            letters = str(g.attr(i, "isa_letters", "") or "")
+            trip_level = ("LL" in alarms or "HH" in alarms or letters.endswith(("HH", "LL")))
+            if trip_level and not g.sig_out[i]:
+                self.add("IN-09", "warning", [i], f"{g.label(i)}: a high-high or low-low point with no trip "
+                         "or action drawn (say what it stops, or make it an alarm only)")
         for t, x in g.n.items():
-            if x["type"] != "Instrument":
+            if x["type"] != "Instrument" or g.attr(t, "role") == "relay":
                 continue
             num2 = re.findall(r"\d+", g.label(t))
-            odd = [i for i in g.sig_in[t] if g.typ(i) == "Instrument"
+            odd = [i for i in g.sig_in[t] if g.typ(i) == "Instrument" and g.attr(i, "role") != "relay"
                    and g.attr(i, "variable") == g.attr(t, "variable")
                    and re.findall(r"\d+", g.label(i)) and num2
                    and re.findall(r"\d+", g.label(i))[-1] != num2[-1]]
@@ -361,10 +555,6 @@ class Checker:
 
     def tags(self):
         g = self.g
-        by_tag = defaultdict(list)
-        for i, x in g.n.items():
-            if x["type"] in ("Equipment", "Instrument", "Component") and x.get("tag"):
-                by_tag[re.sub(r"#\d+$", "", x["tag"])].append(i)
         for iss in g.raw.get("issues", []):
             if iss["code"] == "duplicate_tag":
                 node = iss.get("node", "")
@@ -379,10 +569,9 @@ class Checker:
                 self.add("DR-09", "info", [iss.get("node")], iss["message"])
 
     def run(self):
-        for f in (self.pumps, self.control_valves, self.relief, self.vessels, self.utilities,
-                  self.instruments, self.tags):
+        for f in (self.pumps, self.control_valves, self.relief, self.vessels, self.exchangers,
+                  self.utilities, self.instruments, self.tags):
             f()
-        # one finding per rule and item set
         seen, out = set(), []
         for f in self.findings:
             k = (f["rule"], f["message"])

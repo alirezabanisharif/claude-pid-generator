@@ -76,7 +76,7 @@ any you could not settle in the response.
 
 | ID | Rule |
 |---|---|
-| VL-01 | Choose blocking (gate, ball, plug, butterfly) or throttling (globe, needle, butterfly, diaphragm, pinch) first, then type by size and service; aggressive or slurry service favours diaphragm/pinch/ball (Ref. §7.2-7.4). |
+| VL-01 [auto] | Choose blocking (gate, ball, plug, butterfly) or throttling (globe, needle, butterfly, diaphragm, pinch) first, then type by size and service; aggressive or slurry service favours diaphragm/pinch/ball (Ref. §7.2-7.4). The check flags a gate valve used as a control-valve bypass, since a bypass is throttled. |
 | VL-02 [auto] | Every automatic valve shows its fail position under the symbol: FC, FO, FL (FL/DO, FL/DC) (Ref. §7.10). Valves on high-energy streams usually FC, on low-energy streams FO; min-flow valves FO. |
 | VL-03 [auto] | Manual block valves are taken as NO; write NC (or a filled symbol) only where it differs, and CSO/CSC, LO/LC where a valve must stay in position for safety (Ref. §7.10). |
 | VL-04 [auto] | Automatic valve tags: control valve = measured variable + V (FV, LV, PV, TV); on/off = XV/UV (shut-off XV, SDV), time-sequenced KV, hand control HCV; self-acting regulators = xCV (PCV, FCV, TCV, LCV) with the set point written beside them and no bypass (Ref. §7.8, Ref. §7.15). |
@@ -85,6 +85,7 @@ any you could not settle in the response.
 | VL-07 | Switching (on/off) valve station: if bypassed, the bypass is a block valve, not a throttling valve (Ref. §7.13.2). |
 | VL-08 | Open pipe ends at valves are closed with a blind flange (> 2") or a screwed cap/plug (<= 2") (Ref. §7.17). |
 | VL-09 | Not more than one control valve on a liquid-full line (Ref. §13.12/14.4). |
+| VL-10 [auto] | A bypass around a trip (on/off safety) valve defeats the trip, so if there is one at all it is locked or car-sealed closed (LC/CSC). |
 
 ## 6. Isolation, vents and drains (Ref. §8)
 
@@ -108,6 +109,8 @@ any you could not settle in the response.
 | VS-05 [auto] | Every enclosure that can be over-pressured has a pressure relief device; tanks need pressure and vacuum protection (breather/PVSV) unless designed for full vacuum (Ref. §12.5, Ref. §9.11). |
 | VS-06 | Liquid outlets of small vessels may need a vortex breaker (Ref. §9.9.6). |
 | VS-07 [auto] | Level: a level gauge (LG) plus a transmitter; independent level switch/transmitter for trips (LSLL/LSHH) separate from the control transmitter (Ref. §13.11, Ref. §16). |
+| VS-09 [auto] | A closed vessel shows its pressure: a gauge or transmitter on the vessel or on its vapour line. |
+| VS-10 [auto] | A tank that is filled has overfill protection: a high level alarm on the level transmitter, a high-high switch, or an overflow stated as the basis. |
 | VS-08 | Elevation that matters (pump NPSH, gravity drain) is written: e.g. "MIN 5000 mm" from grade to bottom tangent (Ref. §19.3.3). |
 
 ## 8. Pumps and compressors (Ref. §10)
@@ -123,7 +126,7 @@ any you could not settle in the response.
 | PU-07 [auto] | Driver drawn (M for motor) with its controls: hand switch / start-stop (HS), run status, trips (XS/XSD), VSD where used (Ref. §16.12). |
 | PU-08 [judge] | Dry-run protection: low-low level of the source vessel trips the pump(s) (Ref. §15.7, Ref. §16). |
 | PU-09 | Seal flush plan (API plan number) shown or referenced to a detail sheet (Ref. §4.4.5, Ref. §10.6). |
-| PU-10 | Compressors and blowers: anti-surge (spillback) loop, suction KO drum, discharge check valve, isolation; auxiliary (lube/seal) systems on detail sheets (Ref. §10.8). |
+| PU-10 [auto] | Compressors and blowers: anti-surge (spillback) loop, suction KO drum, discharge check valve, isolation; auxiliary (lube/seal) systems on detail sheets (Ref. §10.8). The check asks for a trip from the high-high level of the suction knock-out drum. |
 
 ## 9. Heat exchangers (Ref. §11)
 
@@ -142,7 +145,7 @@ any you could not settle in the response.
 | PR-02 | PSV close to the protected item, installed vertically upward; inlet pipe short (no reduction in relieving flow) (Ref. §12.10). |
 | PR-03 [auto] | Isolation valves under or after a PSV must be full port and car-sealed (or locked) open: FP + CSO; a spare PSV has its valves CSO on the duty and CSC on the spare (Ref. §12.14). |
 | PR-04 [auto] | A spec break on the PSV outlet side; outlet ties into the top of the relief header; header sloped toward the KO drum, no pockets (Ref. §12.15, Ref. §19.3.3). |
-| PR-05 | Release to atmosphere is labelled "TO ATM" or "TO SAFE LOCATION" (vertical, >= 3 m above platform) (Ref. §12.16). |
+| PR-05 [auto] | Release to atmosphere is labelled "TO ATM" or "TO SAFE LOCATION" (vertical, >= 3 m above platform) (Ref. §12.16). The check flags a relief valve whose outlet is not drawn at all. |
 | PR-06 | Tanks: pressure/vacuum relief (PVRV/breather), emergency vent where needed (Ref. §12.17). |
 
 ## 11. Instruments and control (Ref. §13-16, ISA-5.1)
@@ -156,6 +159,7 @@ any you could not settle in the response.
 | IN-05 | Additional information (alarm levels H/HH/L/LL, SIS/BPCS, A/B suffix) beside the balloon, top right or bottom right (Ref. §13.9.4). |
 | IN-06 [judge] | Control valve as close as practical to the sensor of the controlled variable; the stream with the strongest effect wins over the quickest; least interference with other loops (Ref. §14.4). Flow is always controlled on pumps (via discharge) (Ref. §15.7). |
 | IN-07 | Local gauges on equipment that an operator needs on rounds: PG on pump discharge, TG/PG on exchangers, LG on vessels (Ref. §14.9). |
+| IN-09 [auto] | A high-high or low-low alarm or switch does something: it is wired to a trip, an interlock or a final element. If it is only an alarm, call it H or L. |
 | IN-08 [auto] | Safety instrumented functions (trips, SDV/XV) are drawn with the SIS/interlock symbol and a reference to the cause and effect chart; interlock numbers are unique (Ref. §16.8). |
 
 ## 12. Utilities and ancillaries (Ref. §17-18)
@@ -166,6 +170,7 @@ any you could not settle in the response.
 | UT-02 | Utility lines that enter a sheet end in an off-page connector with the utility code (LPS, LPC, IA, N2, CW, CWR, PW, FW) and the utility P&ID number in a reference table (Ref. §17; seen on the SRU sheet). |
 | UT-03 | Steam traps on drip legs at low points of steam lines, strainer upstream unless on a drip leg, isolation for maintenance (Ref. §6.9.1). |
 | UT-04 | Sampling points: sample valve (and cooler for hot fluids) or a reference balloon to a sampling detail sheet (Ref. §18.5). |
+| UT-06 [auto] | A steam trap station can be isolated on both sides (block valve before, block or check valve after), so the trap can be changed while the steam user runs. |
 | UT-05 | Safety showers and eye washers near corrosive or toxic handling, on detail sheets (Ref. §18.2). |
 
 ## 13. Review levels (Ref. §19.3)
@@ -202,3 +207,8 @@ On a conceptual sheet the code drops the piping-detail items silently, so the
 same build script can draw both levels. Line tags are optional there; give
 them when the line numbers already exist. Vents and drains from the 3D model
 and vendor data stay HOLD on a detailed sheet until known.
+
+
+## Written exceptions in a checked drawing
+
+A rule is sometimes broken on purpose: an air damper has no block valves, an open-vented tote has no drain. When the reading file gives an item `"exception": "<reason>"` (any rule) or `"exceptions": {"VL-05": "<reason>"}` (named rules or rule families such as `"VS"`), the check still lists the finding but lowers it to info and prints the reason, so the reviewer sees both.
