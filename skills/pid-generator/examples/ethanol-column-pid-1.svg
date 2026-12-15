@@ -459,14 +459,22 @@
 <text x="1110.0" y="529.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">TIC</text>
 <text x="1110.0" y="541.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0102</text>
 <path d="M 1110.00,546.00 L 1110.00,612.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
-<path d="M 900.10,670.37 L 900.10,692.37 Q 900.10,700.37 908.10,700.37 L 976.10,700.37" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<circle cx="929.10" cy="700.37" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="929.1" y="703.5736223973391" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">T</text>
-<path d="M 948.10,706.37 L 948.10,694.37 L 957.10,700.37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
-<path d="M 966.10,706.37 L 966.10,694.37 L 957.10,700.37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 900.10,670.37 L 900.10,692.37 Q 900.10,700.37 908.10,700.37 L 1044.10,700.37" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 922.10,706.37 L 922.10,694.37 L 931.10,700.37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 940.10,706.37 L 940.10,694.37 L 931.10,700.37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<circle cx="959.10" cy="700.37" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="959.1" y="703.5736223973391" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">T</text>
+<path d="M 991.10,700.37 L 991.10,734.37" fill="none" stroke="#111111" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M 985.10,711.37 L 997.10,711.37 L 991.10,720.37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 985.10,729.37 L 997.10,729.37 L 991.10,720.37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<line x1="986.10" y1="731.37" x2="996.10" y2="731.37" stroke="#111111" stroke-width="1.2"/>
+<line x1="986.10" y1="734.37" x2="996.10" y2="734.37" stroke="#111111" stroke-width="2.4"/>
+<text x="1000.1" y="723.3736223973391" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">3/4"</text>
+<path d="M 1016.10,706.37 L 1016.10,694.37 L 1025.10,700.37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M 1034.10,706.37 L 1034.10,694.37 L 1025.10,700.37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 1220.00,691.37 L 1253.00,691.37 L 1260.00,700.37 L 1253.00,709.37 L 1220.00,709.37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
 <text x="1236.5" y="703.3736223973391" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">LPC</text>
-<path d="M 976.10,700.37 L 1211.60,700.37" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
+<path d="M 1044.10,700.37 L 1211.60,700.37" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
 <path d="M 550.80,690.19 L 550.80,698.19 Q 550.80,706.19 542.80,706.19 L 261.80,706.19" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <circle cx="533.8" cy="706.194938752708" r="3" fill="#111111"/>
 <circle cx="261.79999999999995" cy="706.194938752708" r="3" fill="#111111"/>
@@ -643,7 +651,7 @@
 <text x="695.4000000000001" y="706.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">8"-P-10106-A1-N</text>
 <text x="730.6" y="557.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">10"-P-10107-A1-H</text>
 <text x="1175.0" y="614.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">4"-LPS-10120-A1-H</text>
-<text x="1018.1" y="692.37" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">2"-LPC-10121-A1-H</text>
+<text x="972.0999999999999" y="680.37" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">2"-LPC-10121-A1-H</text>
 <text x="397.79999999999995" y="700.19" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">4"-P-10108-A1-N</text>
 <text x="241.8" y="751.19" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 241.8 751.19)">3"-P-10109-A1-N</text>
 <text x="513.8" y="751.19" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 513.8 751.19)">3"-P-10112-A1-N</text>

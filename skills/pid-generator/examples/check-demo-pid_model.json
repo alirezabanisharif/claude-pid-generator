@@ -196,6 +196,7 @@
    "func": "PI",
    "loop": "0203",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -345,6 +346,7 @@
    "func": "LT",
    "loop": "0201",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -358,6 +360,7 @@
    "func": "LIC",
    "loop": "0201",
    "loc": "central",
+   "extra": null,
    "ikind": "dcs"
   },
   {
@@ -408,6 +411,7 @@
    "func": "PI",
    "loop": "0203",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {

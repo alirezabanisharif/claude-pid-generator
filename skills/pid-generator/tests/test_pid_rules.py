@@ -289,6 +289,17 @@ def test_check_demo2_finds_the_new_faults():
         assert r in rules, r
 
 
+
+def test_generator_review_uses_the_graph_rules():
+    # the drawn demo 2 sheet: review() finds the same seven faults as the check
+    import runpy, io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()):
+        g = runpy.run_path(os.path.join(HERE, "..", "examples", "build_check_demo2_pid.py"))
+    rules = {f.rule for f in g["d"].review(verbose=False)}
+    for r in ("VS-10", "IN-09", "UT-06", "HX-04", "VL-10", "PU-10", "VS-09"):
+        assert r in rules, r
+
+
 if __name__ == "__main__":
     fails = 0
     for k, fn in list(globals().items()):

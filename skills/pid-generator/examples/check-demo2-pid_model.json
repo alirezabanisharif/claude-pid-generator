@@ -146,6 +146,42 @@
     52,
     53
    ]
+  },
+  "50-K-0301": {
+   "tag": "50-K-0301",
+   "kind": "blower",
+   "box": [
+    1051.0,
+    150.0,
+    1109.0,
+    244.0
+   ],
+   "geom": {
+    "cx": 1080,
+    "cy": 180,
+    "w": 54,
+    "h": 56
+   },
+   "rotating": true,
+   "callout": null,
+   "levels": {},
+   "nozzles": [
+    57,
+    58
+   ],
+   "suction": [
+    1053.0,
+    180
+   ],
+   "discharge": [
+    1107.0,
+    180
+   ],
+   "motor": [
+    1080,
+    244.0
+   ],
+   "motor_node": 59
   }
  },
  "nodes": [
@@ -380,6 +416,7 @@
    "func": "LT",
    "loop": "0301",
    "loc": "field",
+   "extra": "L / LL",
    "ikind": "discrete"
   },
   {
@@ -393,6 +430,7 @@
    "func": "LSLL",
    "loop": "0302",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -406,6 +444,7 @@
    "func": "I",
    "loop": "0301",
    "loc": "central",
+   "extra": null,
    "ikind": "sis"
   },
   {
@@ -531,6 +570,7 @@
    "func": "PI",
    "loop": "0303",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -801,6 +841,35 @@
   },
   {
    "id": 57,
+   "kind": "nozzle",
+   "pos": [
+    1053.0,
+    180
+   ],
+   "owner": "50-K-0301",
+   "nkind": "suction"
+  },
+  {
+   "id": 58,
+   "kind": "nozzle",
+   "pos": [
+    1107.0,
+    180
+   ],
+   "owner": "50-K-0301",
+   "nkind": "discharge"
+  },
+  {
+   "id": 59,
+   "kind": "motor",
+   "pos": [
+    1080,
+    244.0
+   ],
+   "owner": "50-K-0301"
+  },
+  {
+   "id": 60,
    "kind": "valve",
    "pos": [
     890.0,
@@ -813,7 +882,7 @@
    "size": null
   },
   {
-   "id": 58,
+   "id": 61,
    "kind": "point",
    "pos": [
     890.0,
@@ -821,26 +890,10 @@
    ]
   },
   {
-   "id": 59,
-   "kind": "point",
-   "pos": [
-    1053,
-    180
-   ]
-  },
-  {
-   "id": 60,
-   "kind": "point",
-   "pos": [
-    1107,
-    180
-   ]
-  },
-  {
-   "id": 61,
+   "id": 62,
    "kind": "offpage",
    "pos": [
-    1123,
+    1123.0,
     214
    ],
    "text": "OXIDISER",
@@ -849,7 +902,7 @@
    "utility": false
   },
   {
-   "id": 62,
+   "id": 63,
    "kind": "valve",
    "pos": [
     845.0,
@@ -862,7 +915,7 @@
    "size": null
   },
   {
-   "id": 63,
+   "id": 64,
    "kind": "point",
    "pos": [
     845.0,
@@ -870,7 +923,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 65,
    "kind": "psv",
    "pos": [
     845.0,
@@ -882,7 +935,7 @@
    "case": "FIRE"
   },
   {
-   "id": 65,
+   "id": 66,
    "kind": "point",
    "pos": [
     833.0,
@@ -890,7 +943,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 67,
    "kind": "point",
    "pos": [
     793.0,
@@ -898,7 +951,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 68,
    "kind": "instrument",
    "pos": [
     998,
@@ -908,10 +961,11 @@
    "func": "LT",
    "loop": "0303",
    "loc": "field",
+   "extra": "H",
    "ikind": "discrete"
   },
   {
-   "id": 68,
+   "id": 69,
    "kind": "valve",
    "pos": [
     870.0,
@@ -924,7 +978,7 @@
    "size": null
   },
   {
-   "id": 69,
+   "id": 70,
    "kind": "point",
    "pos": [
     870.0,
@@ -1263,31 +1317,31 @@
   },
   {
    "a": 50,
-   "b": 57,
+   "b": 60,
    "run": 20,
    "minor": false,
    "signal": false,
    "tag": "6\"-VG-50331-A1-N"
   },
   {
-   "a": 57,
-   "b": 58,
+   "a": 60,
+   "b": 61,
    "run": 20,
    "minor": false,
    "signal": false,
    "tag": null
   },
   {
-   "a": 58,
-   "b": 59,
+   "a": 61,
+   "b": 57,
    "run": 21,
    "minor": false,
    "signal": false,
    "tag": null
   },
   {
-   "a": 60,
-   "b": 61,
+   "a": 58,
+   "b": 62,
    "run": 22,
    "minor": false,
    "signal": false,
@@ -1295,19 +1349,11 @@
   },
   {
    "a": 51,
-   "b": 62,
-   "run": 23,
-   "minor": false,
-   "signal": false,
-   "tag": "2\"-VG-50333-A1-N"
-  },
-  {
-   "a": 62,
    "b": 63,
    "run": 23,
    "minor": false,
    "signal": false,
-   "tag": null
+   "tag": "2\"-VG-50333-A1-N"
   },
   {
    "a": 63,
@@ -1320,7 +1366,7 @@
   {
    "a": 64,
    "b": 65,
-   "run": null,
+   "run": 23,
    "minor": false,
    "signal": false,
    "tag": null
@@ -1328,6 +1374,14 @@
   {
    "a": 65,
    "b": 66,
+   "run": null,
+   "minor": false,
+   "signal": false,
+   "tag": null
+  },
+  {
+   "a": 66,
+   "b": 67,
    "run": 24,
    "minor": false,
    "signal": false,
@@ -1335,7 +1389,7 @@
   },
   {
    "a": 52,
-   "b": 67,
+   "b": 68,
    "run": null,
    "minor": true,
    "signal": false,
@@ -1343,15 +1397,15 @@
   },
   {
    "a": 53,
-   "b": 68,
+   "b": 69,
    "run": 25,
    "minor": true,
    "signal": false,
    "tag": null
   },
   {
-   "a": 68,
-   "b": 69,
+   "a": 69,
+   "b": 70,
    "run": 25,
    "minor": true,
    "signal": false,
@@ -1491,8 +1545,8 @@
    "nodes": [
     50,
     57,
-    58,
-    59
+    60,
+    61
    ]
   },
   {
@@ -1500,8 +1554,8 @@
     "6\"-VG-50332-A1-N"
    ],
    "nodes": [
-    60,
-    61
+    58,
+    62
    ]
   },
   {
@@ -1510,9 +1564,9 @@
    ],
    "nodes": [
     51,
-    62,
     63,
-    64
+    64,
+    65
    ]
   },
   {
@@ -1520,17 +1574,17 @@
     "3\"-VG-50334-A1-N"
    ],
    "nodes": [
-    64,
     65,
-    66
+    66,
+    67
    ]
   },
   {
    "tags": [],
    "nodes": [
     53,
-    68,
-    69
+    69,
+    70
    ]
   }
  ],
@@ -1672,12 +1726,12 @@
    ]
   },
   {
-   "node": 61,
+   "node": 62,
    "text": "OXIDISER",
    "dwg": "70-DD-01-PR-PID-0001",
    "utility": false,
    "pos": [
-    1123,
+    1123.0,
     214
    ],
    "incoming": false,

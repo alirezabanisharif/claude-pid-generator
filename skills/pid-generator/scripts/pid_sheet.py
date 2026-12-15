@@ -351,7 +351,7 @@ LEVELS = ("detailed", "conceptual")
 CONCEPTUAL_SKIPS = ("drain", "vent", "specbreak", "strainer", "flange", "blind", "reducer",
                     "trap")
 # rules that belong to the detailed stage only
-DETAILED_ONLY = {"LN-01", "LN-02", "LN-03", "LN-04", "LN-05", "IS-03", "PU-01", "PU-03",
+DETAILED_ONLY = {"LN-01", "LN-02", "LN-03", "LN-04", "LN-05", "IS-03", "PU-01", "PU-03", "UT-06", "VL-01",
                  "VL-05", "PR-03", "PR-04", "HX-01", "IN-07"}
 
 
@@ -807,6 +807,35 @@ class PIDSheet(PFD):
             self._eq_tag(xx, (mot[1] if mot else cy + r) - 2, tag, size=11)
         return eq
 
+    def compressor(self, cx, cy, tag, flow="right", driver="M", kind="compressor", w=54, h=56,
+                   tag_pos="above"):
+        """Centrifugal compressor or blower (kind 'compressor' | 'blower'): the
+        tapered casing, suction on the wide side, discharge on the narrow side,
+        driver below. Returns the equipment dict with 'suction', 'discharge'
+        and 'motor' points (PU-10: a suction knock-out drum trips it)."""
+        s_ = 1 if flow == "right" else -1
+        xi, xo = cx - s_ * w / 2, cx + s_ * w / 2
+        self.add(f'<path d="M {xi},{cy-h/2} L {xo},{cy-h/4} L {xo},{cy+h/4} L {xi},{cy+h/2} Z" '
+                 f'fill="{self._fill("rot")}" stroke="{LINE}" stroke-width="{W_EQ}" '
+                 f'stroke-linejoin="round"/>')
+        if driver:
+            self._ln(cx, cy + h * 0.36, cx, cy + h / 2 + 16, w=W_SYM)
+            self.add(f'<circle cx="{cx}" cy="{cy+h/2+26}" r="10" fill="#ffffff" stroke="{LINE}" '
+                     f'stroke-width="{W_SYM}"/>')
+            self.t(cx, cy + h / 2 + 29.5, driver, size=9.5, anchor="middle", weight="bold",
+                   internal=True)
+        suc, dis = (xi, cy), (xo, cy)
+        bx = (cx - w / 2 - 2, cy - h / 2 - 2, cx + w / 2 + 2, cy + h / 2 + (36 if driver else 2))
+        eq = self._equip(tag, kind, bx, {"cx": cx, "cy": cy, "w": w, "h": h}, rotating=True)
+        eq.update({"suction": suc, "discharge": dis, "motor": (cx, bx[3])})
+        eq["nozzles"] += [self._node("nozzle", suc, owner=tag, nkind="suction"),
+                          self._node("nozzle", dis, owner=tag, nkind="discharge")]
+        if driver:
+            eq["motor_node"] = self._node("motor", (cx, bx[3]), owner=tag)
+        ty = cy - h / 2 - 12 if tag_pos == "above" else bx[3] + 16
+        self._eq_tag(cx, ty, tag, size=11)
+        return eq
+
     def pump_pd(self, cx, cy, tag, facing="right", r=17, driver="M", ptype="rotary"):
         """Positive-displacement pump (rotary, reciprocating, metering).
         Suction and discharge are horizontal on either side (PU-06: needs a
@@ -989,7 +1018,7 @@ class PIDSheet(PFD):
                 self.t(cx - r - 3, cy - r + 8, extra, size=8.5, anchor="end")
         tag = f"{func}-{loop}"
         o = self._obstacle((cx - r, cy - r, cx + r, cy + r), f"instrument {tag}", kind="inst")
-        nid = self._node("instrument", (cx, cy), tag=tag, func=func, loop=loop, loc=loc,
+        nid = self._node("instrument", (cx, cy), tag=tag, func=func, loop=loop, loc=loc, extra=extra,
                          ikind=kind)
         info = {"tag": tag, "func": func, "loop": loop, "loc": loc, "kind": kind,
                 "cx": cx, "cy": cy, "r": r, "node": nid, "box": o["box"]}
@@ -2547,6 +2576,11 @@ class PIDSheet(PFD):
         # ---------------- drafting (DR-05/06)
         for s in self.check(verbose=False):
             add("DR-06", "error", "drafting", s)
+        # ---------------- rules shared with the drawing check (graph)
+        try:
+            F += self.graph_findings()
+        except Exception as exc:                    # never let the check stop a drawing
+            add("DR-04", "warning", "graph check", f"graph rules not run: {exc}")
         if not self.detailed:
             F = [f for f in F if _keep_in_conceptual(f)]
         self._findings = F
@@ -2558,6 +2592,113 @@ class PIDSheet(PFD):
             for f in sorted(F, key=lambda f: (f.severity != "error", f.rule)):
                 print("  ", f)
         return F
+
+    # ================================================================ graph checks
+    EQ_KINDS = {"tank": "tank", "vessel_v": "vessel", "vessel_h": "vessel", "column": "column",
+                "pump_c": "centrifugal_pump", "pump_pd": "positive_displacement_pump",
+                "hx": "heat_exchanger", "compressor": "compressor", "blower": "blower"}
+    VALVE_KINDS = {"gate": "gate_valve", "globe": "globe_valve", "ball": "ball_valve",
+                   "butterfly": "butterfly_valve", "plug": "plug_valve", "needle": "needle_valve",
+                   "diaphragm": "diaphragm_valve"}
+    COMP_KINDS = {"check": "check_valve", "cv": "control_valve", "onoff": "on_off_valve",
+                  "regulator": "regulator", "psv": "relief_valve", "trap": "steam_trap",
+                  "strainer": "strainer", "reducer": "reducer", "blind": "spectacle_blind",
+                  "ro": "orifice", "fe": "flow_element"}
+    # rules of the drawing check (pid_check.py) that review() takes from the graph
+    GRAPH_RULES = {"VL-01", "VL-10", "IN-09", "VS-09", "VS-10", "PU-10", "HX-04", "UT-06", "PR-05"}
+
+    def to_graph(self):
+        """The sheet as the process graph pid_check.py reads (graph.json format),
+        so a drawn sheet and a checked drawing are judged by the same code."""
+        N, nodes, edges = self.nodes, {}, []
+        alias = {}
+
+        def put(i, typ, **kw):
+            if i not in nodes:
+                nodes[i] = {"id": i, "type": typ, "label": kw.pop("label", i), "provenance": [],
+                            "attributes": kw.pop("attributes", {}), **kw}
+            return i
+        for tg, e in self.equipment.items():
+            a = {}
+            if e.get("relief"):              # a written relief basis answers the relief rules
+                a["exceptions"] = {"HX-04": e["relief"], "VS-05": e["relief"]}
+            put(tg, "Equipment", tag=tg, kind=self.EQ_KINDS.get(e["kind"], "other"), attributes=a)
+        for nid, n in N.items():
+            k = n["kind"]
+            if k in ("nozzle", "motor") and n.get("owner") in self.equipment:
+                alias[nid] = n["owner"]
+            elif k == "instrument":
+                letters = n.get("func", "")
+                var = {"P": "pressure", "T": "temperature", "L": "level", "F": "flow",
+                       "A": "analysis"}.get(letters[:1])
+                alias[nid] = put(n["tag"], "Instrument", tag=n["tag"], label=n["tag"],
+                                 attributes={"isa_letters": letters, "variable": var,
+                                             "location": "field" if n.get("loc") == "field" else "dcs",
+                                             "alarms": n.get("extra") or "",
+                                             "interlock": n.get("ikind") == "sis" and letters == "I"})
+            elif k == "offpage":
+                lab = n["text"] if n.get("utility") else ("FROM " if n.get("incoming") else "TO ") + n["text"]
+                typ = "Boundary" if n.get("utility") else "OffPageConnector"
+                alias[nid] = put(f"C{nid}", typ, label=lab, name=lab,
+                                 attributes={"direction": "source" if n.get("incoming") else "sink"})
+            elif k == "valve":
+                role = n.get("role")
+                kind = role if role in ("drain", "vent") else \
+                    self.VALVE_KINDS.get(n.get("vtype"), "gate_valve")
+                a = {"lock": n.get("vpos")} if n.get("vpos") in ("LO", "LC", "CSO", "CSC") else {}
+                alias[nid] = put(f"N{nid}", "Component", tag=n.get("tag"), kind=kind,
+                                 label=n.get("tag") or kind.replace("_", " "), attributes=a)
+            elif k in self.COMP_KINDS:
+                a = {}
+                if n.get("fail"):
+                    a["fail_position"] = n["fail"]
+                if n.get("set"):
+                    a["set"] = n["set"]
+                kind = self.COMP_KINDS[k]
+                alias[nid] = put(n.get("tag") or f"N{nid}", "Component", tag=n.get("tag"), kind=kind,
+                                 label=n.get("tag") or kind.replace("_", " "), attributes=a)
+            elif k == "end":
+                nm = (n.get("to") or n.get("role") or "end").upper()
+                alias[nid] = put(f"END{nid}", "Boundary", label=nm, name=nm,
+                                 attributes={"direction": "sink"})
+            else:                                  # point, tee, tap, flange, spec break...
+                alias[nid] = put(f"S{nid}", "PipeSegment", attributes={})
+                if k == "tap" and n.get("inst"):
+                    pass                            # the lead edge below gives MEASURES
+        inst = {nid for nid, n in N.items() if n["kind"] == "instrument"}
+        for e in self.edges:
+            a, b = alias.get(e["a"]), alias.get(e["b"])
+            if a is None or b is None or a == b:
+                continue
+            if e["a"] in inst or e["b"] in inst:   # impulse lead: the instrument senses there
+                i, at = (a, b) if e["a"] in inst else (b, a)
+                edges.append({"source": i, "target": at, "type": "MEASURES", "attributes": {}})
+                continue
+            edges.append({"source": a, "target": b, "type": "FLOWS_TO", "attributes": {}})
+        for sg in self.signals:
+            a, b = alias.get(sg["a"]), alias.get(sg["b"])
+            if a is None or b is None or a == b:
+                continue
+            edges.append({"source": a, "target": b, "type": "SIGNAL_TO", "attributes": {}})
+            la = nodes[a]["attributes"].get("isa_letters", "") if a in nodes else ""
+            if la == "I" or (len(la) > 1 and la[1] == "S"):
+                edges.append({"source": a, "target": b, "type": "TRIPS", "attributes": {}})
+        return {"nodes": list(nodes.values()), "edges": edges, "issues": []}
+
+    def graph_findings(self, rules=None):
+        """Run the drawing check (pid_check.py) on this sheet's graph and
+        return its findings for `rules` (default GRAPH_RULES) as Finding."""
+        import pid_check
+        rules = self.GRAPH_RULES if rules is None else set(rules)
+        g = pid_check.Graph(self.to_graph())
+        out = []
+        for f in pid_check.Checker(g).run():
+            if f["rule"] in rules and f["severity"] != "info":
+                item, msg = f["item"] or "sheet", f["message"]
+                if msg.startswith(item + ": "):
+                    msg = msg[len(item) + 2:]
+                out.append(Finding(f["rule"], f["severity"], item, msg))
+        return out
 
     # ================================================================ output
     def report(self, path):

@@ -194,7 +194,7 @@ d.pipe(r_st.end, st_in)
 tv = r_st.points["TV-0102"]
 tic_ref = d.balloon(tv[0], tv[1] - 80, "TIC", "0102", loc="central", kind="dcs")
 d.sig(tic_ref, tv)
-r_c = d.run(cond, "down", [Gap(30), Turn("right"), Gap(10), SteamTrap(), Valve("gate")],
+r_c = d.run(cond, "down", [Gap(30), Turn("right"), Gap(10), Valve("gate"), SteamTrap(), Gap(6), Drain(), Gap(6), Valve("gate")],
             tag='2"-LPC-10121-A1-H', arrow=False, tail=10)
 d.pipe(r_c.end, d.offpage((1220, r_c.end[1]), "right", "LPC", utility=True))
 

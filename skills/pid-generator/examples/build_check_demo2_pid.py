@@ -125,12 +125,11 @@ d.pipe(rg.end, g_in)
 
 # (6) blower with no trip from the drum
 bx, by = 1080, 180
-d.compressor(bx, by, flow="right", driver="M")
-d.t(bx, by - 46, "50-K-0301", size=10.5, anchor="middle", weight="bold")
+k = d.compressor(bx, by, "50-K-0301", kind="blower", driver="M")
 rgo = d.run(g_out, "up", [Gap(20), Valve("butterfly"), Gap(10)], tag='6"-VG-50331-A1-N',
             arrow=False, tail=4)
-d.pipe(rgo.end, (bx - 27, by))
-rbo = d.run((bx + 27, by), "right", [Gap(16), Turn("down"), Gap(30)], tag='6"-VG-50332-A1-N',
+d.pipe(rgo.end, k["suction"])
+rbo = d.run(k["discharge"], "right", [Gap(16), Turn("down"), Gap(30)], tag='6"-VG-50332-A1-N',
             arrow=False, tail=4)
 d.offpage(rbo.end, "down", "OXIDISER", "70-DD-01-PR-PID-0001")
 

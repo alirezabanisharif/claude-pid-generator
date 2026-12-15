@@ -38,7 +38,7 @@ The rulebook, [`references/pid-rules.md`](skills/pid-generator/references/pid-ru
 - **Typicals**: centrifugal pump suction and discharge, casing vent and drain, control-valve station with blocks, drain and bypass, PSV with FP + CSO valves and outlet spec break.
 - **Instruments**: ISA bubbles by location and type (field, control room, local panel, DCS, PLC, SIS, computer), electric, pneumatic and software signals, interlocks.
 - **Tidy drawing**: line tags written last in free space, signals kept short with reference bubbles, signal and pipe crossings drawn with breaks, no pipe sticking out past a tee.
-- **Review**: everything drawn is also a piping model, so `review()` walks the real connectivity and reports 44 automatic rules by ID: a pump without a check valve, an isolable span without a drain, a control valve without its station or fail position, a pipe piece without a tag or with sizes that do not match its reducer, a missing level gauge, relief device or dry-run trip, stray notes, and every drafting collision.
+- **Review**: everything drawn is also a piping model, so `review()` walks the real connectivity and reports 53 automatic checks by rule ID, the same code as the drawing check for the shared ones: a pump without a check valve, a trip valve with an unlocked bypass, an LL alarm with no action, a tank without overfill protection, an isolable span without a drain, a control valve without its station or fail position, a pipe piece without a tag or with sizes that do not match its reducer, a missing level gauge, relief device or dry-run trip, stray notes, and every drafting collision.
 
 ## Symbol legend
 

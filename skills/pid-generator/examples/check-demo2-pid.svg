@@ -347,19 +347,20 @@
 <line x1="621.00" y1="326.00" x2="621.00" y2="310.00" stroke="#111111" stroke-width="1.2"/>
 <path d="M 614.00,325.00 L 614.00,311.00 L 628.00,325.00 L 628.00,311.00" fill="none" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 660.00,318.00 L 793.60,318.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
-<path d="M 1053.0,152.0 L 1107.0,166.0 L 1107.0,194.0 L 1053.0,208.0 Z" fill="url(#g_rot)" stroke="#404d60" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="1080" y1="200.16" x2="1080" y2="222.0" stroke="#404d60" stroke-width="1.5"/>
-<circle cx="1080" cy="236.0" r="14" fill="url(#gr_rot)" stroke="#404d60" stroke-width="1.5"/>
-<text x="1080" y="240.0" font-size="10" font-weight="bold" fill="#1c2637" text-anchor="middle">M</text>
-<text x="1080" y="134" font-size="10.5" font-weight="bold" fill="#111111" text-anchor="middle">50-K-0301</text>
+<path d="M 1053.0,152.0 L 1107.0,166.0 L 1107.0,194.0 L 1053.0,208.0 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="1080.00" y1="200.16" x2="1080.00" y2="224.00" stroke="#111111" stroke-width="1.2"/>
+<circle cx="1080" cy="234.0" r="10" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="1080" y="237.5" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="middle">M</text>
+<text x="1080" y="140.0" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">50-K-0301</text>
+<line x1="1050.30" y1="143.00" x2="1109.70" y2="143.00" stroke="#111111" stroke-width="1"/>
 <path d="M 890.00,214.09 L 890.00,150.09" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <line x1="898.00" y1="173.09" x2="882.00" y2="173.09" stroke="#111111" stroke-width="1.2"/>
 <path d="M 897.00,180.09 L 883.00,180.09 L 897.00,166.09 L 883.00,166.09" fill="none" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 890.00,150.09 L 991.00,150.09 Q 999.00,150.09 999.00,158.09 L 999.00,172.00 Q 999.00,180.00 1007.00,180.00 L 1044.60,180.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#a11111112)"/>
 <path d="M 1107.00,180.00 L 1115.00,180.00 Q 1123.00,180.00 1123.00,188.00 L 1123.00,214.00" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M 1112.00,214.00 L 1112.00,314.00 L 1123.00,324.00 L 1134.00,314.00 L 1134.00,214.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
-<text x="1126" y="264.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 1126 264.0)">TO OXIDISER</text>
-<text x="1145" y="264.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle" transform="rotate(-90 1145 264.0)">70-DD-01-PR-PID-0001</text>
+<text x="1126.0" y="264.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 1126.0 264.0)">TO OXIDISER</text>
+<text x="1145.0" y="264.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle" transform="rotate(-90 1145.0 264.0)">70-DD-01-PR-PID-0001</text>
 <path d="M 845.00,215.35 L 845.00,177.35" fill="none" stroke="#111111" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M 851.00,205.35 L 839.00,205.35 L 845.00,196.35 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 851.00,187.35 L 839.00,187.35 L 845.00,196.35 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
@@ -394,7 +395,7 @@
 <text x="700.0" y="310.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">6"-VG-50330-A1-N</text>
 <line x1="890.00" y1="194.09" x2="910.00" y2="194.09" stroke="#111111" stroke-width="0.8"/>
 <text x="912.0" y="197.39000000000001" font-size="9" font-weight="bold" fill="#111111" text-anchor="start">6"-VG-50331-A1-N</text>
-<text x="1136" y="157.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 1136 157.0)">6"-VG-50332-A1-N</text>
+<text x="1136.0" y="157.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle" transform="rotate(-90 1136.0 157.0)">6"-VG-50332-A1-N</text>
 <line x1="845.00" y1="196.35" x2="825.00" y2="196.35" stroke="#111111" stroke-width="0.8"/>
 <text x="823.0" y="199.65" font-size="9" font-weight="bold" fill="#111111" text-anchor="end">2"-VG-50333-A1-N</text>
 <text x="773.0" y="157.35" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">3"-VG-50334-A1-N</text>

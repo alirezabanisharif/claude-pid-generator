@@ -403,6 +403,7 @@
    "func": "PT",
    "loop": "0110",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -437,6 +438,7 @@
    "func": "LT",
    "loop": "0110",
    "loc": "field",
+   "extra": "RADAR",
    "ikind": "discrete"
   },
   {
@@ -450,6 +452,7 @@
    "func": "LT",
    "loop": "0111",
    "loc": "field",
+   "extra": "RADAR",
    "ikind": "discrete"
   },
   {
@@ -463,6 +466,7 @@
    "func": "LI",
    "loop": "0110",
    "loc": "central",
+   "extra": "H/HH/L",
    "ikind": "dcs"
   },
   {
@@ -476,6 +480,7 @@
    "func": "LSLL",
    "loop": "0111",
    "loc": "central",
+   "extra": null,
    "ikind": "sis"
   },
   {
@@ -489,6 +494,7 @@
    "func": "I",
    "loop": "0104",
    "loc": "central",
+   "extra": null,
    "ikind": "sis"
   },
   {
@@ -502,6 +508,7 @@
    "func": "LG",
    "loop": "0110",
    "loc": "field",
+   "extra": "A/B",
    "ikind": "discrete"
   },
   {
@@ -515,6 +522,7 @@
    "func": "TT",
    "loop": "0110",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -528,6 +536,7 @@
    "func": "TI",
    "loop": "0110",
    "loc": "central",
+   "extra": "H",
    "ikind": "dcs"
   },
   {
@@ -625,6 +634,7 @@
    "func": "I",
    "loop": "0104",
    "loc": "central",
+   "extra": null,
    "ikind": "sis"
   },
   {
@@ -730,6 +740,7 @@
    "func": "PI",
    "loop": "0112A",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -771,6 +782,7 @@
    "func": "PI",
    "loop": "0113A",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -954,6 +966,7 @@
    "func": "PI",
    "loop": "0112B",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -995,6 +1008,7 @@
    "func": "PI",
    "loop": "0113B",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -1158,6 +1172,7 @@
    "func": "UY",
    "loop": "0101",
    "loc": "central",
+   "extra": null,
    "ikind": "plc"
   },
   {
@@ -1171,6 +1186,7 @@
    "func": "LI",
    "loop": "0110",
    "loc": "central",
+   "extra": null,
    "ikind": "dcs"
   },
   {
@@ -1184,6 +1200,7 @@
    "func": "I",
    "loop": "0104",
    "loc": "central",
+   "extra": null,
    "ikind": "sis"
   }
  ],

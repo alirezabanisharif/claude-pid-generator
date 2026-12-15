@@ -967,6 +967,7 @@
    "func": "PI",
    "loop": "0001",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -980,6 +981,7 @@
    "func": "TI",
    "loop": "0002",
    "loc": "central",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -993,6 +995,7 @@
    "func": "LI",
    "loop": "0003",
    "loc": "local",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -1006,6 +1009,7 @@
    "func": "PI",
    "loop": "0004",
    "loc": "behind",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -1019,6 +1023,7 @@
    "func": "FIC",
    "loop": "0005",
    "loc": "central",
+   "extra": null,
    "ikind": "dcs"
   },
   {
@@ -1032,6 +1037,7 @@
    "func": "XS",
    "loop": "0006",
    "loc": "central",
+   "extra": null,
    "ikind": "plc"
   },
   {
@@ -1045,6 +1051,7 @@
    "func": "I",
    "loop": "0007",
    "loc": "central",
+   "extra": null,
    "ikind": "sis"
   },
   {
@@ -1058,6 +1065,7 @@
    "func": "FY",
    "loop": "0008",
    "loc": "central",
+   "extra": null,
    "ikind": "computer"
   },
   {
@@ -1071,6 +1079,7 @@
    "func": "LIC",
    "loop": "0009",
    "loc": "central",
+   "extra": "H/L",
    "ikind": "dcs"
   },
   {
