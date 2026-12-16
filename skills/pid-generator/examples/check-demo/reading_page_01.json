@@ -1,4 +1,10 @@
 {
+ "format": "pid-reading/1.0",
+ "source": {
+  "tool": "claude-pid-generator reader",
+  "version": "1.8.0",
+  "model": "claude-opus-5-5"
+ },
  "page": 1,
  "sheet": {
   "number": "40-DD-02-PR-PID-0001",
@@ -29,7 +35,6 @@
    "type": "equipment",
    "tag": "40-P-0201",
    "kind": "centrifugal_pump",
-   "name": null,
    "box": [
     0.4095,
     0.7271,
@@ -199,7 +204,6 @@
    "direction": "out",
    "text": "TO FLARE KO DRUM",
    "drawing": "40-DD-02-PR-PID-0004",
-   "line": null,
    "box": [
     0.7675,
     0.2136,
@@ -213,7 +217,6 @@
    "direction": "out",
    "text": "TO FLARE",
    "drawing": "40-DD-02-PR-PID-0004",
-   "line": null,
    "box": [
     0.1588,
     0.2008,
@@ -227,7 +230,6 @@
    "direction": "out",
    "text": "TO STORAGE",
    "drawing": "40-DD-02-PR-PID-0005",
-   "line": null,
    "box": [
     0.7056,
     0.5937,

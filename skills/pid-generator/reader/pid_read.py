@@ -14,6 +14,10 @@ Reading a drawing is split in two:
     python3 pid_read.py prepare drawing.pdf --work W [--pages 3-5] [--rotation 90]
     python3 pid_read.py crop W --page 3 --box 0.40 0.20 0.55 0.35
     python3 pid_read.py build W            # -> W/graph.json, W/reading_report.md
+    python3 pid_read.py score W key.json   # -> W/score.md: found / missed / added vs an answer key
+
+Reading files follow the pid-reading/1.0 format (READING.md), which other
+tools can write and read too.
 
 The graph format is the one pid_check.py reads: typed nodes (Equipment,
 Component, Instrument, PipeSegment, OffPageConnector, Boundary) with their
@@ -222,6 +226,11 @@ def instrument_role(letters):
     return "other"
 
 
+FORMAT = "pid-reading/1.0"
+CONFIDENCE = ("sure", "likely", "unsure")
+READER_VERSION = "1.8.0"
+
+
 class Builder:
     def __init__(self, work):
         self.work = work
@@ -250,6 +259,16 @@ class Builder:
     def edge(self, s, t, typ, **attrs):
         self.edges.append({"source": s, "target": t, "type": typ, "attributes": attrs})
 
+    def confidence(self, obj, what, page):
+        c = obj.get("confidence")
+        if c is None:
+            return None
+        if c not in CONFIDENCE:
+            self.issue("error", "bad_confidence", f"{what}: confidence '{c}' is not one of "
+                       f"{', '.join(CONFIDENCE)}", page=page)
+            return None
+        return c
+
     def issue(self, sev, code, msg, node=None, page=None, box=None):
         i = {"severity": sev, "code": code, "message": msg}
         if node: i["node"] = node
@@ -263,7 +282,17 @@ class Builder:
         page = s["page"]
         sh = s.get("sheet", {})
         sname = sh.get("number") or f"page {page}"
-        self.sheets.append({"page": page, **sh})
+        fmt = s.get("format")
+        if fmt is None:
+            self.issue("info", "no_format", f"{os.path.basename(path)}: no \"format\" field, read as "
+                       f"{FORMAT}", page=page)
+        elif not str(fmt).startswith("pid-reading/1."):
+            self.issue("error", "unknown_format", f"{os.path.basename(path)}: format '{fmt}' is not "
+                       f"{FORMAT}", page=page)
+        entry = {"page": page, **sh}
+        if s.get("source"):
+            entry["source"] = s["source"]
+        self.sheets.append(entry)
         P = f"P{page:02d}."
         ids = {}                                   # local id -> graph id
         seen_tags = {}
@@ -320,7 +349,7 @@ class Builder:
             elif typ == "connector":
                 self.node(gid, "OffPageConnector", page, sname, name=it.get("text"), box=box,
                           attributes={"direction": it.get("direction"), "other_drawing": it.get("drawing"),
-                                      "line_number": it.get("line")})
+                                      "other_zone": it.get("zone"), "line_number": it.get("line")})
             elif typ == "boundary":
                 gid = "BOUNDARY:" + (it.get("text") or lid).upper()
                 ids[lid] = gid
@@ -334,6 +363,12 @@ class Builder:
                 for k in ("exception", "exceptions"):
                     if it.get(k):
                         self.nodes[gid].setdefault("attributes", {})[k] = it[k]
+                conf = self.confidence(it, f"item {lid}", page)
+                if conf:
+                    self.nodes[gid]["attributes"]["confidence"] = conf
+                    if conf == "unsure":
+                        self.issue("info", "unsure_reading", f"{tag or lid}: read as unsure, confirm on "
+                                   "the drawing", node=gid, page=page, box=box)
 
         # lines -> chains of pipe segments
         segs = {}                                   # line id -> [segment ids]
@@ -345,7 +380,9 @@ class Builder:
                 sid = f"{P}{lid}.{k + 1}"
                 self.node(sid, "PipeSegment", page, sname, tag=ln.get("number"),
                           attributes={"line": lid, "line_number": ln.get("number"),
-                                      "service": ln.get("service")})
+                                      "service": ln.get("service"),
+                                      "confidence": self.confidence(ln, f"line {lid}", page) if k == 0
+                                      else ln.get("confidence")})
                 chain.append(sid)
             segs[lid] = chain
             for k, v in enumerate(via):
@@ -403,7 +440,8 @@ class Builder:
             if not a or not b:
                 self.issue("error", "unknown_reference", f"signal {sg['from']} -> {sg['to']}", page=page)
                 continue
-            self.edge(a, b, "SIGNAL_TO", kind=sg.get("kind"), purpose=sg.get("purpose"))
+            self.edge(a, b, "SIGNAL_TO", kind=sg.get("kind"), purpose=sg.get("purpose"),
+                      confidence=self.confidence(sg, f"signal {sg['from']} -> {sg['to']}", page))
             if sg.get("purpose") == "trip":
                 self.edge(a, b, "TRIPS")
         for u in s.get("unreadable", []):
@@ -447,7 +485,8 @@ class Builder:
                 self.issue("info", "unmatched_off_page", f"connector '{n.get('name')}' goes to "
                            f"{other or 'an unnamed drawing'}, which is not in this set",
                            node=nid, page=p.get("page"), box=p.get("bbox"))
-        g = {"format": "pid-graph/1", "generator": "pid_read.py (claude-pid-generator)",
+        g = {"format": "pid-graph/1", "reading_format": FORMAT,
+             "generator": f"pid_read.py {READER_VERSION} (claude-pid-generator)",
              "plant": {"name": self.man.get("name") or os.path.splitext(self.man["source"])[0],
                        "source_file": self.man["source"]},
              "sheets": self.sheets, "nodes": list(self.nodes.values()), "edges": self.edges,
@@ -475,6 +514,145 @@ class Builder:
         open(os.path.join(self.work, "reading_report.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 
+# ------------------------------------------------------------------ scoring
+def _tagkey(t):
+    return re.sub(r"[^A-Z0-9]", "", (t or "").upper())
+
+
+def _center(b):
+    return ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) if b and len(b) == 4 else None
+
+
+def _match_items(read, key, tol=0.025):
+    """Pair reading items with answer-key items: by tag, then untagged items
+    of the same type and kind whose box centres are within `tol` of the page."""
+    pairs, used = {}, set()
+    kt = {_tagkey(k.get("tag")): k["id"] for k in key if k.get("tag")}
+    for it in read:
+        t = _tagkey(it.get("tag"))
+        if t and t in kt and kt[t] not in used:
+            pairs[it["id"]] = kt[t]; used.add(kt[t])
+    for it in read:
+        if it["id"] in pairs or it.get("tag"):
+            continue
+        c = _center(it.get("box"))
+        best, bd = None, tol
+        for k in key:
+            if k["id"] in used or k.get("tag") or k.get("type") != it.get("type"):
+                continue
+            if it.get("type") != "boundary" and k.get("kind") != it.get("kind"):
+                continue
+            if it.get("type") == "boundary" and _tagkey(k.get("text")) != _tagkey(it.get("text")):
+                continue
+            kc = _center(k.get("box"))
+            if c and kc:
+                d = max(abs(c[0] - kc[0]), abs(c[1] - kc[1]))
+                if d <= bd:
+                    best, bd = k["id"], d
+        if best:
+            pairs[it["id"]] = best; used.add(best)
+    return pairs
+
+
+def _connections(sheet):
+    """Directed item-to-item steps along every line (junctions resolved to the
+    item just before the branch point)."""
+    lines = {ln["id"]: ln for ln in sheet.get("lines", [])}
+
+    def end(ref, first):
+        if isinstance(ref, dict):
+            ln = lines.get(ref.get("line"))
+            if not ln:
+                return None
+            if ref.get("after"):
+                return ref["after"]
+            return end(ln.get("from"), True)
+        return ref
+    out = set()
+    for ln in lines.values():
+        chain = [end(ln.get("from"), True)] + list(ln.get("via", [])) + [end(ln.get("to"), False)]
+        chain = [c for c in chain if c]
+        out |= {(a, b) for a, b in zip(chain, chain[1:]) if a != b}
+    return out
+
+
+def _load_sheets(path):
+    if os.path.isdir(path):
+        sub = os.path.join(path, "sheets") if os.path.isdir(os.path.join(path, "sheets")) else path
+        files = sorted(os.path.join(sub, f) for f in os.listdir(sub) if f.endswith(".json"))
+    else:
+        files = [path]
+    out = {}
+    for f in files:
+        d = json.load(open(f, encoding="utf-8"))
+        for sh in (d if isinstance(d, list) else [d]):
+            out[sh["page"]] = sh
+    return out
+
+
+def score(work, key_path):
+    """Compare the reading in `work` with an answer key in the same format."""
+    R, K = _load_sheets(work), _load_sheets(key_path)
+    tot = defaultdict(lambda: [0, 0, 0])            # found, missed, added
+    detail = []
+    for page in sorted(set(R) | set(K)):
+        r, k = R.get(page, {}), K.get(page, {})
+        ri, ki = r.get("items", []), k.get("items", [])
+        pairs = _match_items(ri, ki)
+        back = {v: a for a, v in pairs.items()}
+        lab = {i["id"]: i.get("tag") or f"{i.get('kind') or i.get('text') or i['type']} ({i['id']})"
+               for i in ri + ki}
+        missed = [x["id"] for x in ki if x["id"] not in back]
+        added = [x["id"] for x in ri if x["id"] not in pairs]
+        tot["items"][0] += len(pairs); tot["items"][1] += len(missed); tot["items"][2] += len(added)
+        rc = {(pairs.get(a, "?" + a), pairs.get(b, "?" + b)) for a, b in _connections(r)}
+        kc = _connections(k)
+        tot["connections"][0] += len(rc & kc); tot["connections"][1] += len(kc - rc)
+        tot["connections"][2] += len(rc - kc)
+        rs = {(pairs.get(x["from"], "?"), pairs.get(x["to"], "?")) for x in r.get("signals", [])}
+        ks = {(x["from"], x["to"]) for x in k.get("signals", [])}
+        tot["signals"][0] += len(rs & ks); tot["signals"][1] += len(ks - rs); tot["signals"][2] += len(rs - ks)
+        conf = defaultdict(lambda: [0, 0])
+        for x in ri:
+            c = x.get("confidence", "unrated")
+            conf[c][0 if x["id"] in pairs else 1] += 1
+        detail.append({"page": page,
+                       "missed_items": [lab[m] for m in missed], "added_items": [lab[a] for a in added],
+                       "missed_connections": sorted(f"{lab.get(a, a)} -> {lab.get(b, b)}" for a, b in kc - rc),
+                       "added_connections": sorted(f"{lab.get(a.lstrip('?'), a)} -> {lab.get(b.lstrip('?'), b)}"
+                                                   for a, b in rc - kc),
+                       "missed_signals": sorted(f"{lab.get(a, a)} -> {lab.get(b, b)}" for a, b in ks - rs),
+                       "confidence": {c: {"right": v[0], "wrong": v[1]} for c, v in conf.items()}})
+
+    def pr(f, m, a):
+        p = f / (f + a) if f + a else 1.0
+        rcl = f / (f + m) if f + m else 1.0
+        return round(p, 3), round(rcl, 3)
+    res = {"format": "pid-reading-score/1.0", "key": key_path,
+           "totals": {k: {"found": v[0], "missed": v[1], "added": v[2],
+                          "precision": pr(*v)[0], "recall": pr(*v)[1]} for k, v in tot.items()},
+           "pages": detail}
+    json.dump(res, open(os.path.join(work, "score.json"), "w", encoding="utf-8"), indent=1)
+    L = ["# Reading score", "", f"Answer key: `{key_path}`", "",
+         "| | found | missed | added | precision | recall |", "|---|---|---|---|---|---|"]
+    for k in ("items", "connections", "signals"):
+        t = res["totals"].get(k, {"found": 0, "missed": 0, "added": 0, "precision": 1, "recall": 1})
+        L.append(f"| {k} | {t['found']} | {t['missed']} | {t['added']} | {t['precision']:.0%} | {t['recall']:.0%} |")
+    for d in detail:
+        L += ["", f"## Page {d['page']}", ""]
+        for name in ("missed_items", "added_items", "missed_connections", "added_connections", "missed_signals"):
+            if d[name]:
+                L.append(f"- **{name.replace('_', ' ')}** ({len(d[name])}): " + "; ".join(d[name]))
+        if d["confidence"]:
+            L.append("- **confidence vs result**: " + "; ".join(
+                f"{c}: {v['right']} right, {v['wrong']} not in key" for c, v in d["confidence"].items()))
+    open(os.path.join(work, "score.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    t = res["totals"]
+    print("score: " + ", ".join(f"{k} {v['found']}/{v['found'] + v['missed']} found, {v['added']} added"
+                                for k, v in t.items()) + " -> score.md")
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -484,6 +662,8 @@ def main():
     c = sub.add_parser("crop"); c.add_argument("work"); c.add_argument("--page", type=int, required=True)
     c.add_argument("--box", type=float, nargs=4, required=True)
     b = sub.add_parser("build"); b.add_argument("work")
+    sc = sub.add_parser("score", help="compare the reading with an answer key in the same format")
+    sc.add_argument("work"); sc.add_argument("key", help="answer-key reading file, or a folder of them")
     args = ap.parse_args()
     if args.cmd == "prepare":
         prepare(args.pdf, args.work, args.pages, args.rotation)
@@ -493,6 +673,8 @@ def main():
             json.dump(m, open(os.path.join(args.work, "manifest.json"), "w"), indent=1)
     elif args.cmd == "crop":
         crop(args.work, args.page, args.box)
+    elif args.cmd == "score":
+        score(args.work, args.key)
     else:
         Builder(args.work).build()
 

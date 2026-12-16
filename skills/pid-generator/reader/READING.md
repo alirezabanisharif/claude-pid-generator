@@ -31,18 +31,31 @@ drawn hides a real one. Write down what is drawn, nothing more, nothing less.
    `W/reading_report.md`, look again at every warning, and look up each
    `possible_missed_tag` on the drawing. Build again until clean.
 7. **Check:** `python3 scripts/pid_check.py W/graph.json --pdf drawing.pdf --out W/check`.
+8. **Score (optional):** when the true content of the drawing is known (a
+   drawing made by a tool that keeps the plant model), write it in the same
+   format as an answer key and run `python3 reader/pid_read.py score W key.json`.
+   `W/score.md` lists the items, connections and signals found, missed and
+   added, and how often each confidence level was right.
 
-## Reading file
+## Reading file (format pid-reading/1.0)
+
+The reading file is a small, open format that other tools can write and read
+too. `pid-reading.schema.json` next to this file describes it; the version is
+in every file, and a 1.x reader accepts any 1.x file.
 
 ```json
 {
+  "format": "pid-reading/1.0",
+  "source": {"tool": "claude-pid-generator reader", "version": "1.8.0",
+             "model": "claude-opus-5-5", "date": "2026-12-16"},
   "page": 1,
   "sheet": {"number": "40-DD-02-PR-PID-0001", "title": "Separator and transfer pump",
             "revision": "A", "status": "issued for review"},
   "items": [
     {"id": "40-V-0201", "type": "equipment", "tag": "40-V-0201", "kind": "pressure_vessel",
      "name": "SEPARATOR", "box": [0.31, 0.27, 0.38, 0.53], "data": {"design_pressure": "10 barg"}},
-    {"id": "V1", "type": "valve", "kind": "gate_valve", "position": "LO", "box": [0.17, 0.33, 0.18, 0.34]},
+    {"id": "V1", "type": "valve", "kind": "gate_valve", "position": "LO", "confidence": "likely",
+     "box": [0.17, 0.33, 0.18, 0.34]},
     {"id": "LV-0201", "type": "valve", "tag": "LV-0201", "kind": "control_valve", "fail": "FC",
      "box": [0.50, 0.60, 0.52, 0.62]},
     {"id": "PSV-0201", "type": "valve", "tag": "PSV-0201", "kind": "relief_valve",
@@ -52,13 +65,13 @@ drawn hides a real one. Write down what is drawn, nothing more, nothing less.
     {"id": "PI-0203", "type": "instrument", "tag": "PI-0203", "location": "field",
      "on": {"line": "L1", "after": "V1"}, "box": [0.22, 0.29, 0.24, 0.31]},
     {"id": "C1", "type": "connector", "direction": "in", "text": "FROM FEED",
-     "drawing": "40-DD-01-PR-PID-0003", "line": "4\"-P-40201-A1-N", "box": [0.02, 0.32, 0.09, 0.34]},
+     "drawing": "40-DD-01-PR-PID-0003", "zone": "C8", "line": "4\"-P-40201-A1-N", "box": [0.02, 0.32, 0.09, 0.34]},
     {"id": "NIT", "type": "boundary", "text": "NIT", "direction": "source", "box": [0.66, 0.27, 0.68, 0.29]}
   ],
   "lines": [
     {"id": "L1", "number": "4\"-P-40201-A1-N", "from": "C1", "to": "40-V-0201", "via": ["V1"]},
     {"id": "L2", "number": "3\"-P-40204-A1-N", "from": "40-P-0201", "to": "C4", "via": ["V5", "LV-0201"]},
-    {"id": "L3", "from": {"line": "L2", "after": "V5"}, "to": "40-V-0201", "via": ["V9"]}
+    {"id": "L3", "from": {"line": "L2", "after": "V5"}, "to": "40-V-0201", "via": ["V9"], "confidence": "unsure"}
   ],
   "signals": [
     {"from": "LT-0201", "to": "LIC-0201", "kind": "electric", "purpose": "measure"},
@@ -68,6 +81,16 @@ drawn hides a real one. Write down what is drawn, nothing more, nothing less.
   "tiles_read": ["r1c1", "r1c2"]
 }
 ```
+
+**Header.** `format` is `pid-reading/1.0`. `source` says who made the reading:
+the tool and its version, the model, the date; a person who corrects the file
+can add `"checked_by"`.
+
+**Confidence.** Any item, line or signal may carry `confidence`: `sure` (read
+clearly), `likely` (read, but small or partly hidden), `unsure` (a guess worth
+confirming). Words, not numbers: that is what a reader can state honestly.
+Leave it out when everything on the sheet is equally clear. Unsure items are
+listed in `reading_report.md` so an engineer looks at them first.
 
 **Items.** `id` is unique on the sheet: the tag when there is one, otherwise
 `V1`, `V2`, ... `tag` is written exactly as printed; an instrument tag joins
@@ -82,7 +105,7 @@ tile boxes in `manifest.json`; approximate is fine, it places the cloud.
 | `valve`, `fitting` | `kind`: gate_valve, globe_valve, ball_valve, butterfly_valve, plug_valve, needle_valve, diaphragm_valve, knife_gate_valve, three_way_valve, check_valve, control_valve, on_off_valve, motor_operated_valve, solenoid_valve, relief_valve, rupture_disc, regulator, reducer, strainer, spec_break, blind, spectacle_blind, orifice, flow_element, drain, vent, steam_trap, sample_point, flame_arrester, hose, other; `position` as printed: LO, LC, CSO, CSC, NO, NC, NNF (leave it out when nothing is printed); `fail`: FC, FO, FL for actuated valves; `data` (set pressure, size) |
 | `instrument` | `location` from the bubble: field (plain circle), dcs (circle in a square), plc (diamond in a square), sis, local (panel, double line), behind (dashed line); `on`: where it senses, an item id or `{"line": "L1", "after": "V1"}`; `alarms` as printed (H/L, HH) |
 | any item | `exception`: a reason written on the drawing or in its notes for breaking a rule on purpose ("air damper, no isolation"); or `exceptions`: `{"VL-05": "reason"}` for named rules only. Copy what the drawing says; never invent one. |
-| `connector` | off-page flag: `direction` in/out, `text`, `drawing` (other drawing number), `line` |
+| `connector` | off-page flag: `direction` in/out, `text`, `drawing` (other drawing number), `zone` (grid square on the other drawing, e.g. C8, when printed), `line` |
 | `boundary` | a line end that is not another drawing: utility codes (NIT, IA, LPS), ATM, FLG, HCD, a named unit without a drawing number; `direction` source/sink |
 
 **Lines** run from one end to the other in flow order: `from`, `to` and the

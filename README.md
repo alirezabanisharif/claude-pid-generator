@@ -50,6 +50,8 @@ The rulebook, [`references/pid-rules.md`](skills/pid-generator/references/pid-ru
 
 Give it a finished P&ID as a PDF, vector or scanned, and ask Claude to check it. Claude reads the drawing into a process graph with the skill's own reader (`reader/pid_read.py`): the page is rendered and tiled, Claude reads every tile and writes down the equipment, valves, instruments, lines in flow order and signals, and the reader builds the graph. `pid_check.py` then runs the rulebook's connectivity rules on that graph: pump block and check valves, control-valve stations, locked-open relief isolation, vessel relief, level gauges and trips, vents and drains, utility tie-ins, instrument loops and duplicate tags, plus trip-valve bypasses, high-high/low-low points with no action, tank overfill, vessel pressure indication, compressor knock-out drum trips, cooling-water thermal relief and steam-trap isolation. Where the drawing gives a reason for breaking a rule on purpose, the finding is lowered to info with that reason. Every finding comes back as a numbered red cloud on a copy of the original PDF, with a findings list at the end.
 
+The reading files use an open format, **pid-reading/1.0** (`reader/READING.md`, JSON schema `reader/pid-reading.schema.json`): items with their place on the page, lines in flow order, signals, a confidence (sure / likely / unsure) for each reading, and a source block saying which tool and model made it. Other tools can write and read the same files. When the true content of a drawing is known, `pid_read.py score` compares a reading with that answer key and reports what was found, missed and added.
+
 ![Red-cloud markup of a test sheet](skills/pid-generator/examples/check-demo/check-demo-pid_markup_p1.png)
 
 *A test sheet with six faults drawn on purpose; the check finds all six (`examples/check-demo/`). [Markup PDF](skills/pid-generator/examples/check-demo/check-demo-pid_markup.pdf) · [Report](skills/pid-generator/examples/check-demo/check-demo-pid_check.md)*
@@ -79,7 +81,7 @@ skills/pid-generator/
   SKILL.md                          Drawing and checking workflow
   references/pid-rules.md           P&ID development and review rulebook
   scripts/                          pid_sheet.py, pid_engine.py, pid_check.py, requirements.txt
-  reader/                           P&ID reader for the check: pid_read.py, READING.md
+  reader/                           P&ID reader for the check: pid_read.py, READING.md, pid-reading.schema.json
   examples/                         Example sheets, check demo and the scripts that drew them
   tests/                            Rule-review and check tests
 ```
