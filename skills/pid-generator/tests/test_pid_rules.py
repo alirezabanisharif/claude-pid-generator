@@ -300,6 +300,54 @@ def test_generator_review_uses_the_graph_rules():
         assert r in rules, r
 
 
+
+def _reading_work(tmp, sheet):
+    import json
+    os.makedirs(os.path.join(tmp, "sheets"), exist_ok=True)
+    json.dump({"source": "demo.pdf", "pages": [1]}, open(os.path.join(tmp, "manifest.json"), "w"))
+    json.dump(sheet, open(os.path.join(tmp, "sheets", "page_01.json"), "w"))
+
+
+def test_reading_format_1_0_confidence_zone_source():
+    import json, tempfile, pid_read
+    demo = json.load(open(os.path.join(HERE, "..", "examples", "check-demo2", "reading_page_01.json")))
+    demo["items"][0]["confidence"] = "unsure"
+    demo["items"].append({"id": "CX", "type": "connector", "direction": "out", "text": "TO X",
+                          "drawing": "D-2", "zone": "C8", "box": [0.9, 0.9, 0.95, 0.92]})
+    with tempfile.TemporaryDirectory() as t:
+        _reading_work(t, demo)
+        pid_read.Builder(t).build()
+        g = json.load(open(os.path.join(t, "graph.json")))
+        n = {x["id"]: x for x in g["nodes"]}
+        assert n[demo["items"][0]["id"]]["attributes"]["confidence"] == "unsure"
+        assert any(x["attributes"].get("other_zone") == "C8" for x in g["nodes"])
+        assert g["sheets"][0]["source"]["tool"].startswith("claude-pid-generator")
+        assert any(i["code"] == "unsure_reading" for i in g["issues"])
+        demo["items"][1]["confidence"] = "maybe"
+        _reading_work(t, demo)
+        pid_read.Builder(t).build()
+        g = json.load(open(os.path.join(t, "graph.json")))
+        assert any(i["code"] == "bad_confidence" for i in g["issues"])
+
+
+def test_reading_score_against_answer_key():
+    import json, copy, tempfile, pid_read
+    key = json.load(open(os.path.join(HERE, "..", "examples", "check-demo2", "reading_page_01.json")))
+    r = copy.deepcopy(key)
+    r["items"] = [i for i in r["items"] if i["id"] != "PI-0303"]
+    r["items"].append({"id": "VX", "type": "valve", "kind": "ball_valve", "box": [0.5, 0.5, 0.51, 0.51]})
+    r["signals"] = r["signals"][:2]
+    with tempfile.TemporaryDirectory() as t:
+        _reading_work(t, r)
+        kp = os.path.join(t, "key.json")
+        json.dump(key, open(kp, "w"))
+        res = pid_read.score(t, kp)["totals"]
+        assert res["items"]["missed"] == 1 and res["items"]["added"] == 1
+        assert res["signals"]["missed"] == 1 and res["connections"]["missed"] == 0
+        perfect = pid_read.score(t, os.path.join(t, "sheets", "page_01.json"))["totals"]
+        assert perfect["items"]["recall"] == 1.0 and perfect["connections"]["precision"] == 1.0
+
+
 if __name__ == "__main__":
     fails = 0
     for k, fn in list(globals().items()):

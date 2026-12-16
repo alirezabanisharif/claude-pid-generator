@@ -1,4 +1,10 @@
 {
+ "format": "pid-reading/1.0",
+ "source": {
+  "tool": "claude-pid-generator reader",
+  "version": "1.8.0",
+  "model": "claude-opus-5-5"
+ },
  "page": 1,
  "sheet": {
   "number": "50-DD-03-PR-PID-0001",

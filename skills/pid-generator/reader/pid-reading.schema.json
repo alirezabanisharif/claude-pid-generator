@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alirezabanisharif/claude-pid-generator/skills/pid-generator/reader/pid-reading.schema.json",
+  "title": "P&ID reading file, format pid-reading/1.0",
+  "description": "One sheet of a P&ID as read from the drawing: items with their place on the page, lines in flow order, signals. Maintained in claude-pid-generator (Alireza Banisharif), MIT licence. See READING.md.",
+  "type": "object",
+  "required": ["page", "items", "lines"],
+  "properties": {
+    "format": {"type": "string", "pattern": "^pid-reading/1\\.[0-9]+$"},
+    "source": {
+      "type": "object",
+      "properties": {
+        "tool": {"type": "string"}, "version": {"type": "string"}, "model": {"type": "string"},
+        "date": {"type": "string"}, "checked_by": {"type": "string"}
+      }
+    },
+    "page": {"type": "integer", "minimum": 1},
+    "sheet": {
+      "type": "object",
+      "properties": {
+        "number": {"type": "string"}, "title": {"type": "string"},
+        "revision": {"type": "string"}, "status": {"type": "string"}
+      }
+    },
+    "items": {"type": "array", "items": {"$ref": "#/$defs/item"}},
+    "lines": {"type": "array", "items": {"$ref": "#/$defs/line"}},
+    "signals": {"type": "array", "items": {"$ref": "#/$defs/signal"}},
+    "unreadable": {
+      "type": "array",
+      "items": {"type": "object", "properties": {"box": {"$ref": "#/$defs/box"}, "note": {"type": "string"}}}
+    },
+    "tiles_read": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "box": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 4, "maxItems": 4,
+            "description": "[x0, y0, x1, y1] as fractions of the upright page, origin top left"},
+    "confidence": {"enum": ["sure", "likely", "unsure"]},
+    "ref": {
+      "oneOf": [
+        {"type": "string", "description": "an item id"},
+        {"type": "object", "required": ["line"],
+         "properties": {"line": {"type": "string"}, "after": {"type": "string"}},
+         "description": "a point on another line, after the given item (or at its start)"}
+      ]
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"enum": ["equipment", "valve", "fitting", "component", "instrument", "connector", "boundary"]},
+        "tag": {"type": "string"}, "kind": {"type": "string"}, "name": {"type": "string"},
+        "box": {"$ref": "#/$defs/box"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "position": {"enum": ["LO", "LC", "CSO", "CSC", "NO", "NC", "NNF"]},
+        "fail": {"enum": ["FC", "FO", "FL", "FI"]},
+        "location": {"enum": ["field", "dcs", "plc", "sis", "local", "behind"]},
+        "on": {"$ref": "#/$defs/ref"},
+        "alarms": {"type": "string"},
+        "direction": {"enum": ["in", "out", "source", "sink"]},
+        "text": {"type": "string"}, "drawing": {"type": "string"}, "zone": {"type": "string"},
+        "line": {"type": "string"},
+        "data": {"type": "object"},
+        "exception": {"type": "string"},
+        "exceptions": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": ["id", "from", "to"],
+      "properties": {
+        "id": {"type": "string"}, "number": {"type": "string"}, "service": {"type": "string"},
+        "from": {"$ref": "#/$defs/ref"}, "to": {"$ref": "#/$defs/ref"},
+        "via": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "signal": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": {"type": "string"}, "to": {"type": "string"},
+        "kind": {"enum": ["electric", "pneumatic", "software", "capillary", "hydraulic", "mechanical"]},
+        "purpose": {"enum": ["measure", "control", "trip", "alarm", "status"]},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    }
+  }
+}
