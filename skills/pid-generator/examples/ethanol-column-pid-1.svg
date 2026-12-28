@@ -254,6 +254,13 @@
 <path d="M 1071.00,130.00 L 1174.80,130.00 L 1184.80,141.00 L 1174.80,152.00 L 1071.00,152.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="miter"/>
 <text x="1122.9" y="144.0" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle">TO CONDENSER E-101</text>
 <text x="1122.9" y="163.0" font-size="8.5" font-weight="normal" fill="#4a5363" text-anchor="middle">10-DD-01-PR-PID-0002</text>
+<rect x="792.0" y="87.0" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<circle cx="806.0" cy="101.0" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<line x1="792.00" y1="101.00" x2="820.00" y2="101.00" stroke="#111111" stroke-width="0.9"/>
+<text x="806.0" y="98.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PI</text>
+<text x="806.0" y="110.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0103</text>
+<defs><marker id="pidSig" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#111111"/></marker></defs>
+<path d="M 758.00,101.00 L 792.00,101.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
 <path d="M 502.00,185.00 L 466.00,185.00" fill="none" stroke="#111111" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M 494.00,179.00 L 494.00,191.00 L 485.00,185.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 476.00,179.00 L 476.00,191.00 L 485.00,185.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
@@ -307,7 +314,6 @@
 <line x1="232.90" y1="289.00" x2="260.90" y2="289.00" stroke="#111111" stroke-width="0.9"/>
 <text x="246.89999999999998" y="286.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">FIC</text>
 <text x="246.89999999999998" y="298.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0101</text>
-<defs><marker id="pidSig" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#111111"/></marker></defs>
 <path d="M 190.90,289.00 L 232.90,289.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
 <path d="M 260.90,289.00 L 260.90,363.00 L 332.90,363.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
 <line x1="502.00" y1="465.00" x2="466.00" y2="465.00" stroke="#111111" stroke-width="0.8"/>

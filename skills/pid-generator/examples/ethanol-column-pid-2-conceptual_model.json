@@ -1,4 +1,5 @@
 {
+ "format": "pid-model/1",
  "drawing": {
   "number": "10-DD-01-PR-PID-0002",
   "rev": "A",
@@ -284,6 +285,7 @@
    "func": "TI",
    "loop": "0206",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -396,6 +398,7 @@
    "func": "PT",
    "loop": "0201",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -482,6 +485,7 @@
    "func": "PIC",
    "loop": "0201",
    "loc": "central",
+   "extra": null,
    "ikind": "dcs"
   },
   {
@@ -495,6 +499,7 @@
    "func": "LT",
    "loop": "0203",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -508,6 +513,7 @@
    "func": "LIC",
    "loop": "0203",
    "loc": "central",
+   "extra": "H/L",
    "ikind": "dcs"
   },
   {
@@ -521,6 +527,7 @@
    "func": "LT",
    "loop": "0204",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -534,6 +541,7 @@
    "func": "LSLL",
    "loop": "0204",
    "loc": "central",
+   "extra": null,
    "ikind": "sis"
   },
   {
@@ -547,6 +555,7 @@
    "func": "I",
    "loop": "0205",
    "loc": "central",
+   "extra": null,
    "ikind": "sis"
   },
   {
@@ -560,6 +569,7 @@
    "func": "LG",
    "loop": "0203",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -635,6 +645,7 @@
    "func": "PI",
    "loop": "0207A",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -707,6 +718,7 @@
    "func": "PI",
    "loop": "0207B",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -737,6 +749,7 @@
    "func": "PI",
    "loop": "0208A",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -789,6 +802,7 @@
    "func": "PI",
    "loop": "0208B",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -853,6 +867,7 @@
    "func": "FT",
    "loop": "0202",
    "loc": "field",
+   "extra": null,
    "ikind": "discrete"
   },
   {
@@ -913,6 +928,7 @@
    "func": "FIC",
    "loop": "0202",
    "loc": "central",
+   "extra": null,
    "ikind": "dcs"
   },
   {
@@ -972,6 +988,7 @@
    "func": "LIC",
    "loop": "0203",
    "loc": "central",
+   "extra": null,
    "ikind": "dcs"
   },
   {
@@ -985,6 +1002,7 @@
    "func": "I",
    "loop": "0205",
    "loc": "central",
+   "extra": null,
    "ikind": "sis"
   }
  ],

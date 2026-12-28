@@ -278,6 +278,12 @@
 <text x="262.0" y="389.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0110</text>
 <text x="279.0" y="374.0" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="start">H</text>
 <path d="M 318.00,380.00 L 276.00,380.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<rect x="882.2" y="162" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<circle cx="896.2" cy="176" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<line x1="882.20" y1="176.00" x2="910.20" y2="176.00" stroke="#111111" stroke-width="0.9"/>
+<text x="896.2" y="173.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">PI</text>
+<text x="896.2" y="185.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0110</text>
+<path d="M 896.20,214.00 L 896.20,190.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
 <path d="M 696.40,302.00 L 696.40,266.00" fill="none" stroke="#111111" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M 702.40,294.00 L 690.40,294.00 L 696.40,285.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
 <path d="M 702.40,276.00 L 690.40,276.00 L 696.40,285.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
@@ -429,26 +435,32 @@
 <text x="966.8" y="1115.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">CAPACITY  : 22 m3/h</text>
 <text x="966.8" y="1127.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">DIFF PRESS: 1.8 bar</text>
 <text x="966.8" y="1139.0" font-size="8.8" fill="#111111" xml:space="preserve" font-family="Consolas, Menlo, monospace">DENSITY   : 600/1000 kg/m3</text>
-<rect x="603" y="993" width="34" height="34" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<path d="M 620.00,993.00 L 637.00,1010.00 L 620.00,1027.00 L 603.00,1010.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
-<line x1="608.10" y1="1010.00" x2="631.90" y2="1010.00" stroke="#111111" stroke-width="0.9"/>
-<text x="620" y="1007.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">UY</text>
-<text x="620" y="1019.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0101</text>
-<rect x="526" y="1052" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<circle cx="540" cy="1066" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<line x1="526.00" y1="1066.00" x2="554.00" y2="1066.00" stroke="#111111" stroke-width="0.9"/>
-<text x="540" y="1063.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">LI</text>
-<text x="540" y="1075.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0110</text>
-<rect x="683" y="1049" width="34" height="34" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<path d="M 700.00,1049.00 L 717.00,1066.00 L 700.00,1083.00 L 683.00,1066.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
-<line x1="688.10" y1="1066.00" x2="711.90" y2="1066.00" stroke="#111111" stroke-width="0.9"/>
-<text x="700" y="1063.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">I</text>
-<text x="700" y="1075.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0104</text>
-<path d="M 554.00,1066.00 L 603.00,1066.00 L 603.00,1010.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
-<path d="M 683.00,1066.00 L 637.00,1066.00 L 637.00,1010.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
-<text x="644" y="996" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="start">NOTE 2</text>
-<path d="M 603.00,1010.00 L 480.00,1010.00 L 480.00,953.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
-<path d="M 637.00,1010.00 L 760.00,1010.00 L 760.00,953.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<rect x="603" y="1009" width="34" height="34" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<path d="M 620.00,1009.00 L 637.00,1026.00 L 620.00,1043.00 L 603.00,1026.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<line x1="608.10" y1="1026.00" x2="631.90" y2="1026.00" stroke="#111111" stroke-width="0.9"/>
+<text x="620" y="1023.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">UY</text>
+<text x="620" y="1035.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0101</text>
+<rect x="606" y="1074" width="28" height="28" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<circle cx="620" cy="1088" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<line x1="606.00" y1="1088.00" x2="634.00" y2="1088.00" stroke="#111111" stroke-width="0.9"/>
+<text x="620" y="1085.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">LI</text>
+<text x="620" y="1097.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0110</text>
+<path d="M 620.00,1074.00 L 620.00,1043.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<text x="644" y="1056" font-size="9.5" font-weight="bold" fill="#111111" text-anchor="start">NOTE 2</text>
+<path d="M 603.00,1026.00 L 480.00,1026.00 L 480.00,953.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<rect x="341" y="952" width="34" height="34" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<path d="M 358.00,952.00 L 375.00,969.00 L 358.00,986.00 L 341.00,969.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<line x1="346.10" y1="969.00" x2="369.90" y2="969.00" stroke="#111111" stroke-width="0.9"/>
+<text x="358" y="966.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">I</text>
+<text x="358" y="978.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0104</text>
+<path d="M 375.00,969.00 L 480.00,969.00 L 480.00,953.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<path d="M 637.00,1026.00 L 760.00,1026.00 L 760.00,953.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
+<rect x="621" y="952" width="34" height="34" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<path d="M 638.00,952.00 L 655.00,969.00 L 638.00,986.00 L 621.00,969.00 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linejoin="miter"/>
+<line x1="626.10" y1="969.00" x2="649.90" y2="969.00" stroke="#111111" stroke-width="0.9"/>
+<text x="638" y="966.5" font-size="8.5" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">I</text>
+<text x="638" y="978.5" font-size="8.5" font-weight="normal" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">0104</text>
+<path d="M 655.00,969.00 L 760.00,969.00 L 760.00,953.00" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="5,3" marker-end="url(#pidSig)"/>
 <text x="228.0" y="244.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">26"-FLG-00907-A12NR-PT</text>
 <text x="148.0" y="340.4" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">2"-LPS-00616-A62NR-E</text>
 <text x="1031.2" y="266.0" font-size="9" font-weight="bold" fill="#111111" text-anchor="middle">30"-FLG-00916-A12NR-PT</text>

@@ -123,6 +123,8 @@ d.offpage(ps["end"], "left", "FLARE", "10-DD-05-PR-PID-0001")
 r_ov = d.run(ovhd, "up", [Gap(16), Turn("right"), Gap(150), Tap("PT", "0103", side=1, dist=40)],
              tag='12"-P-10101-A1-H', arrow=False, tail=320, service="gas")
 d.offpage(r_ov.end, "right", "CONDENSER E-101", DWG2)
+pt103 = r_ov.points["PT-0103"]
+d.sig(pt103, d.balloon(pt103["cx"] + 62, pt103["cy"], "PI", "0103", loc="central", kind="dcs"))
 if not CONCEPT:
     r_v = d.run(vent, "left", [Valve("gate")], minor=True, arrow=False, tail=10, gap=8)
     plug(d, r_v.end, horizontal=True)

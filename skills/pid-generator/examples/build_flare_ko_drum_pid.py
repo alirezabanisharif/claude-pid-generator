@@ -84,6 +84,7 @@ d.pipe(r_lps.end, lps_n, minor=True)
 r_gas = d.run(gas, "up", [Gap(30), Turn("right"), Gap(30), Tap("PT", "0110", side=1, dist=44)],
               tag='30"-FLG-00916-A12NR-PT', arrow=False, tail=250)
 d.offpage(r_gas.end, "right", "FLARE STACK", "30-DD-01-PR-PID-0004")
+pt110 = r_gas.points["PT-0110"]
 
 # instruments on the drum
 # Each transmitter feeds its DCS / SIS function directly above it; the logic
@@ -102,6 +103,7 @@ d.instrument_on(lg_n, "LG", "0110", "right", dist=50, extra="A/B")
 tt = d.instrument_on(tt_n, "TT", "0110", "left", dist=50)
 ti = d.balloon(tt["cx"] - 70, tt["cy"], "TI", "0110", loc="central", kind="dcs", extra="H")
 d.sig(tt, ti)
+d.sig(pt110, d.balloon(pt110["cx"], ROW, "PI", "0110", loc="central", kind="dcs"))
 if not CONCEPT:
     r_v = d.run(vent, "up", [Valve("gate")], minor=True, arrow=False, tail=10, gap=8)
     d._ln(r_v.end[0] - 5, r_v.end[1] + 3, r_v.end[0] + 5, r_v.end[1] + 3)
@@ -149,16 +151,17 @@ d.callout("30-P-0004A", "Flare pumps 30-P-0004A/B",
 d.equipment["30-P-0004B"]["callout"] = d.equipment["30-P-0004A"]["callout"]
 
 # ------------------------------------------------------------------ pump control
-# Level logic UY-0101 (start/stop on H, HH, L) sits between the pumps; LI-0110
-# and the low-low trip I-0104 are repeated beside it instead of long lines.
-uy = d.balloon(620, 1010, "UY", "0101", loc="central", kind="plc")
-li_ref = d.balloon(540, 1066, "LI", "0110", loc="central", kind="dcs")
-sd_ref = d.interlock(700, 1066, "I-0104")
+# Level logic UY-0101 (start/stop on H, HH, L) sits between the pumps, with
+# LI-0110 repeated below it. The low-low trip I-0104 acts on each motor itself,
+# not through UY-0101: the trip must work when the BPCS has failed.
+uy = d.balloon(620, 1026, "UY", "0101", loc="central", kind="plc")
+li_ref = d.balloon(620, 1088, "LI", "0110", loc="central", kind="dcs")
 d.sig(li_ref, uy)
-d.sig(sd_ref, uy)
-d.note_at(uy["cx"] + 24, uy["cy"] - 14, n_lvl)
+d.note_at(uy["cx"] + 24, uy["cy"] + 30, n_lvl)
 for eq in (pa, pb):
-    d.sig(uy, eq["motor"])
+    mx, my = eq["motor"]
+    d.sig(uy, (mx, my))
+    d.sig(d.interlock(mx - 122, my + 16, "I-0104"), (mx, my))
 
 d.save(os.path.join(HERE, "flare-ko-drum-pid-conceptual.svg" if CONCEPT
                     else "flare-ko-drum-pid.svg"))

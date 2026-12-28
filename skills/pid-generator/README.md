@@ -56,6 +56,10 @@ Give it a finished P&ID as a PDF, vector or scanned, and ask Claude to check it.
 
 The check is only as good as the reading of the drawing: a missed valve shows up as a false finding, so Claude verifies each cloud on the drawing before reporting it. Layout rules are not checked on someone else's drawing.
 
+## Next step: Instrument Index and I/O List
+
+Every sheet is also saved as data in `<name>_model.json` (format `pid-model/1`). [pid-to-io-list](https://github.com/alirezabanisharif/pid-to-io-list) turns that file into an Instrument Index, an I/O List with counts per system, and a check report, so no tag is typed twice.
+
 ## Limits
 
 The output is a P&ID drawn to issued-for-design conventions, not an approved document. The review checks drafting and development rules, not the design itself (sizes against the H&MB and data sheets, relief loads, isolation philosophy, HAZOP actions). A qualified engineer must review every drawing before relying on it.

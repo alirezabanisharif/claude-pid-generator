@@ -2741,7 +2741,8 @@ class PIDSheet(PFD):
             tags = sorted({self.edges[i]["tag"] for i in es if self.edges[i]["tag"]})
             nodes = sorted({self.edges[i][k] for i in es for k in ("a", "b")})
             pieces.append({"tags": tags, "nodes": nodes})
-        return {"drawing": {"number": self.dwg_no, "rev": self.rev, "title": self.title_,
+        return {"format": "pid-model/1",
+                "drawing": {"number": self.dwg_no, "rev": self.rev, "title": self.title_,
                             "sheet": self.sheet_no, "status": self.status},
                 "equipment": eqs, "nodes": list(self.nodes.values()), "edges": self.edges,
                 "pieces": pieces, "signals": self.signals, "connectors": self.connectors,
