@@ -9,10 +9,6 @@
       "name": "pid-generator",
       "displayName": "Claude P&ID Generator",
       "source": "./",
-      "skills": [
-        "./skills/pid-generator"
-      ],
-      "strict": false,
       "description": "Draw P&IDs with Claude by industry P&ID development rules (ISA-5.1, ISO 10628): line tags, valves and fittings, pump/control-valve/PSV typicals, instrumentation, title blocks, and an automatic rule review. SVG, PDF, PNG and Visio.",
       "category": "process-engineering",
       "tags": [
