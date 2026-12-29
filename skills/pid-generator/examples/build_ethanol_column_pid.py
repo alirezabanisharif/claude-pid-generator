@@ -13,6 +13,9 @@ One or two main items per sheet (rule DR-01), as on a real job:
     sheet 1  column C-101, reboiler E-102, bottoms pumps P-102A/B
     sheet 2  condenser E-101, reflux drum D-101, reflux pumps P-101A/B
 
+Every line number is used once in the set: only the lines that run from one sheet to the
+other (P-10101 overhead vapour, P-10110 reflux) are on both. Sheet 2
+has 10102, 10103 and the numbers from 10140 on for itself.
 Off-page connectors pair the two sheets (overhead vapour out of sheet 1 into
 sheet 2, reflux back). Functions that act far from their transmitter are
 repeated as reference bubbles beside the final element (DR-12).
@@ -322,10 +325,10 @@ if not CONCEPT:
 # reflux pumps P-101A/B; B carries the common discharge
 hdr2 = d.run(d_out, "down", [Gap(16), Turn("left"), Gap(0), Tee("tB", dot=True), Gap(250),
                               Tee("tA", dot=True)],
-             tag='4"-P-10104-A1-N', arrow=False)
+             tag='4"-P-10144-A1-N', arrow=False)
 pumps2, dis2 = pump_pair(d, hdr2, ("tA", "tB"), (455, 705), 900, "P-101",
-                         (("P-10105-A1-N", "P-10106-A1-N"), ("P-10107-A1-N", "P-10108-A1-N")),
-                         (("0207A", "0208A"), ("0207B", "0208B")), '3"-P-10109-A1-N')
+                         (("P-10145-A1-N", "P-10146-A1-N"), ("P-10147-A1-N", "P-10148-A1-N")),
+                         (("0207A", "0208A"), ("0207B", "0208B")), '3"-P-10149-A1-N')
 runs2 = {}
 for sfx in ("A", "B"):
     p, items = dis2[sfx]
@@ -348,7 +351,7 @@ d.sig(ft2, fic2)
 d.sig(fic2, r_rf.points["FV-0202"])
 
 # distillate: branch down from the split, LV-0203 (LIC-0203 repeated), to storage
-r_ds0 = d.run(split, "down", [Gap(250), Turn("right")], tag='2"-P-10111-A1-N',
+r_ds0 = d.run(split, "down", [Gap(250), Turn("right")], tag='2"-P-10151-A1-N',
               arrow=False, tail=4)
 r_ds = d.cv_station(r_ds0.end, "right", ControlValve("LV-0203", "FC"), '2"', '1 1/2"',
                     tail=10)
