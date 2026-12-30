@@ -82,8 +82,8 @@ tile boxes in `manifest.json`; approximate is fine, it places the cloud.
 | `valve`, `fitting` | `kind`: gate_valve, globe_valve, ball_valve, butterfly_valve, plug_valve, needle_valve, diaphragm_valve, knife_gate_valve, three_way_valve, check_valve, control_valve, on_off_valve, motor_operated_valve, solenoid_valve, relief_valve, rupture_disc, regulator, reducer, strainer, spec_break, blind, spectacle_blind, orifice, flow_element, drain, vent, steam_trap, sample_point, flame_arrester, hose, other; `position` as printed: LO, LC, CSO, CSC, NO, NC, NNF (leave it out when nothing is printed); `fail`: FC, FO, FL for actuated valves; `data` (set pressure, size) |
 | `instrument` | `location` from the bubble: field (plain circle), dcs (circle in a square), plc (diamond in a square), sis, local (panel, double line), behind (dashed line); `on`: where it senses, an item id or `{"line": "L1", "after": "V1"}`; `alarms` as printed (H/L, HH) |
 | any item | `exception`: a reason written on the drawing or in its notes for breaking a rule on purpose ("air damper, no isolation"); or `exceptions`: `{"VL-05": "reason"}` for named rules only. Copy what the drawing says; never invent one. |
-| `connector` | off-page flag: `direction` in/out, `text`, `drawing` (other drawing number), `line` |
-| `boundary` | a line end that is not another drawing: utility codes (NIT, IA, LPS), ATM, FLG, HCD, a named unit without a drawing number; `direction` source/sink |
+| `connector` | off-page flag, the arrow-shaped box with text at a line end: `direction` in/out, `text`, `drawing` (other drawing number; leave it out when none is printed), `line`. The shape decides: a flag is a connector even without a drawing number. One per flag: two flags with the same text are two connectors |
+| `boundary` | a line end without an off-page flag: utility codes (NIT, IA, LPS), ATM, FLG, HCD, a unit or place named in plain text (LIME TRUCK, WASTE BIN, a lake); `direction` source/sink |
 
 **Lines** run from one end to the other in flow order: `from`, `to` and the
 items in between in `via`. An end is an item id or a point on another line,
