@@ -78,7 +78,7 @@ tile boxes in `manifest.json`; approximate is fine, it places the cloud.
 
 | type | fields |
 |---|---|
-| `equipment` | `kind`: vessel, pressure_vessel, drum, column, tank, separator, reactor, scrubber, heat_exchanger, air_cooler, heater, furnace, boiler, centrifugal_pump, positive_displacement_pump, metering_pump, compressor, blower, fan, filter, cyclone, package, agitator, other; `name`; `data` (design P/T, size) |
+| `equipment` | `name`: the name printed on the drawing, its first line only, without remarks in brackets ("MOBILE PUMP STATION", not "... (VENDOR SKID)"); no printed name, no `name`: never describe it yourself ("pump at the tank"). A pond, lake, pit or river is a `boundary`, even when it is drawn as a box. `kind`: vessel, pressure_vessel, drum, column, tank, separator, reactor, scrubber, heat_exchanger, air_cooler, heater, furnace, boiler, centrifugal_pump, positive_displacement_pump, metering_pump, compressor, blower, fan, filter, cyclone, package, agitator, other; `name`; `data` (design P/T, size) |
 | `valve`, `fitting` | `kind`: gate_valve, globe_valve, ball_valve, butterfly_valve, plug_valve, needle_valve, diaphragm_valve, knife_gate_valve, three_way_valve, check_valve, control_valve, on_off_valve, motor_operated_valve, solenoid_valve, relief_valve, rupture_disc, regulator, reducer, strainer, spec_break, blind, spectacle_blind, orifice, flow_element, drain, vent, steam_trap, sample_point, flame_arrester, hose, other; `position` as printed: LO, LC, CSO, CSC, NO, NC, NNF (leave it out when nothing is printed); `fail`: FC, FO, FL for actuated valves; `data` (set pressure, size) |
 | `instrument` | `location` from the bubble: field (plain circle), dcs (circle in a square), plc (diamond in a square), sis, local (panel, double line), behind (dashed line); `on`: where it senses, an item id or `{"line": "L1", "after": "V1"}`; `alarms` as printed (H/L, HH) |
 | any item | `exception`: a reason written on the drawing or in its notes for breaking a rule on purpose ("air damper, no isolation"); or `exceptions`: `{"VL-05": "reason"}` for named rules only. Copy what the drawing says; never invent one. |
@@ -91,13 +91,22 @@ items in between in `via`. An end is an item id or a point on another line,
 line). Split a line at every piece of equipment: one line into a pump, a new
 line out of it. Branches, bypasses, drains and vents are their own lines. A
 control valve, flow element or orifice on the line goes in `via`, not in `on`.
+An element drawn in the line itself (a meter body such as a box with M, a flow
+tube, a pH or conductivity cell) with a bubble joined to it by a solid line
+(FE, AE) is that bubble: put the bubble's id in the `via` of the line at that
+point, and give the transmitter its signal from it.
 
 A valved stub that just ends (a drain or vent left open or capped) ends in a
 boundary named DRAIN or VENT by where it sits: bottom of an item is a drain,
 top is a vent.
 
 **Signals** go from the sensing end to the acting end: transmitter to
-controller to valve. `kind`: electric (dashed), pneumatic (double slashes),
+controller to valve. Record only lines that are drawn. Bubbles that touch
+each other with no line between them are functions in one housing or one
+panel (ISA-5.1): they have no signal between them, and a line belongs only to
+the bubble its end touches, never to a neighbour stacked on it. A diamond
+without a number (junction or interlock) is an item without a tag: record a
+signal between it and every bubble, valve or machine whose line meets it. `kind`: electric (dashed), pneumatic (double slashes),
 software (small circles), capillary, hydraulic, mechanical. `purpose`:
 measure, control, trip (interlock or shutdown), alarm, status.
 
