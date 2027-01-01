@@ -172,7 +172,7 @@ CONNECTED_VOLUMES = {"heat_exchanger", "air_cooler", "column", "drum", "vessel",
 COMPRESSORS = {"compressor", "blower", "fan"}
 # rules whose finding is set aside when the item carries a written reason ("exception")
 EXCEPTABLE = {"VL-05", "VL-07", "VS-05", "VS-07", "VS-09", "VS-10", "PU-01", "PU-08", "PU-10", "IN-03",
-              "IN-09", "IS-03", "IS-04", "UT-01", "UT-06", "HX-04", "PR-05"}
+              "IN-09", "IS-03", "IS-04", "UT-01", "UT-06", "HX-04", "PR-04", "PR-05"}
 
 
 class Checker:
@@ -419,6 +419,13 @@ class Checker:
                                  "car-sealed (LO/CSO on the duty valve, LC/CSC on a spare)")
                     elif lock in ("LC", "CSC") and not spare:
                         self.add("PR-03", "error", [i, v], f"isolation valve at {g.label(v)} is locked closed")
+            out = g.first_run(v, down=True)
+            blk = [k for k, i in enumerate(out) if g.kind(i) in BLOCK | THROTTLE]
+            brk = [k for k, i in enumerate(out) if g.kind(i) == "spec_break"]
+            if brk and blk and brk[0] < blk[0]:
+                self.add("PR-04", "error", [out[brk[0]], v], f"spec break between {g.label(v)} and its outlet "
+                         "block valve: with the valve isolated and its seat passing, that section is closed "
+                         "in at upstream pressure; the class should change after the outlet block valve")
             _, ends = g.walk(v, down=True, max_items=30)
             if not g.succ[v]:
                 self.add("PR-05", "warning", [v], f"{g.label(v)}: relief outlet not drawn; show where it "

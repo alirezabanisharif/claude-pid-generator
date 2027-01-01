@@ -107,6 +107,69 @@ def test_psv_valves_must_be_csofp():
     assert "PR-01" in r_ and "PR-03" in r_ and "PR-04" in r_
 
 
+def _psv_findings(d):
+    return [f for f in d.review(verbose=False) if f.rule == "PR-04"]
+
+
+def test_psv_spec_break_after_outlet_block_valve():
+    d = sheet()
+    v = d.vessel_v(300, 300, 120, 300, "V-1")
+    top = d.nozzle(v, "top", .5, kind="psv", size='2"')
+    d.psv(top, "PSV-1", "50 barg", '2 J 3', "FIRE", spec=("B31", "A11"))
+    assert not _psv_findings(d), "the typical puts the class change after the outlet block valve"
+
+
+def test_psv_spec_break_before_outlet_block_valve():
+    from pid_sheet import SpecBreak
+    d = sheet()
+    v = d.vessel_v(300, 300, 120, 300, "V-1")
+    top = d.nozzle(v, "top", .5, kind="psv", size='2"')
+    d.psv(top, "PSV-1", "50 barg", '2 J 3', "FIRE", outlet_valve=False,
+          outlet_items=[SpecBreak("B31", "A11"), Valve("gate", pos="CSO", fp=True)])
+    assert any(f.severity == "error" for f in _psv_findings(d)), \
+        "a class change between the PSV and its outlet block valve is an error"
+
+
+def test_line_tag_stays_on_its_own_stretch():
+    """Both stretches are too short for their tag, so the fallback places them."""
+    d = sheet()
+    v = d.vessel_v(600, 300, 120, 300, "V-1")
+    top = d.nozzle(v, "top", .5, kind="psv", size='2"')
+    d.psv(top, "PSV-1", "50 barg", '2 J 3', "FIRE", outlet="left", spec=("B31", "A11"),
+          outlet_items=[Gap(30)], outlet_tag='6"-FL-10105-A11', tail=80)
+    for job in d._tag_queue:
+        d._write_tag(*job)
+    x = {t["s"]: (t["box"][0] + t["box"][2]) / 2 for t in d.texts if "-FL-10105" in t["s"]}
+    assert x['6"-FL-10105-B31'] > x['6"-FL-10105-A11'], "the inlet-class tag is the one at the PSV"
+
+
+def _check_relief(order):
+    import json
+    import tempfile
+    import pid_check
+    comp = lambda i, kind, **at: {"id": i, "type": "Component", "kind": kind, "label": i, "attributes": at}
+    nodes = [{"id": "V1", "type": "Equipment", "kind": "vessel", "tag": "V-1", "label": "V-1"},
+             comp("BV1", "gate_valve", lock="CSO"), comp("PSV", "relief_valve", set="47 barg"),
+             comp("SB", "spec_break"), comp("BV2", "gate_valve", lock="CSO"),
+             {"id": "FL", "type": "Boundary", "label": "FLARE", "text": "FLARE"}]
+    g = {"format": "pid-graph/1", "sheets": [{"page": 1}], "nodes": nodes,
+         "edges": [{"source": x, "target": y, "type": "FLOWS_TO"} for x, y in zip(order, order[1:])]}
+    import subprocess
+    with tempfile.TemporaryDirectory() as t:
+        f = os.path.join(t, "g.json")
+        with open(f, "w", encoding="utf-8") as fh:
+            json.dump(g, fh)
+        subprocess.run([sys.executable, pid_check.__file__, f, "--out", os.path.join(t, "c")],
+                       capture_output=True)
+        with open(os.path.join(t, "c_check.json"), encoding="utf-8") as fh:
+            return [x["rule"] for x in json.load(fh)]
+
+
+def test_check_finds_spec_break_before_psv_outlet_valve():
+    assert "PR-04" in _check_relief(["V1", "BV1", "PSV", "SB", "BV2", "FL"])
+    assert "PR-04" not in _check_relief(["V1", "BV1", "PSV", "BV2", "SB", "FL"])
+
+
 def test_tag_format_parse():
     f = LineTagFormat()
     assert f.parse('6"-FLL-00911-A12NR-E')["spec"] == "A12NR"

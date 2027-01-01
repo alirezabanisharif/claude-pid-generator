@@ -1306,8 +1306,10 @@ class PIDSheet(PFD):
             segs, acc = [], 0.0
             for a_, b_ in zip(path, path[1:]):
                 L_ = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
-                if acc + L_ > srange[0] and acc < srange[1]:
-                    segs.append((a_, b_))
+                lo_, hi_ = max(srange[0], acc), min(srange[1], acc + L_)
+                if hi_ > lo_ and L_:            # only this tag's own stretch of the segment
+                    segs.append(tuple((a_[0] + (b_[0] - a_[0]) * (u - acc) / L_,
+                                       a_[1] + (b_[1] - a_[1]) * (u - acc) / L_) for u in (lo_, hi_)))
                 acc += L_
             segs = segs or list(zip(path, path[1:]))
             (x1, y1), (x2, y2) = max(segs, key=lambda s_: abs(s_[1][0] - s_[0][0]) * 2 +
@@ -1752,10 +1754,13 @@ class PIDSheet(PFD):
     # ================================================================ typicals
     def psv(self, p, tag, set_p, size, case, outlet="right", inlet_valve=True,
             outlet_valve=True, outlet_items=(), outlet_tag=None, inlet_tag=None,
-            spec=None, tail=90, label_side=None):
+            spec=None, tail=90, label_side=None, outlet_hi_tag=None):
         """Pressure safety valve on a top nozzle p (PR-01..04): inlet block
         valve FP + CSO, angle-body PSV with spring, outlet with optional spec
-        break (spec=('A12NR', 'A12NR-LT')) and FP + CSO block valve.
+        break (spec=('A12NR', 'A12NR-LT')) after the FP + CSO outlet block valve.
+        outlet_tag is the line after the spec break; the short piece from the PSV to the
+        break keeps the inlet class (outlet_hi_tag, else outlet_tag with the class code
+        changed to spec[0]).
         Returns {'end': outlet end point, 'body': centre}.
         Conceptual sheets show the PSV and its data only (no valves, no spec break)."""
         if not self.detailed:
@@ -1793,15 +1798,20 @@ class PIDSheet(PFD):
             {"tag": tag, "func": tag.split("-")[0], "loop": tag.partition("-")[2],
              "kind": "psv", "node": nid, "loc": "field", "cx": bc[0], "cy": bc[1], "r": 0})
         up = 1 if outlet == "right" else -1           # +1 / -1 = above the outlet line
-        items = []
-        if spec:
-            items.append(SpecBreak(spec[0], spec[1], tag=outlet_tag if outlet_tag else None,
-                                   label_side=up))
-        items += list(outlet_items)
+        # PR-04: the outlet block valve and the pipe up to it keep the inlet class. With the
+        # valve isolated and its seat passing, that section is closed in at upstream pressure,
+        # so the class changes only after the outlet block valve.
+        items = list(outlet_items)
         if outlet_valve:
             items.append(Valve("gate", pos="CSO", fp=True, label_side=-up))
-        r2 = self.run(o, outlet, items, tag=None if spec else outlet_tag, arrow=False,
-                      tail=tail, gap=18)
+        run_tag = outlet_tag
+        if spec:
+            hi = outlet_hi_tag
+            if hi is None and outlet_tag:
+                hi = re.sub(re.escape(spec[1]) + r"(?=[^A-Za-z0-9]*$|-[A-Z]{1,2}$)", spec[0], outlet_tag, count=1)
+            run_tag = hi
+            items.append(SpecBreak(spec[0], spec[1], tag=outlet_tag, label_side=up))
+        r2 = self.run(o, outlet, items, tag=run_tag, arrow=False, tail=tail, gap=18)
         return {"end": r2.end, "body": bc, "run": r2}
 
     def cv_station(self, start, direction, cv, line_size=None, cv_size=None, tag=None,
@@ -2382,6 +2392,17 @@ class PIDSheet(PFD):
                                 "CSO (or LO)")
                 if not any(N[v]["kind"] == "specbreak" for v in near):
                     add("PR-04", "warning", n["tag"], "no spec break on the PSV outlet side")
+                out_n = [e["b"] for e in self.edges if e["a"] == nid and not e.get("signal")]
+                if out_n:
+                    dn = self._walk(nid, adj, max_n=8, first=out_n[0])
+                    blk = [i for i, v in enumerate(dn) if N[v]["kind"] == "valve"
+                           and N[v].get("role") not in ("drain", "vent")]
+                    brk = [i for i, v in enumerate(dn) if N[v]["kind"] == "specbreak"]
+                    if blk and brk and brk[0] < blk[0]:
+                        add("PR-04", "error", n["tag"], "spec break between the PSV and its outlet "
+                            "block valve: with the PSV isolated and its seat passing, that section "
+                            "is closed in at upstream pressure; move the spec break after the outlet "
+                            "block valve")
         # ---------------- isolation spans (IS-03)
         bounds = ("check", "psv", "nozzle", "offpage", "end")
         done = set()

@@ -98,7 +98,7 @@ c = d.column(520, 175, 110, 500, "C-101", tag_pos="inside",
 d.equipment["C-101"]["relief"] = "PSV-0107 on the column top"
 d.callout("C-101", "Ethanol column",
           [("DES PRESS", "3.5 barg / FV"), ("DES TEMP", "150 degC"),
-           ("SIZE", "1200 ID x 18000 T/T mm"), ("TRAYS", "30 valve trays")], x=150)
+           ("SIZE", "1200 ID x 18000 T/T mm"), ("TRAYS", "30 valve trays")], x=130)
 
 psv_n = d.nozzle(c, "top", 0.12, kind="psv", size='4"', label="N2")
 ovhd = d.nozzle(c, "top", 0.50, kind="outlet", size='12"', label="N1")
@@ -119,7 +119,8 @@ reb_n = d.nozzle(c, "bottom", 0.76, kind="outlet", size='8"', label="N11")
 
 # relief to flare (left edge)
 ps = d.psv(psv_n, "PSV-0107", "3.5 barg", '3 L 4', "FIRE / CW FAIL", outlet="left",
-           spec=("A1", "A1"), inlet_tag='4"-PRV-10104-A1', outlet_tag='6"-FL-10105-A1', tail=60)
+           spec=("A1", "A1"), inlet_tag='4"-PRV-10104-A1', outlet_tag='6"-FL-10105-A1', tail=80,
+           outlet_items=[Gap(30)], outlet_hi_tag='6"-FL-10106-A1')
 d.offpage(ps["end"], "left", "FLARE", "10-DD-05-PR-PID-0001")
 
 # overhead vapour to the condenser on sheet 2, PT on the line

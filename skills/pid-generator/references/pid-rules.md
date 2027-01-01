@@ -144,7 +144,7 @@ any you could not settle in the response.
 | PR-01 [auto] | PSV tag plus its data beside it: set pressure, size (inlet x orifice letter x outlet, e.g. 2 D 3), governing case (Ref. §12.13). |
 | PR-02 | PSV close to the protected item, installed vertically upward; inlet pipe short (no reduction in relieving flow) (Ref. §12.10). |
 | PR-03 [auto] | Isolation valves under or after a PSV must be full port and car-sealed (or locked) open: FP + CSO; a spare PSV has its valves CSO on the duty and CSC on the spare (Ref. §12.14). |
-| PR-04 [auto] | A spec break on the PSV outlet side; outlet ties into the top of the relief header; header sloped toward the KO drum, no pockets (Ref. §12.15, Ref. §19.3.3). |
+| PR-04 [auto] | A spec break on the PSV outlet side, placed after the outlet block valve: the PSV outlet, the pipe and the outlet block valve keep the inlet class, because an isolated PSV with a passing seat closes that section in at upstream pressure (check also the PSV outlet flange rating, and state the isolation sequence or a key interlock); outlet ties into the top of the relief header; header sloped toward the KO drum, no pockets (Ref. §12.15, Ref. §19.3.3). |
 | PR-05 [auto] | Release to atmosphere is labelled "TO ATM" or "TO SAFE LOCATION" (vertical, >= 3 m above platform) (Ref. §12.16). The check flags a relief valve whose outlet is not drawn at all. |
 | PR-06 | Tanks: pressure/vacuum relief (PVRV/breather), emergency vent where needed (Ref. §12.17). |
 
